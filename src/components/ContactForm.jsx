@@ -26,7 +26,7 @@ export default function ContactForm() {
     // In Astro, use import.meta.env.PROD or specific vars
     const ENABLE_TURNSTILE = import.meta.env.PROD;
     const SITE_KEY = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || '1x00000000000000000000AA';
-    const API_URL = "https://api.prod.autoinsync.com/v1/contact"; // Hardcode or use env var
+    const API_URL = "https://api.autoinsync.com/v1/contact"; // Hardcode or use env var
 
     // --- TURNSTILE STATE ---
     const [turnstileToken, setTurnstileToken] = useState('');

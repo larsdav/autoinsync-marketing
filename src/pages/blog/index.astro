@@ -9,7 +9,7 @@ const allPosts = await getCollection('blog');
 // 2. Sort by Date (Newest First)
 const sortedPosts = allPosts.sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
 
-// 3. Separate Featured Post (optional, grabs the first one marked 'featured' or just the newest)
+// 3. Separate Featured Post
 const featuredPost = sortedPosts.find(post => post.data.featured) || sortedPosts[0];
 const regularPosts = sortedPosts.filter(post => post.id !== featuredPost?.id);
 
@@ -53,8 +53,12 @@ const formatDate = (date) => {
 
                     {/* Placeholder for Image if none exists */}
                     <div class="h-96 w-full bg-gray-300 dark:bg-gray-800 object-cover group-hover:scale-105 transition-transform duration-700">
-                        {featuredPost.data.image && (
-                                <img src={featuredPost.data.image.src} alt={featuredPost.data.imageAlt} class="w-full h-full object-cover" />
+                        {featuredPost.data.image ? (
+                                <img src={featuredPost.data.image.url || featuredPost.data.image.src} alt={featuredPost.data.imageAlt || "Blog post image"} class="w-full h-full object-cover" />
+                        ) : (
+                                <div class="w-full h-full bg-gray-700 flex items-center justify-center">
+                                    <span class="text-gray-500">No Image</span>
+                                </div>
                         )}
                     </div>
 
@@ -87,7 +91,7 @@ const formatDate = (date) => {
                         {/* Card Image */}
                         <div class="h-48 w-full bg-gray-100 dark:bg-gray-700 overflow-hidden relative">
                             {post.data.image ? (
-                                    <img src={post.data.image.src} alt={post.data.imageAlt} class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                                    <img src={post.data.image.url || post.data.image.src} alt={post.data.imageAlt || "Post Image"} class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
                             ) : (
                                     <div class="w-full h-full flex items-center justify-center text-gray-400">
                                         <svg class="w-12 h-12" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
@@ -100,7 +104,10 @@ const formatDate = (date) => {
                                 <time datetime={post.data.pubDate.toISOString()}>
                                     {formatDate(post.data.pubDate)}
                                 </time>
-                                <span class="text-[#2196F3] font-medium">{post.data.tags[0] || 'Update'}</span>
+                                {/* SAFELY ACCESS TAGS HERE */}
+                                <span class="text-[#2196F3] font-medium">
+                                    {(post.data.tags && post.data.tags.length > 0) ? post.data.tags[0] : 'Update'}
+                                </span>
                             </div>
 
                             <h3 class="text-xl font-bold text-gray-900 dark:text-white mb-3 group-hover:text-[#2196F3] transition-colors line-clamp-2">
