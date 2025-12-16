@@ -2,6 +2,7 @@
 import { getCollection, render } from 'astro:content';
 import PublicHeader from '../../components/layout/PublicHeader.jsx';
 import Footer from '../../components/layout/Footer.astro';
+import { Image } from 'astro:assets';
 
 // 1. Generate a path for every blog post
 export async function getStaticPaths() {
@@ -22,6 +23,37 @@ const formatDate = (date) => {
         day: 'numeric',
     });
 };
+
+// --- Helper: Resolve Image ---
+const resolveImage = (imagePayload, altFallback = "Blog post image") => {
+    if (!imagePayload) return { src: null, alt: altFallback };
+
+    // Case 1: Astro Local Image Object (the helper transforms string path into an object)
+    if (typeof imagePayload === 'object' && imagePayload.src) {
+        return {
+            src: imagePayload.src,
+            alt: altFallback
+        };
+    }
+
+    // Case 2: Remote URL object (if you use R2 in the future)
+    if (typeof imagePayload === 'object' && imagePayload.url) {
+        return {
+            src: imagePayload.url,
+            alt: imagePayload.alt || altFallback
+        };
+    }
+
+    // Case 3: Raw string fallback
+    if (typeof imagePayload === 'string') {
+        return { src: imagePayload, alt: altFallback };
+    }
+
+    return { src: null, alt: altFallback };
+};
+
+// Call the helper for the main post image
+const resolvedImage = resolveImage(entry.data.image, entry.data.imageAlt || entry.data.title);
 ---
 
 <html lang="en">
@@ -37,15 +69,11 @@ const formatDate = (date) => {
 
 <article class="max-w-4xl mx-auto px-4 sm:px-6 py-12 sm:py-20">
 
-    {/* Post Header */}
     <header class="text-center mb-10">
-
-        {/* Meta Row: Date & Featured Badge */}
         <div class="flex items-center justify-center gap-3 text-sm text-gray-500 dark:text-gray-400 mb-6">
             <time datetime={entry.data.pubDate.toISOString()}>
                 {formatDate(entry.data.pubDate)}
             </time>
-            {/* Show Featured Badge if true */}
             {entry.data.featured && (
                     <span class="bg-blue-100 text-blue-800 text-xs font-bold px-2.5 py-0.5 rounded dark:bg-blue-900 dark:text-blue-300 uppercase tracking-wide">
                     Featured
@@ -57,15 +85,12 @@ const formatDate = (date) => {
             {entry.data.title}
         </h1>
 
-        {/* Description Subtitle */}
         <p class="text-xl text-gray-600 dark:text-gray-300 mb-8 max-w-2xl mx-auto leading-relaxed">
             {entry.data.description}
         </p>
 
-        {/* Author Section */}
         <div class="flex items-center justify-center gap-3 mb-8">
             <div class="h-10 w-10 rounded-full bg-gradient-to-br from-blue-500 to-purple-600 flex items-center justify-center text-white font-bold text-lg shadow-md">
-                {/* Safe access to first letter, fallback to 'A' */}
                 {entry.data.author ? entry.data.author[0] : 'A'}
             </div>
             <div class="text-left text-sm">
@@ -74,7 +99,6 @@ const formatDate = (date) => {
             </div>
         </div>
 
-        {/* Tags Row (New) */}
         {entry.data.tags && entry.data.tags.length > 0 && (
                 <div class="flex flex-wrap gap-2 justify-center">
                     {entry.data.tags.map(tag => (
@@ -86,39 +110,37 @@ const formatDate = (date) => {
         )}
     </header>
 
-    {/* Featured Image (Conditional) */}
+    {/* Featured Image - IMPLEMENTED RESOLUTION */}
     <div class="rounded-2xl overflow-hidden shadow-lg mb-12 border border-gray-100 dark:border-gray-800">
-        {entry.data.image ? (
-                <img
-                        src={entry.data.image.src}
+        {resolvedImage.src ? (
+                <Image
+                        src={entry.data.image}
                         alt={entry.data.imageAlt || entry.data.title}
-                        class="w-full object-cover max-h-[500px]"
-                />
+                        width={1200}
+            height={600}
+        quality="mid"
+        format="webp"
+        class="w-full object-cover max-h-[500px]"
+        />
         ) : (
-            /* Fallback: A nice branded gradient if no image exists */
                 <div class="w-full h-64 sm:h-96 bg-gradient-to-br from-[#2196F3] to-blue-900 flex items-center justify-center relative overflow-hidden">
-                    {/* Decorative background circle */}
                     <div class="absolute top-0 left-0 w-full h-full opacity-10 pointer-events-none">
                         <svg viewBox="0 0 100 100" preserveAspectRatio="none" class="w-full h-full">
                             <path d="M0 100 C 20 0 50 0 100 100 Z" fill="white" />
                         </svg>
                     </div>
-
-                    {/* Fallback Text/Icon */}
                     <div class="text-center z-10">
-                    <span class="block text-white/30 text-6xl mb-2">
-                         {/* Simple News Icon */}
-                        <svg class="w-20 h-20 mx-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2m-4-3H9M7 16h6M7 8h6v4H7V8z"></path></svg>
-                    </span>
+                        <span class="block text-white/30 text-6xl mb-2">
+                            <svg class="w-20 h-20 mx-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2m-4-3H9M7 16h6M7 8h6v4H7V8z"></path></svg>
+                        </span>
                         <span class="text-white font-bold text-xl tracking-widest uppercase opacity-90">
-                        Blog Update
-                    </span>
+                            Blog Update
+                        </span>
                     </div>
                 </div>
         )}
     </div>
 
-    {/* Markdown Content */}
     <div class="prose prose-lg dark:prose-invert mx-auto prose-a:text-[#2196F3] prose-headings:font-bold prose-img:rounded-xl">
         <Content />
     </div>

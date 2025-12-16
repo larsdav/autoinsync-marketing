@@ -7,7 +7,16 @@ import tailwind from '@astrojs/tailwind';
 
 export default defineConfig({
     site: 'https://autoinsync.com',
-
+    image: {
+        // These apply to all <Image /> components unless overridden
+        service: {
+            entrypoint: 'astro/assets/services/sharp', // Default high-performance engine
+            config: {
+                limitInputPixels: false,
+            }
+        },
+        domains: [], // Add remote domains here if using remote images
+    },
     integrations: [
         mdx(),
         sitemap(),

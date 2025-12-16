@@ -5,7 +5,7 @@ pubDate: 2025-12-16
 author: "Founder Team"
 tags: ["News", "Launch", "Compliance", "ROI"]
 featured: true
-image: "../../assets/blog/electrician-safety-certs.jpg"
+image: "../../assets/AutoInSync_Logo.jpg"
 imageAlt: "Electrician wearing safety gear working on a panel"
 ---
 

@@ -4,7 +4,7 @@ pubDate: 2025-12-16
 description: "Stay ahead of the curve and ensure job site safety with these five essential certifications for electricians in 2026."
 author: "The AutoInSync Team"
 image: "../../assets/blog/electrician-safety-certs.jpg"
-imageAlt: "Electrician wearing safety gear working on a panel"
+imageAlt: "Electrician wearing safety gear working on lines"
 tags: ["Safety", "Certifications", "Electrician", "Career Development"]
 ---
 

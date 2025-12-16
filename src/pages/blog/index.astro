@@ -2,6 +2,7 @@
 import { getCollection } from 'astro:content';
 import PublicHeader from '../../components/layout/PublicHeader.jsx';
 import Footer from "../../components/layout/Footer.astro";
+import { Image } from 'astro:assets';
 
 // 1. Get all blog posts
 const allPosts = await getCollection('blog');
@@ -15,6 +16,33 @@ const formatDate = (date) => {
         month: 'long',
         day: 'numeric',
     });
+};
+
+const resolveImage = (imagePayload, altFallback = "Blog post image") => {
+    if (!imagePayload) return { src: null, alt: altFallback };
+
+    // Case 1: Astro Local Image (The payload is an object containing metadata)
+    if (typeof imagePayload === 'object' && imagePayload.src) {
+        return {
+            src: imagePayload.src,
+            alt: altFallback
+        };
+    }
+
+    // Case 2: Remote URL object { url: "...", alt: "..." }
+    if (typeof imagePayload === 'object' && imagePayload.url) {
+        return {
+            src: imagePayload.url,
+            alt: imagePayload.alt || altFallback
+        };
+    }
+
+    // Case 3: Raw string
+    if (typeof imagePayload === 'string') {
+        return { src: imagePayload, alt: altFallback };
+    }
+
+    return { src: null, alt: altFallback };
 };
 ---
 
@@ -31,7 +59,6 @@ const formatDate = (date) => {
 
 <main class="max-w-7xl mx-auto px-4 sm:px-6 py-12 sm:py-20">
 
-    {/* Page Header */}
     <div class="text-center mb-16">
         <h1 class="text-4xl sm:text-5xl font-extrabold tracking-tight mb-4">
             Latest News & <span class="text-[#2196F3]">Insights</span>
@@ -41,49 +68,58 @@ const formatDate = (date) => {
         </p>
     </div>
 
-    {/* Post Grid */}
     <div class="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
-        {sortedPosts.map((post) => (
-                <article class="flex flex-col bg-white dark:bg-gray-800 rounded-2xl shadow-sm hover:shadow-lg border border-gray-100 dark:border-gray-700 overflow-hidden transition-all duration-300 group">
-                    <a href={`/blog/${post.id}`} class="block flex-1">
+        {sortedPosts.map((post) => {
+            const { src, alt } = resolveImage(post.data.image, post.data.imageAlt || post.data.title);
 
-                        {/* Card Image */}
-                        <div class="h-48 w-full bg-gray-100 dark:bg-gray-700 overflow-hidden relative">
-                            {post.data.image ? (
-                                    <img src={post.data.image.url || post.data.image.src} alt={post.data.imageAlt || "Post Image"} class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
-                            ) : (
-                                    <div class="w-full h-full flex items-center justify-center text-gray-400">
-                                        <svg class="w-12 h-12" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
-                                    </div>
-                            )}
-                        </div>
+            return (
+                    <article class="flex flex-col bg-white dark:bg-gray-800 rounded-2xl shadow-sm hover:shadow-lg border border-gray-100 dark:border-gray-700 overflow-hidden transition-all duration-300 group">
+                        <a href={`/blog/${post.id}`} class="block flex-1">
 
-                        <div class="p-6 flex flex-col h-full">
-                            <div class="flex items-center justify-between text-sm text-gray-500 dark:text-gray-400 mb-3">
-                                <time datetime={post.data.pubDate.toISOString()}>
-                                    {formatDate(post.data.pubDate)}
-                                </time>
-                                {/* SAFELY ACCESS TAGS HERE */}
-                                <span class="text-[#2196F3] font-medium">
+                            <div class="h-48 w-full bg-gray-100 dark:bg-gray-700 overflow-hidden relative">
+                                {post.data.image ? (
+                                        <Image
+                                                src={post.data.image}
+                                                alt={post.data.imageAlt || post.data.title}
+                                                width={600}
+                                    height={400}
+                                quality="mid"
+                                format="webp"
+                                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                                />
+                                ) : (
+                                        <div class="w-full h-full flex items-center justify-center text-gray-400">
+                                            <svg class="w-12 h-12" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
+                                        </div>
+                                )}
+                            </div>
+
+                            <div class="p-6 flex flex-col h-full">
+                                <div class="flex items-center justify-between text-sm text-gray-500 dark:text-gray-400 mb-3">
+                                    <time datetime={post.data.pubDate.toISOString()}>
+                                        {formatDate(post.data.pubDate)}
+                                    </time>
+                                    <span class="text-[#2196F3] font-medium">
                                     {(post.data.tags && post.data.tags.length > 0) ? post.data.tags[0] : 'Update'}
                                 </span>
+                                </div>
+
+                                <h3 class="text-xl font-bold text-gray-900 dark:text-white mb-3 group-hover:text-[#2196F3] transition-colors line-clamp-2">
+                                    {post.data.title}
+                                </h3>
+
+                                <p class="text-gray-600 dark:text-gray-300 text-sm line-clamp-3 mb-4 flex-1">
+                                    {post.data.description}
+                                </p>
+
+                                <div class="flex items-center text-[#2196F3] font-semibold text-sm mt-auto">
+                                    Read more <span class="ml-1 transition-transform group-hover:translate-x-1">→</span>
+                                </div>
                             </div>
-
-                            <h3 class="text-xl font-bold text-gray-900 dark:text-white mb-3 group-hover:text-[#2196F3] transition-colors line-clamp-2">
-                                {post.data.title}
-                            </h3>
-
-                            <p class="text-gray-600 dark:text-gray-300 text-sm line-clamp-3 mb-4 flex-1">
-                                {post.data.description}
-                            </p>
-
-                            <div class="flex items-center text-[#2196F3] font-semibold text-sm mt-auto">
-                                Read more <span class="ml-1 transition-transform group-hover:translate-x-1">→</span>
-                            </div>
-                        </div>
-                    </a>
-                </article>
-        ))}
+                        </a>
+                    </article>
+            );
+        })}
     </div>
 
     {allPosts.length === 0 && (
