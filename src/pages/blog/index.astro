@@ -1,0 +1,133 @@
+---
+import { getCollection } from 'astro:content';
+import PublicHeader from '../../components/layout/PublicHeader.jsx';
+import Footer from "../../components/layout/Footer.astro";
+
+// 1. Get all blog posts
+const allPosts = await getCollection('blog');
+
+// 2. Sort by Date (Newest First)
+const sortedPosts = allPosts.sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+
+// 3. Separate Featured Post (optional, grabs the first one marked 'featured' or just the newest)
+const featuredPost = sortedPosts.find(post => post.data.featured) || sortedPosts[0];
+const regularPosts = sortedPosts.filter(post => post.id !== featuredPost?.id);
+
+const formatDate = (date) => {
+    return new Date(date).toLocaleDateString('en-US', {
+        year: 'numeric',
+        month: 'long',
+        day: 'numeric',
+    });
+};
+---
+
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <title>Blog | AutoInSync</title>
+    <meta name="description" content="Latest news, compliance tips, and updates from the AutoInSync team." />
+</head>
+<body class="bg-gray-50 dark:bg-gray-900 font-sans antialiased text-gray-900 dark:text-white">
+
+<PublicHeader client:load currentPath="/blog" />
+
+<main class="max-w-7xl mx-auto px-4 sm:px-6 py-12 sm:py-20">
+
+    {/* Page Header */}
+    <div class="text-center mb-16">
+        <h1 class="text-4xl sm:text-5xl font-extrabold tracking-tight mb-4">
+            Latest News & <span class="text-[#2196F3]">Insights</span>
+        </h1>
+        <p class="text-lg text-gray-600 dark:text-gray-400 max-w-2xl mx-auto">
+            Tips on compliance management, product updates, and industry news for technicians and team leaders.
+        </p>
+    </div>
+
+    {/* Featured Post Hero Section */}
+    {featuredPost && (
+            <div class="mb-16">
+                <a href={`/blog/${featuredPost.id}`} class="group block relative rounded-3xl overflow-hidden shadow-xl hover:shadow-2xl transition-all duration-300">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent z-10"></div>
+
+                    {/* Placeholder for Image if none exists */}
+                    <div class="h-96 w-full bg-gray-300 dark:bg-gray-800 object-cover group-hover:scale-105 transition-transform duration-700">
+                        {featuredPost.data.image && (
+                                <img src={featuredPost.data.image.src} alt={featuredPost.data.imageAlt} class="w-full h-full object-cover" />
+                        )}
+                    </div>
+
+                    <div class="absolute bottom-0 left-0 p-8 sm:p-12 z-20 w-full max-w-3xl">
+                        <div class="flex items-center gap-4 mb-4 text-sm font-medium text-blue-200">
+                            <span class="bg-[#2196F3] text-white px-3 py-1 rounded-full uppercase text-xs tracking-wider">Featured</span>
+                            <span>{formatDate(featuredPost.data.pubDate)}</span>
+                        </div>
+                        <h2 class="text-3xl sm:text-4xl font-bold text-white mb-4 leading-tight group-hover:text-blue-100 transition-colors">
+                            {featuredPost.data.title}
+                        </h2>
+                        <p class="text-gray-200 text-lg mb-6 line-clamp-2">
+                            {featuredPost.data.description}
+                        </p>
+                        <span class="inline-flex items-center text-white font-semibold group-hover:translate-x-2 transition-transform">
+                            Read Article
+                            <svg class="w-5 h-5 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path></svg>
+                        </span>
+                    </div>
+                </a>
+            </div>
+    )}
+
+    {/* Post Grid */}
+    <div class="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+        {regularPosts.map((post) => (
+                <article class="flex flex-col bg-white dark:bg-gray-800 rounded-2xl shadow-sm hover:shadow-lg border border-gray-100 dark:border-gray-700 overflow-hidden transition-all duration-300 group">
+                    <a href={`/blog/${post.id}`} class="block flex-1">
+
+                        {/* Card Image */}
+                        <div class="h-48 w-full bg-gray-100 dark:bg-gray-700 overflow-hidden relative">
+                            {post.data.image ? (
+                                    <img src={post.data.image.src} alt={post.data.imageAlt} class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                            ) : (
+                                    <div class="w-full h-full flex items-center justify-center text-gray-400">
+                                        <svg class="w-12 h-12" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
+                                    </div>
+                            )}
+                        </div>
+
+                        <div class="p-6 flex flex-col h-full">
+                            <div class="flex items-center justify-between text-sm text-gray-500 dark:text-gray-400 mb-3">
+                                <time datetime={post.data.pubDate.toISOString()}>
+                                    {formatDate(post.data.pubDate)}
+                                </time>
+                                <span class="text-[#2196F3] font-medium">{post.data.tags[0] || 'Update'}</span>
+                            </div>
+
+                            <h3 class="text-xl font-bold text-gray-900 dark:text-white mb-3 group-hover:text-[#2196F3] transition-colors line-clamp-2">
+                                {post.data.title}
+                            </h3>
+
+                            <p class="text-gray-600 dark:text-gray-300 text-sm line-clamp-3 mb-4 flex-1">
+                                {post.data.description}
+                            </p>
+
+                            <div class="flex items-center text-[#2196F3] font-semibold text-sm mt-auto">
+                                Read more <span class="ml-1 transition-transform group-hover:translate-x-1">→</span>
+                            </div>
+                        </div>
+                    </a>
+                </article>
+        ))}
+    </div>
+
+    {allPosts.length === 0 && (
+            <div class="text-center py-20 text-gray-500">
+                <p class="text-xl">No posts found yet. Check back soon!</p>
+            </div>
+    )}
+
+</main>
+
+<Footer />
+</body>
+</html>

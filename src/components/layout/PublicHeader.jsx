@@ -11,15 +11,16 @@ const PublicHeader = ({ currentPath = '/' }) => {
     // Hardcoded links for the Marketing Site
     const navLinks = [
         { label: 'Features', to: '/features' },
-        { label: 'Pricing', to: '/pricing' },
-        { label: 'About', to: '/about' },
-        { label: 'Contact', to: '/contact' },
         { label: 'Use Cases', to: '/use-cases' },
-        { label: 'FAQ', to: '/help' }
+        { label: 'Pricing', to: '/pricing' },
+        { label: 'Blog', to: '/blog' }, // Added Blog Link
+        { label: 'About', to: '/about' },
+        { label: 'FAQ', to: '/help' },
+        { label: 'Contact', to: '/contact' }
     ];
 
     // External Links to your App
-    const APP_URL = "https://app.autoinsync.com";
+    const APP_URL = import.meta.env.PUBLIC_APP_URL || "https://app.autoinsync.com";
     const LOGIN_URL = `${APP_URL}/login`;
     const REGISTER_URL = `${APP_URL}/signup`;
 
