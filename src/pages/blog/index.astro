@@ -9,10 +9,6 @@ const allPosts = await getCollection('blog');
 // 2. Sort by Date (Newest First)
 const sortedPosts = allPosts.sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
 
-// 3. Separate Featured Post
-const featuredPost = sortedPosts.find(post => post.data.featured) || sortedPosts[0];
-const regularPosts = sortedPosts.filter(post => post.id !== featuredPost?.id);
-
 const formatDate = (date) => {
     return new Date(date).toLocaleDateString('en-US', {
         year: 'numeric',
@@ -45,46 +41,9 @@ const formatDate = (date) => {
         </p>
     </div>
 
-    {/* Featured Post Hero Section */}
-    {featuredPost && (
-            <div class="mb-16">
-                <a href={`/blog/${featuredPost.id}`} class="group block relative rounded-3xl overflow-hidden shadow-xl hover:shadow-2xl transition-all duration-300">
-                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent z-10"></div>
-
-                    {/* Placeholder for Image if none exists */}
-                    <div class="h-96 w-full bg-gray-300 dark:bg-gray-800 object-cover group-hover:scale-105 transition-transform duration-700">
-                        {featuredPost.data.image ? (
-                                <img src={featuredPost.data.image.url || featuredPost.data.image.src} alt={featuredPost.data.imageAlt || "Blog post image"} class="w-full h-full object-cover" />
-                        ) : (
-                                <div class="w-full h-full bg-gray-700 flex items-center justify-center">
-                                    <span class="text-gray-500">No Image</span>
-                                </div>
-                        )}
-                    </div>
-
-                    <div class="absolute bottom-0 left-0 p-8 sm:p-12 z-20 w-full max-w-3xl">
-                        <div class="flex items-center gap-4 mb-4 text-sm font-medium text-blue-200">
-                            <span class="bg-[#2196F3] text-white px-3 py-1 rounded-full uppercase text-xs tracking-wider">Featured</span>
-                            <span>{formatDate(featuredPost.data.pubDate)}</span>
-                        </div>
-                        <h2 class="text-3xl sm:text-4xl font-bold text-white mb-4 leading-tight group-hover:text-blue-100 transition-colors">
-                            {featuredPost.data.title}
-                        </h2>
-                        <p class="text-gray-200 text-lg mb-6 line-clamp-2">
-                            {featuredPost.data.description}
-                        </p>
-                        <span class="inline-flex items-center text-white font-semibold group-hover:translate-x-2 transition-transform">
-                            Read Article
-                            <svg class="w-5 h-5 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path></svg>
-                        </span>
-                    </div>
-                </a>
-            </div>
-    )}
-
     {/* Post Grid */}
     <div class="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
-        {regularPosts.map((post) => (
+        {sortedPosts.map((post) => (
                 <article class="flex flex-col bg-white dark:bg-gray-800 rounded-2xl shadow-sm hover:shadow-lg border border-gray-100 dark:border-gray-700 overflow-hidden transition-all duration-300 group">
                     <a href={`/blog/${post.id}`} class="block flex-1">
 

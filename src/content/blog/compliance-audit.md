@@ -3,9 +3,8 @@ title: "How to Run a Compliance Audit (and Pass)"
 pubDate: 2025-12-16
 description: "Compliance audits don't have to be a disaster. Learn how to move from reactive panic to proactive confidence with this practical guide to SOC 2, ISO 27001, and more."
 author: "The AutoInSync Team"
-image:
-  url: "/images/blog/compliance-audit-guide.jpg"
-  alt: "A checklist on a clipboard representing a successful compliance audit"
+image: "../../assets/blog/electrician-safety-certs.jpg"
+imageAlt: "Electrician wearing safety gear working on a panel"
 tags: ["Compliance", "SOC 2", "Security", "Guides"]
 ---
 

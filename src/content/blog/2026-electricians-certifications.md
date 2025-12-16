@@ -3,9 +3,8 @@ title: "The 5 Safety Certifications Every Electrician Needs in 2026"
 pubDate: 2025-12-16
 description: "Stay ahead of the curve and ensure job site safety with these five essential certifications for electricians in 2026."
 author: "The AutoInSync Team"
-image:
-  url: "/images/blog/electrician-safety-certs.jpg" # Replace with your actual image path
-  alt: "Electrician wearing safety gear working on a panel"
+image: "../../assets/blog/electrician-safety-certs.jpg"
+imageAlt: "Electrician wearing safety gear working on a panel"
 tags: ["Safety", "Certifications", "Electrician", "Career Development"]
 ---
 

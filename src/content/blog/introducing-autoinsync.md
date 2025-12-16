@@ -5,9 +5,8 @@ pubDate: 2025-12-16
 author: "Founder Team"
 tags: ["News", "Launch", "Compliance", "ROI"]
 featured: true
-image:
-  src: "/images/blog/launch-day.jpg"
-  alt: "Technicians working safely on site"
+image: "../../assets/blog/electrician-safety-certs.jpg"
+imageAlt: "Electrician wearing safety gear working on a panel"
 ---
 
 ## The "Silent Killer" of Service Businesses
