@@ -1,0 +1,199 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+// --- FAQ DATA ---
+const faqs = [
+    {
+        category: 'Getting Started & Onboarding',
+        items: [
+            {
+                q: 'How do I upgrade from a Starter plan to a Team plan?',
+                a: `<p>You can upgrade at any time from your account. Click the "Upgrade" or "Admin" link to visit the "Create Your Team" page. Once you complete the secure payment, your account will be instantly upgraded.</p>
+                    <p class="mt-2">All existing certifications from your personal account are automatically migrated.</p>`
+            },
+            {
+                q: 'How do I invite my employees?',
+                a: `<p>As an <strong>Organization Admin</strong>, go to the "Admin" page. You can invite users by entering their Name and Email.</p>
+                    <p class="mt-2">They will receive a welcome email with a temporary password. You can also use the "Bulk Invite" feature to upload a CSV.</p>`
+            },
+            {
+                q: 'What are the different user roles?',
+                a: `<ul class="list-disc pl-5 space-y-2">
+                        <li><strong>Organization Admin:</strong> Full access. Can manage billing, users, and view all certs.</li>
+                        <li><strong>Group Admin:</strong> Can only manage users and certs within their assigned group.</li>
+                        <li><strong>Technician:</strong> Can only view and edit their own certifications.</li>
+                    </ul>`
+            }
+        ]
+    },
+    {
+        category: 'Account & Billing',
+        items: [
+            {
+                q: 'How does the Starter plan limit work?',
+                a: `<p>The free Starter plan allows unlimited certifications but only for <strong>2 unique types</strong> (e.g., OSHA 10 and CPR). To track a 3rd type, you must upgrade.</p>`
+            },
+            {
+                q: 'How do I update my credit card?',
+                a: `<ol class="list-decimal pl-5 space-y-1">
+                        <li>Go to <strong>Admin > Organization Settings</strong>.</li>
+                        <li>Click <strong>"Manage Billing"</strong>.</li>
+                        <li>You will be redirected to our secure Stripe portal to update payment methods.</li>
+                    </ol>`
+            }
+        ]
+    },
+    {
+        category: 'Managing Certifications',
+        items: [
+            {
+                q: 'What if my certification doesn\'t have an expiration date?',
+                a: `<p>We recommend setting the expiration date far into the future (e.g., 20 years from now). This keeps the certification marked as "Active" in the system without triggering reminders.</p>`
+            },
+            {
+                q: 'Does this app verify my certifications with the state?',
+                a: `<p><strong>No.</strong> AutoInSync is a tracking and notification system. It does not verify authenticity with governing bodies. We provide "Photo Proof" uploads so admins can visually verify cards.</p>`
+            }
+        ]
+    },
+    {
+        category: 'User Profile & Notifications',
+        items: [
+            {
+                q: 'How do I change my password?',
+                a: `<p>Go to <strong>"My Profile" > Security Settings</strong>. Enter your old password and your new password twice, then click "Change Password".</p>`
+            },
+            {
+                q: 'How do I turn off email reminders?',
+                a: `<p>Go to <strong>"My Profile"</strong> and uncheck the box for "Email reminders for expiring certifications" under Notification Preferences.</p>`
+            }
+        ]
+    },
+    {
+        category: 'Troubleshooting',
+        items: [
+            {
+                q: 'I\'m not receiving email reminders. What should I do?',
+                a: `<ol class="list-decimal pl-5 space-y-1">
+                        <li><strong>Check Spam/Junk folder.</strong></li>
+                        <li><strong>Check Profile Settings:</strong> Ensure "Expiration Reminders" is toggled ON in "My Profile".</li>
+                        <li><strong>Verify Email:</strong> Ensure your email address is spelled correctly.</li>
+                    </ol>`
+            },
+            {
+                q: 'How do I reset my password?',
+                a: `<p>Click "Forgot Password" on the login screen. You will receive a 6-digit code via email that expires in 15 minutes.</p>`
+            }
+        ]
+    }
+];
+---
+
+<Layout
+        title="Help Center & FAQ"
+        description="Find answers to common questions about AutoInSync, managing certifications, billing, and troubleshooting."
+>
+
+    <section class="py-16 sm:py-20 bg-blue-600 text-white text-center">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6">
+            <h1 class="text-3xl font-extrabold sm:text-4xl lg:text-5xl tracking-tight mb-6">
+                Help Center
+            </h1>
+            <p class="text-lg text-blue-100 max-w-2xl mx-auto mb-8">
+                How can we help you? Find answers to your questions below.
+            </p>
+
+            <div class="relative max-w-xl mx-auto">
+                <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-gray-500">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                    </svg>
+                </div>
+                <input
+                        type="text"
+                        id="faq-search"
+                        placeholder="Search for questions (e.g., 'password', 'invite')"
+                        class="block w-full pl-10 pr-3 py-4 border border-transparent rounded-lg leading-5 bg-white text-gray-900 placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-blue-600 focus:ring-white sm:text-sm shadow-xl"
+                />
+            </div>
+        </div>
+    </section>
+
+    <section class="py-16 sm:py-20 lg:py-24 bg-white dark:bg-slate-900 min-h-[50vh]">
+        <div class="max-w-3xl mx-auto px-4 sm:px-6" id="faq-container">
+
+            {faqs.map((category) => (
+                    <div class="faq-category mb-12">
+                        <h2 class="text-2xl font-bold text-slate-900 dark:text-white pb-4 border-b border-slate-200 dark:border-slate-700 mb-6">
+                            {category.category}
+                        </h2>
+
+                        <div class="space-y-4">
+                            {category.items.map((item) => (
+                                    <details class="faq-item group bg-slate-50 dark:bg-slate-800 rounded-lg overflow-hidden transition-all duration-200 open:bg-white dark:open:bg-slate-800 open:shadow-md border border-transparent open:border-slate-200 dark:open:border-slate-700">
+                                        <summary class="flex justify-between items-center cursor-pointer p-5 list-none focus:outline-none">
+                  <span class="text-lg font-semibold text-slate-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors pr-4">
+                    {item.q}
+                  </span>
+                                            <span class="transform transition-transform duration-200 group-open:rotate-180 text-slate-400 group-open:text-blue-600">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                    </svg>
+                  </span>
+                                        </summary>
+                                        <div class="px-5 pb-5 text-base text-slate-600 dark:text-slate-300 space-y-2 border-t border-slate-100 dark:border-slate-700/50 pt-4">
+                                            <div set:html={item.a} />
+                                        </div>
+                                    </details>
+                            ))}
+                        </div>
+                    </div>
+            ))}
+
+            <div id="no-results" class="hidden text-center py-12">
+                <p class="text-xl text-slate-500">No questions found matching your search.</p>
+            </div>
+
+        </div>
+    </section>
+
+</Layout>
+
+<script>
+    const searchInput = document.getElementById('faq-search');
+    const categories = document.querySelectorAll('.faq-category');
+    const items = document.querySelectorAll('.faq-item');
+    const noResults = document.getElementById('no-results');
+
+    if (searchInput) {
+        searchInput.addEventListener('input', (e) => {
+            const term = (e.target as HTMLInputElement).value.toLowerCase();
+            let hasVisibleItems = false;
+
+            categories.forEach(category => {
+                let hasVisibleInCategory = false;
+                const categoryItems = category.querySelectorAll('.faq-item');
+
+                categoryItems.forEach(item => {
+                    const question = item.querySelector('summary span')?.textContent?.toLowerCase() || '';
+                    const answer = item.querySelector('div')?.textContent?.toLowerCase() || '';
+
+                    if (question.includes(term) || answer.includes(term)) {
+                        (item as HTMLElement).style.display = 'block';
+                        hasVisibleInCategory = true;
+                        hasVisibleItems = true;
+                    } else {
+                        (item as HTMLElement).style.display = 'none';
+                    }
+                });
+
+                // Hide empty categories
+                (category as HTMLElement).style.display = hasVisibleInCategory ? 'block' : 'none';
+            });
+
+            if (noResults) {
+                noResults.style.display = hasVisibleItems ? 'none' : 'block';
+            }
+        });
+    }
+</script>

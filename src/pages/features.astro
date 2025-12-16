@@ -1,0 +1,172 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { Image } from 'astro:assets';
+// Ensure you move your dashboard.png to src/assets/dashboard.png
+import dashboardImg from '../assets/dashboard.png';
+
+// --- Data Definitions ---
+
+const featureList = [
+    {
+        title: "Automated Renewal Alerts",
+        description: "Receive automated email notifications 90, 60, and 30 days before any certification expires, ensuring proactive compliance.",
+        icon: "expiring"
+    },
+    {
+        title: "Field Photo Proof Upload",
+        description: "Technicians can securely upload photos of their physical certification cards directly from the field using any mobile device.",
+        icon: "upload"
+    },
+    {
+        title: "Centralized Employee Records",
+        description: "Maintain a single, auditable record for all employees, their roles, groups, and status across your organization.",
+        icon: "users"
+    },
+    {
+        title: "Customizable Management View",
+        description: "Admins can easily filter and hide irrelevant certification types to maintain a focused view specific to their trade or location.",
+        icon: "settings"
+    }
+];
+
+const howItWorksSteps = [
+    {
+        title: "1. Setup & Invite",
+        description: "Configure your organization and bulk-invite your entire workforce via email.",
+        icon: "plus"
+    },
+    {
+        title: "2. Data Capture",
+        description: "Team members quickly fill out required data fields and upload photo proofs of their current certifications.",
+        icon: "upload"
+    },
+    {
+        title: "3. Continuous Monitoring",
+        description: "The system takes over, tracking all expiration dates and alerting admins and technicians automatically.",
+        icon: "compliant"
+    }
+];
+---
+
+<Layout
+        title="Features & Capabilities"
+        description="Discover how AutoInSync automates compliance with renewal alerts, mobile uploads, and centralized record keeping."
+>
+
+    <section class="py-16 sm:py-24 bg-gradient-to-r from-slate-50 to-slate-100 border-b border-slate-200 text-center">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6">
+            <p class="text-sm font-bold text-blue-600 uppercase tracking-wider mb-3">Our Capabilities</p>
+            <h1 class="text-4xl font-extrabold text-slate-900 sm:text-5xl lg:text-6xl tracking-tight mb-6">
+                Automate Compliance. Reduce Risk.
+            </h1>
+            <p class="mt-4 max-w-3xl mx-auto text-lg text-slate-600 leading-relaxed mb-10">
+                AutoInSync provides the simplest, most efficient way to manage employee certifications,
+                ensuring your team is audit-ready 24/7.
+            </p>
+
+            <div>
+                <a
+                        href="https://app.autoinsync.com/signup"
+                        class="inline-block bg-blue-600 text-white font-bold text-lg px-8 py-4 rounded-xl shadow-xl shadow-blue-500/30 hover:bg-blue-700 hover:-translate-y-1 transition-all"
+                >
+                    Start Your Free Trial
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-20 lg:py-28 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+
+            <div class="order-1">
+                <div class="relative rounded-xl shadow-2xl ring-4 ring-slate-100 overflow-hidden transform hover:scale-[1.01] transition-transform duration-500">
+                    <Image
+                            src={dashboardImg}
+                            alt="AutoInSync Compliance Dashboard"
+                            class="w-full h-auto object-cover"
+                            width={800}
+                            quality="high"
+                    />
+                </div>
+            </div>
+
+            <div class="order-2">
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 mb-6">
+                    Real-Time Compliance, <br/>Zero Paperwork
+                </h2>
+                <p class="text-lg text-slate-600 mb-10">
+                    Eliminate manual tracking errors with a single source of truth for all employee
+                    certifications and training records.
+                </p>
+
+                <ul class="space-y-8">
+                    {featureList.map((item) => (
+                            <li class="flex">
+                                <div class="flex-shrink-0">
+                                    <div class="flex items-center justify-center h-12 w-12 rounded-lg bg-blue-100 text-blue-600 ring-1 ring-blue-200">
+                                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                            {item.icon === 'expiring' && <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />}
+                                            {item.icon === 'upload' && <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />}
+                                            {item.icon === 'users' && <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z" />}
+                                            {item.icon === 'settings' && (
+                                                    <g>
+                                                        <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+                                                        <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                                                    </g>
+                                            )}                                        </svg>
+                                    </div>
+                                </div>
+                                <div class="ml-4">
+                                    <h4 class="text-lg leading-6 font-bold text-slate-900">{item.title}</h4>
+                                    <p class="mt-2 text-base text-slate-600">{item.description}</p>
+                                </div>
+                            </li>
+                    ))}
+                </ul>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="py-20 lg:py-28 bg-slate-50 border-t border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 text-center">
+            <h2 class="text-3xl font-extrabold text-slate-900 mb-16">
+                Your Path to Audit-Readiness
+            </h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-12">
+                {howItWorksSteps.map((step) => (
+                        <div class="flex flex-col items-center text-center group">
+                            <div class="flex items-center justify-center h-20 w-20 rounded-full bg-blue-100 text-blue-600 mb-6 ring-4 ring-white shadow-lg group-hover:scale-110 transition-transform duration-300">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-10 w-10" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                    {step.icon === 'plus' && <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />}
+                                    {step.icon === 'upload' && <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />}
+                                    {step.icon === 'compliant' && <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />}
+                                </svg>
+                            </div>
+                            <h3 class="text-xl font-bold text-slate-900">{step.title}</h3>
+                            <p class="mt-3 text-base text-slate-600">{step.description}</p>
+                        </div>
+                ))}
+            </div>
+        </div>
+    </section>
+
+    <section class="bg-blue-600 py-20">
+        <div class="max-w-4xl mx-auto text-center px-4 sm:px-6">
+            <h2 class="text-3xl sm:text-4xl font-extrabold text-white mb-6">
+                Start Your 14-Day Free Trial
+            </h2>
+            <p class="text-lg leading-6 text-blue-100 mb-10">
+                No credit card required. Experience true compliance automation today.
+            </p>
+
+            <a
+                    href="https://app.autoinsync.com/signup"
+                    class="inline-block bg-white text-blue-600 hover:bg-blue-50 font-extrabold px-10 py-4 text-lg rounded-xl shadow-2xl transition-colors"
+            >
+                Get Started Now
+            </a>
+        </div>
+    </section>
+
+</Layout>

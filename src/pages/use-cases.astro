@@ -1,0 +1,148 @@
+---
+import Layout from '../layouts/Layout.astro';
+import SolutionCard from '../components/SolutionCard.jsx';
+
+// Data: Solutions (Icon property is now a String Key matching icons.jsx)
+const solutionsData = [
+    {
+        icon: "electrician",
+        title: "Electrical Contractors",
+        painPoint: "Manual license tracking for Master/Journeyman electricians and keeping up with OSHA/NFPA 70E safety mandates.",
+        solution: "Stop worrying about NFPA 70E compliance. Get instant alerts before your team's licenses or specific certs (like NABCEP) expire."
+    },
+    {
+        icon: "gc", // Matches icons.gc
+        title: "General Contractors",
+        painPoint: "High liability risk and project delays caused by non-compliant subcontractors or missing third-party documentation.",
+        solution: "Manage all your subcontractors from one dashboard. Request, verify, and track third-party compliance without relying on spreadsheets."
+    },
+    {
+        icon: "hvac", // Matches icons.hvac
+        title: "HVAC & Plumbing Teams",
+        painPoint: "Mandatory certifications like EPA 608 and specialized plumbing licenses must be current for every service call.",
+        solution: "Ensure every technician has their critical certification (like EPA 608) before they touch a unit. Pull audit-ready reports in seconds."
+    },
+    {
+        icon: "safety", // Matches icons.safety
+        title: "Safety Managers",
+        painPoint: "Endless spreadsheets to track recurring training for the entire company, like OSHA 10/30, First Aid, and HazCom.",
+        solution: "Automate your entire safety training matrix. Get dashboard views of who is compliant and who needs retraining on OSHA 10 or CPR."
+    },
+    {
+        icon: "equipment", // Matches icons.equipment
+        title: "Heavy Equipment Operators",
+        painPoint: "Tracking complex operator licenses (like NCCCO) and ensuring daily inspection logs are tied to the right-certified individual.",
+        solution: "Link operator-specific certifications to your equipment and personnel. Get alerts before a crane operator's license expires."
+    },
+    {
+        icon: "welding", // Matches icons.welding
+        title: "Welding Supervisors",
+        painPoint: "Tracking individual welder continuity logs and managing multiple AWS/ASME qualifications (e.g., D1.1, 6G).",
+        solution: "Log continuity and get alerts before a welder's specific AWS qualification expires. Ensure every weld is performed by a certified technician."
+    },
+    {
+        icon: "medical", // Matches icons.medical
+        title: "Healthcare & Medical Teams",
+        painPoint: "Managing a mix of state-level licenses (RN, LPN) and critical certifications (BLS, PALS, ACLS) across rotating shifts.",
+        solution: "Centralize all credentials. Receive advanced warnings on expiring RN licenses or BLS certs, and pull compliance reports by department."
+    },
+    {
+        icon: "pharmacy", // Matches icons.pharmacy
+        title: "Pharmacy Compliance",
+        painPoint: "Managing CPhT licenses, state registrations, and specialized certs like CSPT or USP 800 for all technicians.",
+        solution: "Ensure your entire pharmacy staff is compliant. Get automatic reminders for CPhT renewals and track specialized compounding certs."
+    },
+    {
+        icon: "it", // Matches icons.it
+        title: "IT Professionals",
+        painPoint: "Managing vendor-specific certs like CompTIA, Cisco, and AWS that are required for network and cloud projects.",
+        solution: "Track all your team's CompTIA, CCNA, and AWS certifications in one place. Ensure your network engineers are compliant before deployment."
+    },
+    {
+        icon: "lowVoltage", // Matches icons.lowVoltage
+        title: "Low Voltage Technicians",
+        painPoint: "Tracking BICSI cabling, fire alarm (NICET), and security alarm (ESA) certifications needed for specialized installations.",
+        solution: "Store all your team's BICSI, NICET, and ESA certs in one wallet. Prove your technicians are qualified for specialized jobs."
+    },
+    {
+        icon: "fire", // Matches icons.fire
+        title: "Fire Safety Services",
+        painPoint: "Managing NICET certs for water-based systems and state licenses for fire extinguisher technicians.",
+        solution: "Ensure every inspection is done by a certified tech. Track NICET, fire extinguisher, and fire alarm licenses in one place."
+    },
+    {
+        icon: "construction", // Matches icons.construction
+        title: "Construction Managers",
+        painPoint: "Tracking high-level credentials like CCM and ICC inspector certs, plus software-specific training like Procore.",
+        solution: "Manage credentials for your whole management team. Track CCM, ICC, and Procore certifications to ensure your project managers are qualified."
+    },
+    {
+        icon: "landscape", // Matches icons.landscape
+        title: "Landscaping & Arboriculture",
+        painPoint: "Juggling ISA Arborist certifications and state-specific Pesticide Applicator licenses that are required for different jobs.",
+        solution: "Keep your crews field-ready. Track all ISA Certified Arborist and Pesticide Applicator licenses to ensure safety and compliance."
+    },
+];
+---
+
+<Layout
+        title="Use Cases & Industry Solutions"
+        description="See how AutoInSync solves compliance challenges for Electricians, HVAC, Construction, Healthcare, and more."
+>
+
+    <section class="py-20 sm:py-24 bg-gradient-to-r from-[#2196F3] to-[#1976D2] text-white text-center shadow-lg">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6">
+            <p class="text-sm font-semibold uppercase tracking-wider text-blue-100 mb-2">
+                Use Cases & Solutions
+            </p>
+            <h1 class="text-4xl font-extrabold sm:text-5xl lg:text-6xl tracking-tight mb-6">
+                Compliance Tailored to Every Trade
+            </h1>
+            <p class="max-w-3xl mx-auto text-lg lg:text-xl text-blue-100 leading-relaxed opacity-90">
+                See how AutoInSync directly solves the certification and liability challenges faced by
+                professionals in your specific industry.
+            </p>
+        </div>
+    </section>
+
+    <section class="py-20 lg:py-28 bg-gray-50 dark:bg-gray-900">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6">
+            <h2 class="text-center text-3xl font-extrabold text-gray-900 dark:text-white mb-16">
+                Who We Help
+            </h2>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                {solutionsData.map((item) => (
+                    /* We pass the String Key (e.g., "electrician") to the component.
+                      The component uses that key to pull the SVG from icons.jsx.
+                    */
+                        <SolutionCard
+                                iconKey={item.icon}
+                                title={item.title}
+                                painPoint={item.painPoint}
+                                solution={item.solution}
+                        />
+                ))}
+            </div>
+        </div>
+    </section>
+
+    <section class="bg-gray-800 dark:bg-gray-950 py-20 text-center">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6">
+            <h2 class="text-3xl sm:text-4xl font-extrabold text-white mb-6">
+                Ready to Implement Industry-Specific Compliance?
+            </h2>
+            <p class="text-lg text-gray-400 mb-10">
+                Book a demo tailored to your trade and see the automation in action.
+            </p>
+
+            <a
+                    href="/contact"
+                    class="inline-block bg-white text-[#2196F3] font-bold text-lg px-8 py-4 rounded-xl shadow-xl hover:bg-gray-50 transition-colors"
+            >
+                Book a Demo Now
+            </a>
+        </div>
+    </section>
+
+</Layout>

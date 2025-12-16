@@ -1,49 +1,145 @@
 ---
-import BaseHead from '../components/BaseHead.astro';
-import Footer from '../components/Footer.astro';
-import Header from '../components/Header.astro';
-import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
+import Layout from '../layouts/Layout.astro';
+import screenshot from '../assets/app.png';
+
+// Feature Data (Cleaned up for Astro)
+const features = [
+    {
+        title: "Simplify Compliance",
+        description: "Automate expiration tracking with alerts and mobile proof uploads to keep your workforce safe and audit-ready.",
+        icon: "compliant"
+    },
+    {
+        title: "Save Time & Reduce Liability",
+        description: "Replace manual spreadsheets with a centralized, easy-to-use platform tailored for skilled trades.",
+        icon: "forms"
+    },
+    {
+        title: "Empower Your Team",
+        description: "Give your field teams an intuitive mobile-first experience for managing their certifications anytime, anywhere.",
+        icon: "user"
+    }
+];
 ---
 
-<!doctype html>
-<html lang="en">
-	<head>
-		<BaseHead title={SITE_TITLE} description={SITE_DESCRIPTION} />
-	</head>
-	<body>
-		<Header />
-		<main>
-			<h1>🧑‍🚀 Hello, Astronaut!</h1>
-			<p>
-				Welcome to the official <a href="https://astro.build/">Astro</a> blog starter template. This template
-				serves as a lightweight, minimally-styled starting point for anyone looking to build a personal
-				website, blog, or portfolio with Astro.
-			</p>
-			<p>
-				This template comes with a few integrations already configured in your
-				<code>astro.config.mjs</code> file. You can customize your setup with
-				<a href="https://astro.build/integrations">Astro Integrations</a> to add tools like Tailwind,
-				React, or Vue to your project.
-			</p>
-			<p>Here are a few ideas on how to get started with the template:</p>
-			<ul>
-				<li>Edit this page in <code>src/pages/index.astro</code></li>
-				<li>Edit the site header items in <code>src/components/Header.astro</code></li>
-				<li>Add your name to the footer in <code>src/components/Footer.astro</code></li>
-				<li>Check out the included blog posts in <code>src/content/blog/</code></li>
-				<li>Customize the blog post page layout in <code>src/layouts/BlogPost.astro</code></li>
-			</ul>
-			<p>
-				Have fun! If you get stuck, remember to
-				<a href="https://docs.astro.build/">read the docs</a>
-				or <a href="https://astro.build/chat">join us on Discord</a> to ask questions.
-			</p>
-			<p>
-				Looking for a blog template with a bit more personality? Check out
-				<a href="https://github.com/Charca/astro-blog-template">astro-blog-template</a>
-				by <a href="https://twitter.com/Charca">Maxi Ferreira</a>.
-			</p>
-		</main>
-		<Footer />
-	</body>
-</html>
+<Layout
+        title="Automated OSHA Compliance & Safety Certification Tracking"
+        description="The all-in-one platform for tracking employee certifications and ensuring your team is always audit-ready."
+>
+
+    <section class="relative bg-slate-50 border-b border-slate-200 overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 py-16 sm:py-24 lg:py-32 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+
+            <div class="text-center lg:text-left z-10">
+                <h1 class="text-4xl font-extrabold tracking-tight text-slate-900 sm:text-5xl md:text-6xl mb-6">
+                    <span class="block">Compliance, Automated.</span>
+                    <span class="block text-blue-600">Operations, In Sync.</span>
+                </h1>
+                <p class="mt-4 max-w-2xl mx-auto lg:mx-0 text-lg sm:text-xl text-slate-600 mb-10">
+                    The all-in-one platform for tracking employee certifications and ensuring your team
+                    is always audit-ready. Say goodbye to spreadsheets.
+                </p>
+
+                <div class="flex flex-col sm:flex-row justify-center lg:justify-start gap-4">
+                    <a
+                            href="https://app.autoinsync.com/signup"
+                            class="inline-flex items-center justify-center px-8 py-3 border border-transparent text-base font-bold rounded-lg text-white bg-blue-600 hover:bg-blue-700 md:text-lg transition-transform hover:-translate-y-0.5 shadow-lg shadow-blue-500/30"
+                    >
+                        Sign Up For Free Today
+                    </a>
+
+                    <a
+                            href="/contact"
+                            class="inline-flex items-center justify-center px-8 py-3 border-2 border-slate-300 text-base font-bold rounded-lg text-slate-700 bg-white hover:bg-slate-50 md:text-lg transition-colors"
+                    >
+                        Request a Demo
+                    </a>
+                </div>
+            </div>
+
+            <div class="hidden lg:block relative">
+                <div class="absolute inset-0 bg-gradient-to-tr from-blue-100 to-transparent rounded-full blur-3xl opacity-50 -z-10 transform translate-x-10 translate-y-10"></div>
+                <img
+                        src={screenshot.src}
+                        alt="Dashboard Screenshot"
+                        class="relative rounded-xl shadow-2xl border-4 border-white transform rotate-1 hover:rotate-0 transition-transform duration-500"
+                        width="800"
+                        height="600"
+                />
+            </div>
+
+        </div>
+    </section>
+
+    <section class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-base text-blue-600 font-semibold tracking-wide uppercase">Features</h2>
+                <p class="mt-2 text-3xl leading-8 font-extrabold tracking-tight text-slate-900 sm:text-4xl">
+                    Everything You Need, In One Place
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-12 text-center">
+                {features.map((feature) => (
+                        <div class="group p-6 rounded-2xl hover:bg-slate-50 transition-colors duration-300">
+                            <div class="flex justify-center mb-6">
+                                <div class="bg-blue-100 text-blue-600 p-4 rounded-full ring-4 ring-blue-50 group-hover:scale-110 transition-transform duration-300">
+
+                                    {/* SVG Icons based on data key */}
+                                    {feature.icon === 'compliant' && (
+                                            <svg xmlns="http://www.w3.org/2000/svg" class="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                                            </svg>
+                                    )}
+                                    {feature.icon === 'forms' && (
+                                            <svg xmlns="http://www.w3.org/2000/svg" class="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                                            </svg>
+                                    )}
+                                    {feature.icon === 'user' && (
+                                            <svg xmlns="http://www.w3.org/2000/svg" class="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                                <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z" />
+                                            </svg>
+                                    )}
+
+                                </div>
+                            </div>
+                            <h3 class="text-xl font-bold text-slate-900 mb-3">{feature.title}</h3>
+                            <p class="text-base text-slate-600 leading-relaxed">
+                                {feature.description}
+                            </p>
+                        </div>
+                ))}
+            </div>
+        </div>
+    </section>
+
+    <section class="bg-slate-900 py-16 sm:py-24">
+        <div class="max-w-4xl mx-auto text-center px-4 sm:px-6 lg:px-8">
+            <h2 class="text-3xl sm:text-4xl font-extrabold text-white mb-6">
+                <span class="block">Stop chasing paperwork.</span>
+                <span class="block text-blue-400">Start automating today.</span>
+            </h2>
+            <p class="text-lg leading-8 text-slate-300 mb-10 max-w-2xl mx-auto">
+                Get started today and see how AutoInSync can save you time, reduce liability, and keep your entire fleet compliant.
+            </p>
+
+            <div class="flex flex-col sm:flex-row justify-center gap-4">
+                <a
+                        href="/pricing"
+                        class="inline-flex items-center justify-center px-8 py-4 border border-transparent text-lg font-bold rounded-lg text-blue-600 bg-white hover:bg-blue-50 transition-colors shadow-xl"
+                >
+                    View Plans & Pricing
+                </a>
+                <a
+                        href="https://app.autoinsync.com/signup"
+                        class="inline-flex items-center justify-center px-8 py-4 border border-blue-500 text-lg font-bold rounded-lg text-white hover:bg-blue-900/50 transition-colors"
+                >
+                    Start Free Trial
+                </a>
+            </div>
+        </div>
+    </section>
+
+</Layout>
