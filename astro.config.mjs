@@ -11,6 +11,11 @@ export default defineConfig({
     build: {
         inlineStylesheets: 'always',
     },
+    vite: {
+        build: {
+            cssCodeSplit: true, // Ensures only the CSS for the current page is loaded
+        }
+    },
     image: {
         // These apply to all <Image /> components unless overridden
         service: {
