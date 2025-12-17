@@ -1,0 +1,202 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import PublicHeader from '../../components/layout/PublicHeader.jsx';
+import Footer from '../../components/layout/Footer.astro';
+
+export async function getStaticPaths() {
+    const terms = [
+        // --- SAFETY & OSHA (Skilled Trades) ---
+        {
+            params: { term: 'osha-10' },
+            props: {
+                title: "OSHA 10-Hour Construction",
+                definition: "An entry-level safety training program designed for construction workers to recognize and avoid common job site hazards.",
+                details: "Focuses on the 'Focus Four' hazards: falls, caught-in or between, struck-by, and electrocution. Many states and general contractors mandate this for all workers on site.",
+                related: ["OSHA 30", "PPE", "Focus Four"],
+                category: "Safety"
+            }
+        },
+        {
+            params: { term: 'loto' },
+            props: {
+                title: "Lockout/Tagout (LOTO)",
+                definition: "Safety procedures used in industry and research settings to ensure that dangerous machines are properly shut off and not started up again prior to the completion of maintenance.",
+                details: "Requires that energy sources be 'isolated and rendered inoperative' before work begins. Failure to follow LOTO is a top OSHA violation in manufacturing and electrical trades.",
+                related: ["Electrical Safety", "NFPA 70E", "Hazardous Energy"],
+                category: "Safety"
+            }
+        },
+        {
+            params: { term: 'jha' },
+            props: {
+                title: "Job Hazard Analysis (JHA)",
+                definition: "A technique that focuses on job tasks as a way to identify hazards before they occur.",
+                details: "Also known as a JSA (Job Safety Analysis), it examines the relationship between the worker, the task, the tools, and the environment to eliminate risks.",
+                related: ["Risk Assessment", "Safety Culture", "Administrative Controls"],
+                category: "Safety"
+            }
+        },
+        {
+            params: { term: 'hazcom' },
+            props: {
+                title: "Hazard Communication (HAZCOM)",
+                definition: "The OSHA standard (29 CFR 1910.1200) ensuring that the hazards of all chemicals produced or imported are evaluated and details transmitted to employers and employees.",
+                details: "Often referred to as the 'Right to Know' law. It requires container labeling, Safety Data Sheets (SDS), and employee training.",
+                related: ["SDS", "GHS", "Chemical Safety"],
+                category: "Safety"
+            }
+        },
+        {
+            params: { term: 'ppe' },
+            props: {
+                title: "Personal Protective Equipment (PPE)",
+                definition: "Equipment worn to minimize exposure to hazards that cause serious workplace injuries and illnesses.",
+                details: "Includes items like gloves, safety glasses, shoes, earplugs, hard hats, respirators, and coveralls. OSHA updated fitment standards for 2025 to ensure PPE fits diverse body types.",
+                related: ["OSHA Updates 2025", "Respirator Fit Test", "Fall Protection"],
+                category: "Safety"
+            }
+        },
+
+        // --- HEALTHCARE & MEDICAL ---
+        {
+            params: { term: 'phi' },
+            props: {
+                title: "Protected Health Information (PHI)",
+                definition: "Any information in a medical record that can be used to identify an individual and that was created, used, or disclosed in the course of providing a health care service.",
+                details: "Under HIPAA, PHI includes names, addresses, SSNs, and even full-face photos. Protecting PHI is the core requirement of medical compliance software.",
+                related: ["HIPAA", "BAA", "Data Privacy"],
+                category: "Healthcare"
+            }
+        },
+        {
+            params: { term: 'baa' },
+            props: {
+                title: "Business Associate Agreement (BAA)",
+                definition: "A contract between a HIPAA covered entity and a business associate that outlines the responsibilities of each party regarding PHI.",
+                details: "If you store medical certs for nurses, you are likely a Business Associate. You must have a BAA in place to be HIPAA compliant.",
+                related: ["HIPAA", "PHI", "Sub-processor"],
+                category: "Healthcare"
+            }
+        },
+        {
+            params: { term: 'bbp' },
+            props: {
+                title: "Bloodborne Pathogens (BBP)",
+                definition: "Infectious microorganisms in human blood that can cause disease in humans, including HBV, HCV, and HIV.",
+                details: "Healthcare workers must receive annual BBP training. Tracking these annual renewals is a primary use case for AutoInSync in medical environments.",
+                related: ["OSHA Recordable", "Medical Surveillance", "Sharps Safety"],
+                category: "Healthcare"
+            }
+        },
+        {
+            params: { term: 'medical-surveillance' },
+            props: {
+                title: "Medical Surveillance",
+                definition: "The analysis of health information to identify problems occurring in the workplace that require targeted prevention.",
+                details: "Often required for employees exposed to lead, asbestos, or high noise levels. It involves periodic physical exams and biological monitoring.",
+                related: ["Hearing Conservation", "Lead Standards", "Occupational Health"],
+                category: "Healthcare"
+            }
+        },
+
+        // --- SAAS & SECURITY (Trust) ---
+        {
+            params: { term: 'aes-256' },
+            props: {
+                title: "AES-256 Encryption",
+                definition: "The Advanced Encryption Standard with a 256-bit key length, widely considered the gold standard for data security.",
+                details: "It is used by the U.S. government to protect classified information. AutoInSync uses AES-256 to encrypt your certification data at rest.",
+                related: ["Encryption at Rest", "SOC 2", "Data Vault"],
+                category: "Security"
+            }
+        },
+        {
+            params: { term: 'mfa' },
+            props: {
+                title: "Multi-Factor Authentication (MFA)",
+                definition: "A security system that requires more than one method of authentication from independent categories of credentials to verify the user's identity.",
+                details: "Critical for preventing unauthorized access. SOC 2 Type II requires MFA for all administrative access to production systems.",
+                related: ["Auth0", "Identity Management", "Access Control"],
+                category: "Security"
+            }
+        },
+        {
+            params: { term: 'audit-trail' },
+            props: {
+                title: "Audit Trail",
+                definition: "A chronological record that provides documentary evidence of the sequence of activities that have affected at any time a specific operation, procedure, or event.",
+                details: "In compliance software, an audit trail shows who added a certificate, who approved it, and when it was edited. This is vital for legal defense during an OSHA inspection.",
+                related: ["SOC 2 Type II", "Processing Integrity", "Compliance Documentation"],
+                category: "Security"
+            }
+        }
+    ];
+
+    return terms;
+}
+
+const { title, definition, details, related } = Astro.props;
+---
+
+<Layout
+        title={`${title} Definition | AutoInSync Compliance Glossary`}
+        description={`What is ${title}? Learn the definition, requirements, and best practices for ${title} in our compliance glossary.`}
+>
+    <PublicHeader client:load currentPath="/glossary" />
+
+    <main class="bg-gray-50 dark:bg-gray-900 min-h-screen pt-24 pb-20 lg:pt-40 lg:pb-32">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6">
+
+            <nav class="mb-8">
+                <a href="/glossary/" class="text-sm font-bold text-[#2196F3] hover:underline uppercase tracking-widest">
+                    ← Back to Glossary Index
+                </a>
+            </nav>
+
+            <article class="bg-white dark:bg-gray-800 rounded-[2.5rem] shadow-sm border border-gray-100 dark:border-gray-700 p-8 md:p-16">
+                <header class="mb-10">
+                    <span class="text-xs font-bold text-[#2196F3] uppercase tracking-[0.2em] mb-4 block">Compliance Terminology</span>
+                    <h1 class="text-4xl md:text-6xl font-extrabold text-gray-900 dark:text-white tracking-tight leading-tight">
+                        {title}
+                    </h1>
+                </header>
+
+                <div class="prose prose-lg dark:prose-invert max-w-none">
+                    <div class="bg-blue-50 dark:bg-blue-900/20 p-8 rounded-3xl border-l-4 border-[#2196F3] mb-10">
+                        <p class="text-xl font-medium text-gray-800 dark:text-blue-100 italic leading-relaxed">
+                            "{definition}"
+                        </p>
+                    </div>
+
+                    <h2 class="text-2xl font-bold mb-4">Why it matters for your business</h2>
+                    <p class="text-gray-600 dark:text-gray-300 leading-relaxed">
+                        {details}
+                    </p>
+
+                    <div class="mt-12 pt-10 border-t border-gray-100 dark:border-gray-700">
+                        <h3 class="text-sm font-bold uppercase tracking-widest text-gray-400 mb-6">Related Terms</h3>
+                        <div class="flex flex-wrap gap-3">
+                            {related.map(item => (
+                                    <span class="px-4 py-2 bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-300 rounded-full text-sm font-medium">
+                                    {item}
+                                </span>
+                            ))}
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+            <div class="mt-12 bg-[#2196F3] rounded-[2.5rem] p-10 text-white flex flex-col md:flex-row items-center justify-between shadow-xl shadow-blue-500/20">
+                <div class="mb-8 md:mb-0 text-center md:text-left">
+                    <h3 class="text-2xl font-bold mb-2">Tired of manual tracking?</h3>
+                    <p class="text-blue-100">Automate your {title} monitoring and get back to work.</p>
+                </div>
+                <a href="/pricing/" class="px-8 py-4 bg-white text-[#2196F3] font-bold rounded-2xl hover:bg-blue-50 transition-colors shadow-lg">
+                    Start Free Trial
+                </a>
+            </div>
+        </div>
+    </main>
+
+    <Footer />
+</Layout>

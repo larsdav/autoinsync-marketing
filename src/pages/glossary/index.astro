@@ -1,0 +1,114 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import PublicHeader from '../../components/layout/PublicHeader.jsx';
+import Footer from '../../components/layout/Footer.astro';
+
+const seoTitle = "Compliance & Safety Glossary | AutoInSync Resources";
+const seoDescription = "An encyclopedia of essential safety, security, and compliance terms for the skilled trades and healthcare industries.";
+
+// This list should match the slugs in your [term].astro file
+const glossaryTerms = [
+    // Existing
+    { title: "SOC 2 Type II", slug: "soc-2-type-ii", category: "Security" },
+    { title: "OSHA 300A", slug: "osha-300a", category: "Safety" },
+    { title: "COI Validation", slug: "coi-validation", category: "Liability" },
+
+    // Safety & Trades
+    { title: "OSHA 10", slug: "osha-10", category: "Safety" },
+    { title: "OSHA 30", slug: "osha-30", category: "Safety" },
+    { title: "Lockout/Tagout (LOTO)", slug: "loto", category: "Safety" },
+    { title: "Job Hazard Analysis (JHA)", slug: "jha", category: "Safety" },
+    { title: "Hazard Communication (HAZCOM)", slug: "hazcom", category: "Safety" },
+    { title: "Personal Protective Equipment (PPE)", slug: "ppe", category: "Safety" },
+    { title: "Focus Four", slug: "focus-four", category: "Safety" },
+    { title: "Competent Person", slug: "competent-person", category: "Safety" },
+    { title: "Safety Data Sheet (SDS)", slug: "sds", category: "Safety" },
+
+    // Healthcare
+    { title: "Protected Health Information (PHI)", slug: "phi", category: "Healthcare" },
+    { title: "Business Associate Agreement (BAA)", slug: "baa", category: "Healthcare" },
+    { title: "Bloodborne Pathogens (BBP)", slug: "bbp", category: "Healthcare" },
+    { title: "Medical Surveillance", slug: "medical-surveillance", category: "Healthcare" },
+    { title: "HIPAA Compliance", slug: "hipaa-compliance", category: "Healthcare" },
+    { title: "OIG Exclusion List", slug: "oig-exclusion", category: "Healthcare" },
+
+    // Security & SaaS
+    { title: "AES-256 Encryption", slug: "aes-256", category: "Security" },
+    { title: "Multi-Factor Authentication (MFA)", slug: "mfa", category: "Security" },
+    { title: "Audit Trail", slug: "audit-trail", category: "Security" },
+    { title: "Encryption at Rest", slug: "encryption-at-rest", category: "Security" },
+    { title: "Encryption in Transit", slug: "encryption-in-transit", category: "Security" },
+    { title: "PII Protection", slug: "pii-protection", category: "Security" }
+].sort((a, b) => a.title.localeCompare(b.title));
+
+// Group terms by their first letter for the UI
+const alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
+const groupedTerms = alphabet.map(letter => ({
+    letter,
+    terms: glossaryTerms.filter(t => t.title.toUpperCase().startsWith(letter))
+})).filter(group => group.terms.length > 0);
+---
+
+<Layout title={seoTitle} description={seoDescription}>
+
+    <main class="bg-gray-50 dark:bg-gray-900 min-h-screen pt-24 pb-20 lg:pt-40 lg:pb-32">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6">
+
+            <div class="text-center mb-16">
+                <h1 class="text-4xl sm:text-6xl font-extrabold text-gray-900 dark:text-white mb-6 tracking-tight">
+                    Compliance <span class="text-[#2196F3]">Glossary</span>
+                </h1>
+                <p class="text-xl text-gray-600 dark:text-gray-400 max-w-2xl mx-auto leading-relaxed">
+                    A comprehensive library of safety standards, security certifications, and legal terminology for the modern workforce.
+                </p>
+            </div>
+
+            <div class="flex flex-wrap justify-center gap-2 mb-16">
+                {groupedTerms.map(group => (
+                        <a href={`#letter-${group.letter}`} class="w-10 h-10 flex items-center justify-center rounded-xl bg-white dark:bg-gray-800 border border-gray-100 dark:border-gray-700 font-bold text-gray-400 hover:border-[#2196F3] hover:text-[#2196F3] transition-all">
+                            {group.letter}
+                        </a>
+                ))}
+            </div>
+
+            <div class="space-y-16">
+                {groupedTerms.map(group => (
+                        <section id={`letter-${group.letter}`} class="relative">
+                            <div class="flex items-start">
+                                <div class="sticky top-32 text-5xl font-black text-gray-200 dark:text-gray-800 w-24 hidden md:block">
+                                    {group.letter}
+                                </div>
+                                <div class="flex-1 grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                                    {group.terms.map(term => (
+                                            <a href={`/glossary/${term.slug}/`} class="group p-8 bg-white dark:bg-gray-800 rounded-3xl border border-gray-100 dark:border-gray-700 hover:border-[#2196F3] hover:shadow-xl hover:shadow-blue-500/5 transition-all">
+                                                <span class="text-xs font-bold text-[#2196F3] uppercase tracking-widest mb-3 block">{term.category}</span>
+                                                <h3 class="text-xl font-bold text-gray-900 dark:text-white group-hover:text-[#2196F3] transition-colors">
+                                                    {term.title}
+                                                </h3>
+                                                <p class="mt-4 text-sm text-gray-500 flex items-center group-hover:translate-x-1 transition-transform">
+                                                    Read Definition <span class="ml-2">→</span>
+                                                </p>
+                                            </a>
+                                    ))}
+                                </div>
+                            </div>
+                        </section>
+                ))}
+            </div>
+
+            <div class="mt-32 p-12 bg-white dark:bg-gray-800 rounded-[3rem] border border-gray-100 dark:border-gray-700 text-center shadow-sm">
+                <h2 class="text-3xl font-extrabold text-gray-900 dark:text-white mb-4">Don't just learn compliance—automate it.</h2>
+                <p class="text-gray-500 dark:text-gray-400 mb-8 max-w-xl mx-auto">AutoInSync tracks your workforce certifications so you never have to look up these terms under pressure again.</p>
+                <div class="flex flex-col sm:flex-row justify-center gap-4">
+                    <a href="/pricing/" class="px-8 py-4 bg-[#2196F3] text-white font-bold rounded-2xl hover:bg-blue-600 transition-all shadow-lg shadow-blue-500/20">
+                        View Demo
+                    </a>
+                    <a href="/contact/" class="px-8 py-4 bg-gray-100 dark:bg-gray-700 text-gray-900 dark:text-white font-bold rounded-2xl hover:bg-gray-200 dark:hover:bg-gray-600 transition-all">
+                        Talk to Sales
+                    </a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+</Layout>
