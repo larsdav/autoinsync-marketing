@@ -8,6 +8,9 @@ import tailwind from '@astrojs/tailwind';
 export default defineConfig({
     site: 'https://autoinsync.com',
     trailingSlash: 'always',
+    build: {
+        inlineStylesheets: 'always',
+    },
     image: {
         // These apply to all <Image /> components unless overridden
         service: {
