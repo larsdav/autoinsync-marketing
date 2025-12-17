@@ -1,7 +1,9 @@
 ---
 import Layout from '../layouts/Layout.astro';
 
-// --- FAQ DATA ---
+const seoTitle = "AutoInSync Help Center | FAQ & User Documentation";
+const seoDescription = "Find answers to frequently asked questions about managing safety certifications, roles, billing, and troubleshooting on the AutoInSync platform.";
+
 const faqs = [
     {
         category: 'Getting Started & Onboarding',
@@ -87,20 +89,36 @@ const faqs = [
         ]
     }
 ];
+
+// 1. Flatten FAQs for JSON-LD Schema
+const allFaqItems = faqs.flatMap(cat => cat.items);
 ---
 
 <Layout
-        title="Help Center & FAQ"
-        description="Find answers to common questions about AutoInSync, managing certifications, billing, and troubleshooting."
+        title={seoTitle}
+        description={seoDescription}
 >
+
+    <script type="application/ld+json" is:inline slot="head" set:html={JSON.stringify({
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": allFaqItems.map(item => ({
+            "@type": "Question",
+            "name": item.q,
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": item.a.replace(/<[^>]*>?/gm, '') // Strip HTML tags for clean schema text
+        }
+        }))
+    })} />
 
     <section class="py-16 sm:py-20 bg-blue-600 text-white text-center">
         <div class="max-w-4xl mx-auto px-4 sm:px-6">
             <h1 class="text-3xl font-extrabold sm:text-4xl lg:text-5xl tracking-tight mb-6">
-                Help Center
+                AutoInSync Help Center
             </h1>
             <p class="text-lg text-blue-100 max-w-2xl mx-auto mb-8">
-                How can we help you? Find answers to your questions below.
+                How can we help you? Explore our <span class="font-semibold">certification tracking documentation</span> and guides below.
             </p>
 
             <div class="relative max-w-xl mx-auto">
@@ -149,51 +167,7 @@ const faqs = [
                         </div>
                     </div>
             ))}
-
-            <div id="no-results" class="hidden text-center py-12">
-                <p class="text-xl text-slate-500">No questions found matching your search.</p>
-            </div>
-
         </div>
     </section>
 
 </Layout>
-
-<script>
-    const searchInput = document.getElementById('faq-search');
-    const categories = document.querySelectorAll('.faq-category');
-    const items = document.querySelectorAll('.faq-item');
-    const noResults = document.getElementById('no-results');
-
-    if (searchInput) {
-        searchInput.addEventListener('input', (e) => {
-            const term = (e.target as HTMLInputElement).value.toLowerCase();
-            let hasVisibleItems = false;
-
-            categories.forEach(category => {
-                let hasVisibleInCategory = false;
-                const categoryItems = category.querySelectorAll('.faq-item');
-
-                categoryItems.forEach(item => {
-                    const question = item.querySelector('summary span')?.textContent?.toLowerCase() || '';
-                    const answer = item.querySelector('div')?.textContent?.toLowerCase() || '';
-
-                    if (question.includes(term) || answer.includes(term)) {
-                        (item as HTMLElement).style.display = 'block';
-                        hasVisibleInCategory = true;
-                        hasVisibleItems = true;
-                    } else {
-                        (item as HTMLElement).style.display = 'none';
-                    }
-                });
-
-                // Hide empty categories
-                (category as HTMLElement).style.display = hasVisibleInCategory ? 'block' : 'none';
-            });
-
-            if (noResults) {
-                noResults.style.display = hasVisibleItems ? 'none' : 'block';
-            }
-        });
-    }
-</script>

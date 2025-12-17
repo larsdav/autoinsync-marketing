@@ -3,6 +3,7 @@ import { getCollection, render } from 'astro:content';
 import PublicHeader from '../../components/layout/PublicHeader.jsx';
 import Footer from '../../components/layout/Footer.astro';
 import { Image } from 'astro:assets';
+import BaseHead from "../../components/layout/BaseHead.astro";
 
 // 1. Generate a path for every blog post
 export async function getStaticPaths() {
@@ -54,14 +55,28 @@ const resolveImage = (imagePayload, altFallback = "Blog post image") => {
 
 // Call the helper for the main post image
 const resolvedImage = resolveImage(entry.data.image, entry.data.imageAlt || entry.data.title);
+const ogImage = entry.data.image?.src || '/og-default.jpg';
 ---
 
 <html lang="en">
 <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width" />
-    <title>{entry.data.title} | AutoInSync Blog</title>
-    <meta name="description" content={entry.data.description} />
+    <script type="application/ld+json" is:inline set:html={JSON.stringify({
+        "@context": "https://schema.org",
+        "@type": "BlogPosting",
+        "headline": entry.data.title,
+        "description": entry.data.description,
+        "image": [new URL(ogImage, Astro.site)],
+        "datePublished": entry.data.pubDate.toISOString(),
+        "author": {
+            "@type": "Person",
+            "name": entry.data.author
+        }
+    })} />
+    <BaseHead
+            title={`${entry.data.title} | AutoInSync Blog`}
+            description={entry.data.description}
+            image={ogImage}
+    />
 </head>
 <body class="bg-gray-50 dark:bg-gray-900 font-sans text-gray-900 dark:text-white">
 

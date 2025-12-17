@@ -3,11 +3,10 @@ import { getCollection } from 'astro:content';
 import PublicHeader from '../../components/layout/PublicHeader.jsx';
 import Footer from "../../components/layout/Footer.astro";
 import { Image } from 'astro:assets';
+// 1. Import your SEO component if you created one, or we can use the head directly
+import BaseHead from '../../components/layout/BaseHead.astro';
 
-// 1. Get all blog posts
 const allPosts = await getCollection('blog');
-
-// 2. Sort by Date (Newest First)
 const sortedPosts = allPosts.sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
 
 const formatDate = (date) => {
@@ -18,40 +17,49 @@ const formatDate = (date) => {
     });
 };
 
-const resolveImage = (imagePayload, altFallback = "Blog post image") => {
-    if (!imagePayload) return { src: null, alt: altFallback };
-
-    // Case 1: Astro Local Image (The payload is an object containing metadata)
-    if (typeof imagePayload === 'object' && imagePayload.src) {
-        return {
-            src: imagePayload.src,
-            alt: altFallback
-        };
-    }
-
-    // Case 2: Remote URL object { url: "...", alt: "..." }
-    if (typeof imagePayload === 'object' && imagePayload.url) {
-        return {
-            src: imagePayload.url,
-            alt: imagePayload.alt || altFallback
-        };
-    }
-
-    // Case 3: Raw string
-    if (typeof imagePayload === 'string') {
-        return { src: imagePayload, alt: altFallback };
-    }
-
-    return { src: null, alt: altFallback };
-};
+// SEO Constants
+const seoTitle = "AutoInSync Blog | Workforce Compliance & Safety Insights";
+const seoDescription = "Stay updated with the latest in OSHA compliance, safety certification tracking, and workforce management tips for skilled trades.";
 ---
 
 <html lang="en">
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width" />
-    <title>Blog | AutoInSync</title>
-    <meta name="description" content="Latest news, compliance tips, and updates from the AutoInSync team." />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <title>{seoTitle}</title>
+    <meta name="title" content={seoTitle} />
+    <meta name="description" content={seoDescription} />
+
+    <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={Astro.url} />
+    <meta property="og:title" content={seoTitle} />
+    <meta property="og:description" content={seoDescription} />
+    <meta property="og:image" content={new URL('/og-blog.jpg', Astro.url)} />
+
+    <meta property="twitter:card" content="summary_large_image" />
+    <meta property="twitter:url" content={Astro.url} />
+    <meta property="twitter:title" content={seoTitle} />
+    <meta property="twitter:description" content={seoDescription} />
+    <meta property="twitter:image" content={new URL('/og-blog.jpg', Astro.url)} />
+
+    <script type="application/ld+json" is:inline set:html={JSON.stringify({
+        "@context": "https://schema.org",
+        "@type": "Blog",
+        "name": "AutoInSync Compliance Blog",
+        "description": seoDescription,
+        "publisher": {
+            "@type": "Organization",
+            "name": "AutoInSync",
+            "logo": {
+                "@type": "ImageObject",
+                "url": "https://autoinsync.com/favicon.svg"
+            }
+        }
+    })} />
 </head>
 <body class="bg-gray-50 dark:bg-gray-900 font-sans antialiased text-gray-900 dark:text-white">
 
@@ -64,14 +72,12 @@ const resolveImage = (imagePayload, altFallback = "Blog post image") => {
             Latest News & <span class="text-[#2196F3]">Insights</span>
         </h1>
         <p class="text-lg text-gray-600 dark:text-gray-400 max-w-2xl mx-auto">
-            Tips on compliance management, product updates, and industry news for technicians and team leaders.
+            Expert advice on <span class="font-semibold">compliance management</span>, safety standards, and industry news for skilled trades.
         </p>
     </div>
 
     <div class="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
         {sortedPosts.map((post) => {
-            const { src, alt } = resolveImage(post.data.image, post.data.imageAlt || post.data.title);
-
             return (
                     <article class="flex flex-col bg-white dark:bg-gray-800 rounded-2xl shadow-sm hover:shadow-lg border border-gray-100 dark:border-gray-700 overflow-hidden transition-all duration-300 group">
                         <a href={`/blog/${post.id}`} class="block flex-1">
@@ -82,11 +88,11 @@ const resolveImage = (imagePayload, altFallback = "Blog post image") => {
                                                 src={post.data.image}
                                                 alt={post.data.imageAlt || post.data.title}
                                                 width={600}
-                                    height={400}
-                                quality="mid"
-                                format="webp"
-                                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                                />
+                                                height={400}
+                                                quality="mid"
+                                                format="webp"
+                                                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                                        />
                                 ) : (
                                         <div class="w-full h-full flex items-center justify-center text-gray-400">
                                             <svg class="w-12 h-12" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>

@@ -1,26 +1,62 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import PricingCalculator from '../components/PricingCalculator.jsx';
+
+// SEO Constants
+const seoTitle = "Simple Pricing for Compliance Automation | AutoInSync";
+const seoDescription = "View AutoInSync pricing plans. Start tracking technician certifications for free, or scale with our Pro and Enterprise plans. No hidden fees.";
 ---
 
 <Layout
-        title="Simple, Transparent Pricing"
-        description="Choose the plan that fits your team size. No hidden fees, cancel anytime."
+        title={seoTitle}
+        description={seoDescription}
 >
+    <script type="application/ld+json" is:inline slot="head" set:html={JSON.stringify({
+        "@context": "https://schema.org",
+        "@type": "Product",
+        "name": "AutoInSync Compliance Platform",
+        "description": "Automated certification and license tracking software for skilled trades.",
+        "brand": {
+            "@type": "Brand",
+            "name": "AutoInSync"
+        },
+        "offers": {
+            "@type": "AggregateOffer",
+            "priceCurrency": "USD",
+            "lowPrice": "0",
+            "offerCount": "3",
+            "availability": "https://schema.org/InStock"
+        }
+    })} />
+
     <div class="bg-gray-50 dark:bg-gray-900 min-h-screen">
 
         <div class="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 text-center">
             <h1 class="text-4xl font-extrabold text-gray-900 dark:text-white tracking-tight sm:text-5xl">
-                Pricing that scales with you
+                Affordable <span class="text-indigo-600">Compliance Tracking</span> Pricing
             </h1>
-            <p className="mt-4 text-xl text-gray-600 dark:text-gray-300 max-w-2xl mx-auto">
-                Start for free, then upgrade as your team grows. All plans include our core compliance automation features.
+            <p class="mt-4 text-xl text-gray-600 dark:text-gray-300 max-w-2xl mx-auto">
+                Start for free, then upgrade as your team grows. All plans include our core <span class="font-semibold">compliance automation</span> features.
             </p>
         </div>
 
         <div class="max-w-7xl mx-auto px-4 sm:px-6 pb-24">
             <PricingCalculator client:load />
         </div>
+
+        <section class="max-w-3xl mx-auto px-4 pb-24">
+            <h2 class="text-2xl font-bold text-gray-900 dark:text-white mb-8 text-center">Pricing FAQ</h2>
+            <div class="space-y-6">
+                <div>
+                    <h3 class="font-bold text-gray-900 dark:text-white">Is there a free trial?</h3>
+                    <p class="text-gray-600 dark:text-gray-400">Yes! Our Starter plan is free forever for small teams. No credit card required.</p>
+                </div>
+                <div>
+                    <h3 class="font-bold text-gray-900 dark:text-white">Can I cancel my subscription?</h3>
+                    <p class="text-gray-600 dark:text-gray-400">Absolutely. You can cancel or change your plan at any time from your dashboard settings.</p>
+                </div>
+            </div>
+        </section>
 
     </div>
 </Layout>
