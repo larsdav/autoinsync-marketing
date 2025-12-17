@@ -1,0 +1,62 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import ComparisonTable from "../../components/ComparisonTable.astro";
+---
+
+<Layout
+        title="Why Compliance Spreadsheets Fail | AutoInSync"
+        description="Stop tracking safety certs in Excel. Discover the hidden risks of manual compliance and how AutoInSync automates your audit readiness.">
+
+    <main class="max-w-5xl mx-auto px-4 py-16 lg:py-24">
+        <div class="text-center mb-16">
+            <h1 class="text-4xl md:text-6xl font-extrabold mb-6">
+                The "Silent Killer" of <span class="text-red-500">Compliance</span>: The Spreadsheet
+            </h1>
+            <p class="text-xl text-gray-600 dark:text-gray-400 max-w-3xl mx-auto leading-relaxed">
+                Spreadsheets aren't built for 2026 mandates. They are reactive, static, and prone to human error. If you are tracking 50+ technicians in a grid, you are one typo away from a willful violation.
+            </p>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-8 mb-20">
+            <div class="p-8 bg-red-50 dark:bg-red-900/10 rounded-2xl border border-red-100 dark:border-red-900/30 text-center">
+                <div class="text-3xl mb-4 text-red-500 font-bold">88%</div>
+                <p class="text-sm font-semibold mb-2">Error Rate</p>
+                <p class="text-xs text-gray-600 dark:text-gray-400">Academic studies show 88% of all spreadsheets contain at least one error.</p>
+            </div>
+            <div class="p-8 bg-orange-50 dark:bg-orange-900/10 rounded-2xl border border-orange-100 dark:border-orange-900/30 text-center">
+                <div class="text-3xl mb-4 text-orange-500 font-bold">0</div>
+                <p class="text-sm font-semibold mb-2">Live Alerts</p>
+                <p class="text-xs text-gray-600 dark:text-gray-400">Spreadsheets don't email you when a tech's NFPA 70E cert expires tomorrow.</p>
+            </div>
+            <div class="p-8 bg-blue-50 dark:bg-blue-900/10 rounded-2xl border border-blue-100 dark:border-blue-900/30 text-center">
+                <div class="text-3xl mb-4 text-blue-500 font-bold">40+</div>
+                <p class="text-sm font-semibold mb-2">Hours Lost</p>
+                <p class="text-xs text-gray-600 dark:text-gray-400">Average time safety managers spend per month manually updating records.</p>
+            </div>
+        </div>
+
+        <h2 class="text-3xl font-bold text-center mb-8">How we compare</h2>
+        <ComparisonTable compareWith="spreadsheets" />
+
+        <section class="mt-20 prose prose-lg dark:prose-invert max-w-none">
+            <div class="grid md:grid-cols-2 gap-16">
+                <div>
+                    <h3>The Cost of "Free"</h3>
+                    <p>Excel comes with your computer, so it feels free. But calculate the <strong>hourly rate</strong> of your most experienced safety manager manually checking folders. AutoInSync usually pays for itself in the first 48 hours of use.</p>
+                </div>
+                <div>
+                    <h3>Audit-Ready in Seconds</h3>
+                    <p>When a GC asks for proof of training, spreadsheet users scramble for hours. AutoInSync users send a <strong>Public Audit Link</strong> in five seconds. Which company looks more professional?</p>
+                </div>
+            </div>
+        </section>
+
+        <div class="mt-24 text-center p-12 bg-[#2196F3] rounded-3xl text-white">
+            <h2 class="text-3xl font-bold mb-4 text-white">Ditch the grid today.</h2>
+            <p class="mb-8 text-blue-100 text-lg">Join 100+ trade contractors who moved from Excel to AutoInSync.</p>
+            <a href="/pricing/" class="inline-block px-8 py-4 bg-white text-[#2196F3] rounded-xl font-bold text-lg hover:bg-gray-100 transition-all shadow-lg">
+                View Pricing & Get Started
+            </a>
+        </div>
+    </main>
+</Layout>

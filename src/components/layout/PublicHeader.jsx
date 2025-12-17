@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, {useEffect, useState} from 'react';
 import Button from '../ui/Button.jsx';
 import { icons } from '../lib/icons.jsx';
 
@@ -7,16 +7,47 @@ import AutoInSyncLogo from '../../assets/AutoInSync_Logo.jpg';
 
 const PublicHeader = ({ currentPath = '/' }) => {
     const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+    const [isSolutionsOpen, setIsSolutionsOpen] = useState(false); // Mobile sub-menu state
+    const [isScrolled, setIsScrolled] = useState(false);
+
+    useEffect(() => {
+        const handleScroll = () => {
+            if (window.scrollY > 20) {
+                setIsScrolled(true);
+            } else {
+                setIsScrolled(false);
+            }
+        };
+
+        window.addEventListener('scroll', handleScroll);
+        return () => window.removeEventListener('scroll', handleScroll);
+    }, []);
+
+    const industries = [
+        { label: 'Electrical', to: '/solutions/electrical/' },
+        { label: 'HVAC', to: '/solutions/hvac/' },
+        { label: 'Plumbing', to: '/solutions/plumbing/' },
+        { label: 'General Contracting', to: '/solutions/general-contracting/' },
+        { label: 'Heavy Equipment', to: '/solutions/heavy-equipment/' },
+        { label: 'Welding', to: '/solutions/welding/' },
+        { label: 'Healthcare', to: '/solutions/healthcare/' },
+        { label: 'Pharmacy', to: '/solutions/pharmacy/' },
+        { label: 'IT Professionals', to: '/solutions/it-professionals/' },
+        { label: 'Low Voltage', to: '/solutions/low-voltage/' },
+        { label: 'Fire Safety', to: '/solutions/fire-safety/' },
+        { label: 'Construction Mgmt', to: '/solutions/construction-management/' },
+        { label: 'Landscaping', to: '/solutions/landscaping/'}
+    ];
+
 
     // Hardcoded links for the Marketing Site
     const navLinks = [
-        { label: 'Features', to: '/features' },
-        { label: 'Use Cases', to: '/use-cases' },
-        { label: 'Pricing', to: '/pricing' },
-        { label: 'Blog', to: '/blog' }, // Added Blog Link
-        { label: 'About', to: '/about' },
-        { label: 'FAQ', to: '/help' },
-        { label: 'Contact', to: '/contact' }
+        { label: 'Features', to: '/features/' },
+        { label: 'Pricing', to: '/pricing/' },
+        { label: 'Blog', to: '/blog/' }, // Added Blog Link
+        { label: 'About', to: '/about/' },
+        { label: 'FAQ', to: '/faqs/' },
+        { label: 'Contact', to: '/contact/' }
     ];
 
     // External Links to your App
@@ -26,9 +57,16 @@ const PublicHeader = ({ currentPath = '/' }) => {
 
     // Helper to check active state
     const isActive = (path) => currentPath === path || (path !== '/' && currentPath.startsWith(path));
+    const isSolutionsActive = currentPath.startsWith('/solutions');
 
     return (
-        <header className="bg-white/80 dark:bg-gray-800/80 backdrop-blur-md sticky top-0 z-50 border-b border-gray-200 dark:border-gray-700">
+        <header
+            className={`fixed top-0 z-50 w-full transition-all duration-300 border-b ${
+                isScrolled
+                    ? 'bg-white/90 dark:bg-gray-900/90 backdrop-blur-md border-gray-200 dark:border-gray-700 py-3 shadow-sm'
+                    : 'bg-transparent border-transparent py-5'
+            }`}
+        >
             <div className="max-w-7xl mx-auto px-4 sm:px-6 py-3 sm:py-4 flex justify-between items-center">
 
                 {/* Logo */}
@@ -44,7 +82,35 @@ const PublicHeader = ({ currentPath = '/' }) => {
                 </a>
 
                 {/* Desktop Navigation */}
-                <nav className="hidden md:flex space-x-6 lg:space-x-8">
+                <nav className="hidden md:flex items-center space-x-4 lg:space-x-8">
+                    {/* Solutions Dropdown */}
+                    <div className="relative group">
+                        <button
+                            className={`flex items-center gap-1 text-sm font-semibold transition-colors duration-200 py-2 ${
+                                isSolutionsActive
+                                    ? 'text-[#2196F3] dark:text-blue-400'
+                                    : 'text-gray-600 dark:text-gray-300 hover:text-[#2196F3]'
+                            }`}
+                        >
+                            Solutions
+                            <svg className="w-4 h-4 transition-transform group-hover:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path d="M19 9l-7 7-7-7" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"></path>
+                            </svg>
+                        </button>
+
+                        <div className="absolute top-full left-0 w-64 bg-white dark:bg-gray-800 border border-gray-100 dark:border-gray-700 rounded-2xl shadow-xl opacity-0 translate-y-2 pointer-events-none group-hover:opacity-100 group-hover:translate-y-0 group-hover:pointer-events-auto transition-all duration-200 p-2">
+                            {industries.map((ind) => (
+                                <a
+                                    key={ind.to}
+                                    href={ind.to}
+                                    className="block px-4 py-3 text-sm font-medium text-gray-600 dark:text-gray-300 hover:bg-blue-50 dark:hover:bg-blue-900/30 hover:text-[#2196F3] rounded-xl transition-colors"
+                                >
+                                    {ind.label}
+                                </a>
+                            ))}
+                        </div>
+                    </div>
+
                     {navLinks.map(({ label, to }) => (
                         <a
                             key={to}
@@ -97,15 +163,43 @@ const PublicHeader = ({ currentPath = '/' }) => {
 
             {/* Mobile Menu Drawer */}
             {isMobileMenuOpen && (
-                <div className="md:hidden absolute top-full left-0 w-full bg-white dark:bg-gray-800 border-t border-gray-200 dark:border-gray-700 shadow-xl animate-in slide-in-from-top-2 duration-200">
+                <div className="md:hidden absolute top-full left-0 w-full bg-white dark:bg-gray-800 border-t border-gray-200 dark:border-gray-700 shadow-xl overflow-y-auto max-h-[calc(100vh-70px)]">
                     <nav className="flex flex-col space-y-1 px-4 py-4">
+
+                        {/* Mobile Solutions Section */}
+                        <div>
+                            <button
+                                onClick={() => setIsSolutionsOpen(!isSolutionsOpen)}
+                                className="flex items-center justify-between w-full px-3 py-2 text-base font-medium text-gray-600 dark:text-gray-300"
+                            >
+                                Solutions
+                                <svg className={`w-5 h-5 transition-transform ${isSolutionsOpen ? 'rotate-180' : ''}`} fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path d="M19 9l-7 7-7-7" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"></path>
+                                </svg>
+                            </button>
+                            {isSolutionsOpen && (
+                                <div className="pl-6 space-y-1 mt-1 border-l-2 border-gray-100 dark:border-gray-700 ml-3">
+                                    {industries.map((ind) => (
+                                        <a
+                                            key={ind.to}
+                                            href={ind.to}
+                                            className="block px-3 py-2 text-sm font-medium text-gray-500 dark:text-gray-400 hover:text-[#2196F3]"
+                                            onClick={() => setIsMobileMenuOpen(false)}
+                                        >
+                                            {ind.label}
+                                        </a>
+                                    ))}
+                                </div>
+                            )}
+                        </div>
+
                         {navLinks.map(({ label, to }) => (
                             <a
                                 key={to}
                                 href={to}
                                 className={`block px-3 py-2 rounded-md text-base font-medium transition-colors duration-200 ${
                                     isActive(to)
-                                        ? 'bg-[#2196F3]/10 dark:bg-[#2196F3]/20 text-[#2196F3] dark:text-white'
+                                        ? 'bg-[#2196F3]/10 text-[#2196F3]'
                                         : 'text-gray-600 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700'
                                 }`}
                                 onClick={() => setIsMobileMenuOpen(false)}

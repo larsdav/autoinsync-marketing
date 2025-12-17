@@ -1,0 +1,107 @@
+---
+interface Props {
+    compareWith?: 'drata' | 'vanta' | 'procore' | 'safetyculture' | 'spreadsheets' | 'all';
+}
+
+const { compareWith = 'all' } = Astro.props;
+
+const features = [
+    {
+        name: "Primary Focus",
+        auto: "Trades & Lean Teams",
+        vanta: "IT Security/SaaS",
+        drata: "Global Enterprise",
+        procore: "Project Mgmt",
+        safetyculture: "Inspections",
+        manual: "Data Entry"
+    },
+    {
+        name: "Setup Speed",
+        auto: "Instant/Hours",
+        vanta: "Weeks",
+        drata: "Months",
+        procore: "Months",
+        safetyculture: "Days",
+        manual: "Infinite"
+    },
+    {
+        name: "Cert Tracking (NFPA/OSHA)",
+        auto: "✅ Native",
+        vanta: "❌ Limited",
+        drata: "❌ No",
+        procore: "⚠️ Manual",
+        safetyculture: "⚠️ Manual",
+        manual: "⚠️ Prone to Error"
+    },
+    {
+        name: "Mobile Evidence Capture",
+        auto: "✅ Mobile-First",
+        vanta: "❌ Desktop-Only",
+        drata: "❌ Desktop-Only",
+        procore: "⚠️ Clunky",
+        safetyculture: "✅ Native",
+        manual: "📸 Manual"
+    },
+    {
+        name: "Automated Alerts",
+        auto: "✅ 90/60/30 Day",
+        vanta: "✅ Yes",
+        drata: "✅ Yes",
+        procore: "❌ Restricted",
+        safetyculture: "⚠️ Checklist-based",
+        manual: "❌ None"
+    },
+    {
+        name: "Cost",
+        auto: "Affordable/Fixed",
+        vanta: "High/Variable",
+        drata: "Very High",
+        procore: "Very High",
+        safetyculture: "Per User/Seat",
+        manual: "Hidden Labor"
+    },
+];
+
+// Logic to determine which columns to show
+const showVanta = compareWith === 'all' || compareWith === 'vanta';
+const showDrata = compareWith === 'all' || compareWith === 'drata';
+const showProcore = compareWith === 'all' || compareWith === 'procore';
+const showSafety = compareWith === 'all' || compareWith === 'safetyculture';
+const showManual = true;
+---
+
+<div class="my-12 overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-xl dark:border-gray-800 dark:bg-gray-900">
+    <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse min-w-[700px]">
+            <thead>
+            <tr class="bg-gray-50 dark:bg-gray-800/50">
+                <th class="p-5 text-xs font-bold uppercase tracking-wider text-gray-500 border-b border-gray-200 dark:border-gray-800 sticky left-0 bg-gray-50 dark:bg-gray-900 z-10">Feature</th>
+                <th class="p-5 text-xs font-bold uppercase tracking-wider text-[#2196F3] border-b-2 border-[#2196F3] bg-blue-50/50 dark:bg-blue-900/20">AutoInSync</th>
+                {showVanta && <th class="p-5 text-xs font-bold uppercase tracking-wider text-gray-400 border-b border-gray-200 dark:border-gray-800">Vanta</th>}
+                {showDrata && <th class="p-5 text-xs font-bold uppercase tracking-wider text-gray-400 border-b border-gray-200 dark:border-gray-800">Drata</th>}
+                {showProcore && <th class="p-5 text-xs font-bold uppercase tracking-wider text-gray-400 border-b border-gray-200 dark:border-gray-800">Procore</th>}
+                {showSafety && <th class="p-5 text-xs font-bold uppercase tracking-wider text-gray-400 border-b border-gray-200 dark:border-gray-800">SafetyCulture</th>}
+                {showManual && <th class="p-5 text-xs font-bold uppercase tracking-wider text-gray-400 border-b border-gray-200 dark:border-gray-800">Excel/Docs</th>}
+            </tr>
+            </thead>
+            <tbody class="divide-y divide-gray-100 dark:divide-gray-800">
+            {features.map((f) => (
+                    <tr class="group hover:bg-gray-50 dark:hover:bg-gray-800/30 transition-colors">
+                        <td class="p-5 font-semibold text-gray-900 dark:text-white border-r border-gray-100 dark:border-gray-800 sticky left-0 bg-white dark:bg-gray-900 z-10 group-hover:bg-gray-50 dark:group-hover:bg-gray-800/30">{f.name}</td>
+                        <td class="p-5 text-[#2196F3] font-bold bg-blue-50/30 dark:bg-blue-900/10">
+                            <div class="flex items-center gap-2">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path></svg>
+                                {f.auto}
+                            </div>
+                        </td>
+                        {showVanta && <td class="p-5 text-gray-500 dark:text-gray-400 text-sm">{f.vanta}</td>}
+                        {showDrata && <td class="p-5 text-gray-500 dark:text-gray-400 text-sm">{f.drata}</td>}
+                        {showProcore && <td class="p-5 text-gray-500 dark:text-gray-400 text-sm">{f.procore}</td>}
+                        {showSafety && <td class="p-5 text-gray-500 dark:text-gray-400 text-sm">{f.safetyculture}</td>}
+                        {showManual && <td class="p-5 text-gray-400 dark:text-gray-600 text-sm italic">{f.manual}</td>}
+                    </tr>
+            ))}
+            </tbody>
+        </table>
+    </div>
+</div>

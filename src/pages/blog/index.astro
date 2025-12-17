@@ -1,13 +1,16 @@
 ---
 import { getCollection } from 'astro:content';
+import { Image } from 'astro:assets';
+import Layout from '../../layouts/Layout.astro';
 import PublicHeader from '../../components/layout/PublicHeader.jsx';
 import Footer from "../../components/layout/Footer.astro";
-import { Image } from 'astro:assets';
-// 1. Import your SEO component if you created one, or we can use the head directly
-import BaseHead from '../../components/layout/BaseHead.astro';
 
 const allPosts = await getCollection('blog');
 const sortedPosts = allPosts.sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+
+// Split the posts: first one is featured, others go in the grid
+const featuredPost = sortedPosts[0];
+const remainingPosts = sortedPosts.slice(1);
 
 const formatDate = (date) => {
     return new Date(date).toLocaleDateString('en-US', {
@@ -17,72 +20,78 @@ const formatDate = (date) => {
     });
 };
 
-// SEO Constants
 const seoTitle = "AutoInSync Blog | Workforce Compliance & Safety Insights";
 const seoDescription = "Stay updated with the latest in OSHA compliance, safety certification tracking, and workforce management tips for skilled trades.";
 ---
 
-<html lang="en">
-<head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.ico" />
+<Layout title={seoTitle} description={seoDescription}>
+    <PublicHeader client:load currentPath="/blog" />
 
-    <title>{seoTitle}</title>
-    <meta name="title" content={seoTitle} />
-    <meta name="description" content={seoDescription} />
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 pt-24 pb-12 sm:pt-32 sm:pb-20 lg:pt-40">
 
-    <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
+        <div class="text-center mb-16">
+            <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight mb-6 leading-tight">
+                Latest News & <span class="text-[#2196F3]">Insights</span>
+            </h1>
+            <p class="text-xl text-gray-600 dark:text-gray-400 max-w-2xl mx-auto leading-relaxed">
+                Expert advice on <span class="font-semibold text-gray-900 dark:text-white">compliance management</span>, safety standards, and industry news for skilled trades.
+            </p>
+        </div>
 
-    <meta property="og:type" content="website" />
-    <meta property="og:url" content={Astro.url} />
-    <meta property="og:title" content={seoTitle} />
-    <meta property="og:description" content={seoDescription} />
-    <meta property="og:image" content={new URL('/og-blog.jpg', Astro.url)} />
+        {/* FEATURED POST SECTION */}
+        {featuredPost && (
+                <div class="mb-16">
+                    <article class="relative bg-white dark:bg-gray-800 rounded-[2.5rem] shadow-xl border border-gray-100 dark:border-gray-700 overflow-hidden group">
+                        <a href={`/blog/${featuredPost.id}/`} class="flex flex-col lg:flex-row min-h-[400px]">
 
-    <meta property="twitter:card" content="summary_large_image" />
-    <meta property="twitter:url" content={Astro.url} />
-    <meta property="twitter:title" content={seoTitle} />
-    <meta property="twitter:description" content={seoDescription} />
-    <meta property="twitter:image" content={new URL('/og-blog.jpg', Astro.url)} />
+                            <div class="lg:w-3/5 relative h-64 lg:h-auto overflow-hidden">
+                                {featuredPost.data.image ? (
+                                        <Image
+                                                src={featuredPost.data.image}
+                                                alt={featuredPost.data.imageAlt || featuredPost.data.title}
+                                                width={1200}
+                                                height={800}
+                                                quality="high"
+                                                format="webp"
+                                                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                                        />
+                                ) : (
+                                        <div class="w-full h-full bg-slate-100 dark:bg-slate-700 flex items-center justify-center text-slate-400">
+                                            <svg class="w-20 h-20" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2m-4-3H9M7 16h6M7 8h6v4H7V8z"></path></svg>
+                                        </div>
+                                )}
+                                <div class="absolute top-6 left-6">
+                                <span class="bg-[#2196F3] text-white text-xs font-bold uppercase tracking-widest px-4 py-2 rounded-full shadow-lg">
+                                    Featured Post
+                                </span>
+                                </div>
+                            </div>
 
-    <script type="application/ld+json" is:inline set:html={JSON.stringify({
-        "@context": "https://schema.org",
-        "@type": "Blog",
-        "name": "AutoInSync Compliance Blog",
-        "description": seoDescription,
-        "publisher": {
-            "@type": "Organization",
-            "name": "AutoInSync",
-            "logo": {
-                "@type": "ImageObject",
-                "url": "https://autoinsync.com/favicon.svg"
-            }
-        }
-    })} />
-</head>
-<body class="bg-gray-50 dark:bg-gray-900 font-sans antialiased text-gray-900 dark:text-white">
+                            <div class="lg:w-2/5 p-8 lg:p-12 flex flex-col justify-center">
+                                <div class="flex items-center text-xs font-bold uppercase tracking-widest text-[#2196F3] mb-4">
+                                    {formatDate(featuredPost.data.pubDate)}
+                                </div>
+                                <h2 class="text-3xl lg:text-4xl font-extrabold text-gray-900 dark:text-white mb-6 group-hover:text-[#2196F3] transition-colors leading-tight">
+                                    {featuredPost.data.title}
+                                </h2>
+                                <p class="text-lg text-gray-600 dark:text-gray-300 mb-8 leading-relaxed line-clamp-4">
+                                    {featuredPost.data.description}
+                                </p>
+                                <div class="flex items-center text-[#2196F3] font-bold text-lg mt-auto">
+                                    Read Article <span class="ml-2 transition-transform group-hover:translate-x-2">→</span>
+                                </div>
+                            </div>
+                        </a>
+                    </article>
+                </div>
+        )}
 
-<PublicHeader client:load currentPath="/blog" />
-
-<main class="max-w-7xl mx-auto px-4 sm:px-6 py-12 sm:py-20">
-
-    <div class="text-center mb-16">
-        <h1 class="text-4xl sm:text-5xl font-extrabold tracking-tight mb-4">
-            Latest News & <span class="text-[#2196F3]">Insights</span>
-        </h1>
-        <p class="text-lg text-gray-600 dark:text-gray-400 max-w-2xl mx-auto">
-            Expert advice on <span class="font-semibold">compliance management</span>, safety standards, and industry news for skilled trades.
-        </p>
-    </div>
-
-    <div class="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
-        {sortedPosts.map((post) => {
-            return (
-                    <article class="flex flex-col bg-white dark:bg-gray-800 rounded-2xl shadow-sm hover:shadow-lg border border-gray-100 dark:border-gray-700 overflow-hidden transition-all duration-300 group">
-                        <a href={`/blog/${post.id}`} class="block flex-1">
-
-                            <div class="h-48 w-full bg-gray-100 dark:bg-gray-700 overflow-hidden relative">
+        {/* REMAINING POSTS GRID */}
+        <div class="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+            {remainingPosts.map((post) => (
+                    <article class="flex flex-col bg-white dark:bg-gray-800 rounded-3xl shadow-sm hover:shadow-xl border border-gray-100 dark:border-gray-700 overflow-hidden transition-all duration-300 group">
+                        <a href={`/blog/${post.id}/`} class="block flex-1">
+                            <div class="h-56 w-full bg-gray-100 dark:bg-gray-700 overflow-hidden relative">
                                 {post.data.image ? (
                                         <Image
                                                 src={post.data.image}
@@ -99,43 +108,34 @@ const seoDescription = "Stay updated with the latest in OSHA compliance, safety 
                                         </div>
                                 )}
                             </div>
-
-                            <div class="p-6 flex flex-col h-full">
-                                <div class="flex items-center justify-between text-sm text-gray-500 dark:text-gray-400 mb-3">
+                            <div class="p-8 flex flex-col h-full">
+                                <div class="flex items-center justify-between text-xs font-bold uppercase tracking-widest text-gray-500 dark:text-gray-400 mb-4">
                                     <time datetime={post.data.pubDate.toISOString()}>
                                         {formatDate(post.data.pubDate)}
                                     </time>
-                                    <span class="text-[#2196F3] font-medium">
-                                    {(post.data.tags && post.data.tags.length > 0) ? post.data.tags[0] : 'Update'}
+                                    <span class="text-[#2196F3]">
+                                    {(post.data.tags && post.data.tags.length > 0) ? post.data.tags[0] : 'Insight'}
                                 </span>
                                 </div>
-
-                                <h3 class="text-xl font-bold text-gray-900 dark:text-white mb-3 group-hover:text-[#2196F3] transition-colors line-clamp-2">
+                                <h3 class="text-2xl font-bold text-gray-900 dark:text-white mb-4 group-hover:text-[#2196F3] transition-colors line-clamp-2 leading-tight">
                                     {post.data.title}
                                 </h3>
-
-                                <p class="text-gray-600 dark:text-gray-300 text-sm line-clamp-3 mb-4 flex-1">
+                                <p class="text-gray-600 dark:text-gray-300 mb-6 flex-1 leading-relaxed">
                                     {post.data.description}
                                 </p>
-
-                                <div class="flex items-center text-[#2196F3] font-semibold text-sm mt-auto">
-                                    Read more <span class="ml-1 transition-transform group-hover:translate-x-1">→</span>
+                                <div class="flex items-center text-[#2196F3] font-bold text-sm mt-auto">
+                                    Read Full Article <span class="ml-2 transition-transform group-hover:translate-x-1">→</span>
                                 </div>
                             </div>
                         </a>
                     </article>
-            );
-        })}
-    </div>
+            ))}
+        </div>
 
-    {allPosts.length === 0 && (
-            <div class="text-center py-20 text-gray-500">
-                <p class="text-xl">No posts found yet. Check back soon!</p>
-            </div>
-    )}
-
-</main>
-
-<Footer />
-</body>
-</html>
+        {allPosts.length === 0 && (
+                <div class="text-center py-32 bg-white dark:bg-gray-800 rounded-3xl border border-dashed border-gray-200 dark:border-gray-700">
+                    <p class="text-xl text-gray-500">No insights published yet. Check back soon!</p>
+                </div>
+        )}
+    </main>
+</Layout>

@@ -10,6 +10,7 @@ interface Props {
 import '../styles/global.css';
 import PublicHeader from '../components/layout/PublicHeader.jsx';
 import Footer from '../components/layout/Footer.astro';
+import CookieConsent from '../components/ui/CookieConsent.jsx';
 
 const {
     title,
@@ -54,11 +55,11 @@ const currentPath = Astro.url.pathname;
 
 <PublicHeader client:load currentPath={currentPath} />
 
-<main class="pt-20">
+<main>
     <slot />
 </main>
 
 <Footer />
-
+<CookieConsent client:load />
 </body>
 </html>

@@ -1,0 +1,37 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import ComparisonTable from "../../components/ComparisonTable.astro";
+---
+
+<Layout
+        title="AutoInSync vs SafetyCulture (iAuditor) | Compliance vs. Inspections"
+        description="SafetyCulture is great for daily checklists. AutoInSync is built for long-term certification tracking and automated audit readiness. Compare now.">
+
+    <main class="max-w-6xl mx-auto px-4 py-16 lg:py-24">
+        <div class="text-center mb-16">
+            <h1 class="text-4xl md:text-6xl font-extrabold mb-6">AutoInSync vs <span class="text-[#000]">SafetyCulture</span></h1>
+            <p class="text-xl text-gray-600 dark:text-gray-400 max-w-3xl mx-auto leading-relaxed">
+                SafetyCulture (iAuditor) is a world-class checklist tool. But checklists aren't a compliance strategy. AutoInSync automates the credentials that make those checklists legal.
+            </p>
+        </div>
+
+        <ComparisonTable compareWith="safetyculture" />
+
+        <div class="mt-20 space-y-12">
+            <div class="flex flex-col md:flex-row gap-8 items-center">
+                <div class="flex-1">
+                    <h3 class="text-2xl font-bold mb-4">Beyond the "Daily Check"</h3>
+                    <p class="text-gray-600 dark:text-gray-400">
+                        SafetyCulture is reactive—you fill out a form *after* you get to the site. AutoInSync is proactive—we alert you 90 days before a technician becomes a liability, ensuring they never step on-site without valid credentials.
+                    </p>
+                </div>
+                <div class="flex-1 p-6 bg-gray-50 dark:bg-gray-800 rounded-2xl border border-dashed border-gray-300">
+                    <p class="text-sm italic text-gray-500">
+                        "We loved SafetyCulture for inspections, but tracking 200+ expiration dates in a checklist app was a nightmare. AutoInSync automated the part that was actually keeping me up at night."
+                        <br/><span class="font-bold not-italic block mt-2 text-gray-900 dark:text-white">— Safety Director, Electrical Services</span>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </main>
+</Layout>

@@ -1,0 +1,77 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import PublicHeader from "../../components/layout/PublicHeader.jsx";
+import Footer from "../../components/layout/Footer.astro";
+import ComparisonTable from "../../components/ComparisonTable.astro";
+---
+
+<Layout
+        title="AutoInSync vs Drata | Lean Compliance for Trades"
+        description="Compare AutoInSync and Drata. Discover why lean teams choose AutoInSync for trade-specific compliance without the enterprise overhead."
+>
+    <main class="max-w-6xl mx-auto px-4 py-12 lg:py-24">
+        {/* Hero Section */}
+        <div class="text-center mb-16">
+            <h1 class="text-4xl md:text-6xl font-extrabold mb-6 tracking-tight">
+                AutoInSync vs <span class="text-gray-400">Drata</span>
+            </h1>
+            <p class="text-xl text-gray-600 dark:text-gray-400 max-w-3xl mx-auto leading-relaxed">
+                Drata is a massive enterprise platform for IT infrastructure. We built AutoInSync as a specialized tool for skilled trades and lean teams who need to manage <strong>Workforce Compliance</strong> in days, not months.
+            </p>
+        </div>
+
+        {/* The Comparison Matrix */}
+        <div class="mb-24">
+            <h2 class="text-2xl font-bold mb-8 text-center uppercase tracking-widest text-gray-500">The Competitive Matrix</h2>
+            <ComparisonTable compareWith="drata" />
+        </div>
+
+        {/* Deep Dive Section */}
+
+        <section class="grid md:grid-cols-2 gap-12 lg:gap-20 items-start">
+            <div class="space-y-6">
+                <div class="inline-flex items-center px-3 py-1 rounded-full bg-gray-100 dark:bg-gray-800 text-gray-500 text-sm font-bold">
+                    FOR ENTERPRISE IT
+                </div>
+                <h3 class="text-3xl font-bold text-gray-900 dark:text-white">When Drata is the right choice</h3>
+                <p class="text-gray-600 dark:text-gray-400 leading-relaxed">
+                    If you are a 500+ employee tech company with a dedicated CISO and a complex multi-cloud infrastructure (AWS, Azure, GCP), Drata is world-class. It is designed to monitor thousands of server-side controls and automate SOC 2 at an enterprise scale.
+                </p>
+                <ul class="space-y-3 text-gray-600 dark:text-gray-400">
+                    <li class="flex items-start gap-2 italic">• Requires high technical overhead for setup</li>
+                    <li class="flex items-start gap-2 italic">• Enterprise-level pricing (typically $15k-$50k+)</li>
+                    <li class="flex items-start gap-2 italic">• Focuses on API-driven cloud evidence</li>
+                </ul>
+            </div>
+
+            <div class="space-y-6 p-8 rounded-3xl bg-blue-50 dark:bg-blue-900/10 border border-blue-100 dark:border-blue-900/30">
+                <div class="inline-flex items-center px-3 py-1 rounded-full bg-blue-100 dark:bg-blue-900 text-[#2196F3] text-sm font-bold">
+                    FOR SKILLED TRADES
+                </div>
+                <h3 class="text-3xl font-bold text-gray-900 dark:text-white">Why trades choose AutoInSync</h3>
+                <p class="text-gray-600 dark:text-gray-400 leading-relaxed">
+                    Electrical, HVAC, and Construction firms don't need to monitor server APIs—they need to monitor <strong>people and certifications</strong>. AutoInSync is built for the field. We prioritize mobile evidence capture, expiration alerts for trade certs (OSHA, NFPA), and "Audit-Ready" links for GCs.
+                </p>
+                <ul class="space-y-3 text-gray-700 dark:text-gray-300">
+                    <li class="flex items-center gap-2 font-bold">✅ Setup and audit-ready in under 48 hours</li>
+                    <li class="flex items-center gap-2 font-bold">✅ Built-in Trade Cert tracking (NFPA 70E, EPA 608)</li>
+                    <li class="flex items-center gap-2 font-bold">✅ 1/5th the cost of enterprise GRC tools</li>
+                </ul>
+            </div>
+        </section>
+
+        {/* CTA Section */}
+        <div class="mt-24 text-center border-t border-gray-100 dark:border-gray-800 pt-16">
+            <h2 class="text-3xl font-bold mb-6">Ready to simplify your compliance?</h2>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <a href="/pricing/" class="px-8 py-4 bg-[#2196F3] text-white rounded-xl font-bold text-lg hover:bg-blue-600 transition-all shadow-lg shadow-blue-500/20">
+                    View Transparent Pricing
+                </a>
+                <a href="/contact/" class="px-8 py-4 bg-white dark:bg-gray-800 text-gray-900 dark:text-white border border-gray-200 dark:border-gray-700 rounded-xl font-bold text-lg hover:bg-gray-50 dark:hover:bg-gray-700 transition-all">
+                    Book a Quick Demo
+                </a>
+            </div>
+        </div>
+    </main>
+
+</Layout>

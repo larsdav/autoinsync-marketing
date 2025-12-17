@@ -1,0 +1,86 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import ComparisonTable from "../../components/ComparisonTable.astro";
+---
+
+<Layout
+        title="AutoInSync vs Vanta | Compliance for Workforce vs. SaaS"
+        description="Comparing AutoInSync and Vanta? If you manage a physical workforce or specialized trade team, discover why AutoInSync is the faster, more relevant choice.">
+
+    <main class="max-w-6xl mx-auto px-4 py-12 lg:py-24">
+        {/* Hero Section */}
+        <div class="text-center mb-16">
+            <h1 class="text-4xl md:text-6xl font-extrabold mb-6 tracking-tight">
+                AutoInSync vs <span class="text-[#6d4aff]">Vanta</span>
+            </h1>
+            <p class="text-xl text-gray-600 dark:text-gray-400 max-w-3xl mx-auto leading-relaxed">
+                Vanta revolutionized compliance for <strong>SaaS startups</strong>. We built AutoInSync for the <strong>physical workforce</strong>. If your compliance depends on people, not just code, here is how we compare.
+            </p>
+        </div>
+
+        {/* The Comparison Matrix */}
+        <div class="mb-24">
+            <h2 class="text-2xl font-bold mb-8 text-center uppercase tracking-widest text-gray-500">The Capability Gap</h2>
+            <ComparisonTable compareWith="vanta" />
+        </div>
+
+        {/* Deep Dive Section */}
+        <section class="grid md:grid-cols-2 gap-12 lg:gap-20 items-center">
+            <div class="space-y-6">
+                <div class="inline-flex items-center px-3 py-1 rounded-full bg-purple-100 dark:bg-purple-900/30 text-[#6d4aff] text-sm font-bold">
+                    THE TECH STACK FOCUS
+                </div>
+                <h3 class="text-3xl font-bold text-gray-900 dark:text-white">Vanta is built for your AWS/GitHub logs</h3>
+                <p class="text-gray-600 dark:text-gray-400 leading-relaxed">
+                    Vanta excels at connecting to your cloud infrastructure. It checks if your S3 buckets are public and if your employees have 2FA enabled on Slack. It is the "gold standard" for a remote software company getting their first SOC 2.
+                </p>
+                <div class="p-4 border-l-4 border-purple-200 bg-purple-50/50 dark:bg-purple-900/10 italic text-sm text-gray-600 dark:text-gray-400">
+                    "If your biggest compliance risk is a server configuration error, Vanta is an excellent choice."
+                </div>
+            </div>
+
+            <div class="space-y-6 p-8 rounded-3xl bg-blue-50 dark:bg-blue-900/10 border border-blue-100 dark:border-blue-900/30">
+                <div class="inline-flex items-center px-3 py-1 rounded-full bg-blue-100 dark:bg-blue-900 text-[#2196F3] text-sm font-bold">
+                    THE WORKFORCE FOCUS
+                </div>
+                <h3 class="text-3xl font-bold text-gray-900 dark:text-white">AutoInSync is built for your field crews</h3>
+                <p class="text-gray-600 dark:text-gray-400 leading-relaxed">
+                    A server monitor won't tell you if an electrician's **NFPA 70E** training expired yesterday or if an HVAC tech lacks an **A2L safety endorsement**. AutoInSync fills the "Human Gap" that generic IT compliance tools miss.
+                </p>
+                <ul class="space-y-4">
+                    <li class="flex gap-3">
+                        <span class="text-blue-500 font-bold">01.</span>
+                        <span class="text-gray-700 dark:text-gray-300"><strong>Field Evidence:</strong> Technicians upload photo proof of certs directly from their mobile device.</span>
+                    </li>
+                    <li class="flex gap-3">
+                        <span class="text-blue-500 font-bold">02.</span>
+                        <span class="text-gray-700 dark:text-gray-300"><strong>Trade Specifics:</strong> Pre-built tracking for OSHA, EPA, NCCCO, and more.</span>
+                    </li>
+                    <li class="flex gap-3">
+                        <span class="text-blue-500 font-bold">03.</span>
+                        <span class="text-gray-700 dark:text-gray-300"><strong>GC Readiness:</strong> Instantly share a "Compliance Passport" with General Contractors to get on-site faster.</span>
+                    </li>
+                </ul>
+            </div>
+        </section>
+
+        {/* CTA Section */}
+        <div class="mt-24 text-center p-10 lg:p-20 bg-gray-900 dark:bg-black rounded-[3rem] text-white overflow-hidden relative">
+            <div class="relative z-10">
+                <h2 class="text-3xl md:text-5xl font-bold mb-6">Stop forcing "SaaS" tools <br/>onto your trade business.</h2>
+                <p class="text-gray-400 mb-10 text-lg max-w-xl mx-auto">Get the compliance automation tool actually built for the work you do every day.</p>
+                <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                    <a href="/pricing/" class="px-8 py-4 bg-[#2196F3] text-white rounded-xl font-bold text-lg hover:bg-blue-600 transition-all">
+                        View Trade Pricing
+                    </a>
+                    <a href="/contact/" class="px-8 py-4 bg-transparent border border-white/20 text-white rounded-xl font-bold text-lg hover:bg-white/10 transition-all">
+                        Talk to an Expert
+                    </a>
+                </div>
+            </div>
+            {/* Subtle background decoration */}
+            <div class="absolute top-0 right-0 -translate-y-1/2 translate-x-1/2 w-96 h-96 bg-blue-500/20 blur-[120px] rounded-full"></div>
+        </div>
+    </main>
+
+</Layout>

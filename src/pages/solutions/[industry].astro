@@ -1,0 +1,186 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import SolutionsHero from "../../components/SolutionsHero.astro";
+
+export async function getStaticPaths() {
+    const industries = [
+        {
+            params: { industry: 'electrical' },
+            props: {
+                title: "Electrical Contractors",
+                accent: "text-yellow-500",
+                description: "Stop chasing sparkies for NFPA 70E certs. Automate your safety documentation and master electrician license tracking.",
+                certs: ["NFPA 70E", "Master Electrician License", "OSHA 10/30", "LOTO Training", "State Licenses"]
+            }
+        },
+        {
+            params: { industry: 'hvac' },
+            props: {
+                title: "HVAC & Mechanical",
+                accent: "text-blue-500",
+                description: "Automate EPA 608 tracking and A2L safety endorsements across your entire fleet. Ensure every tech is current for every call.",
+                certs: ["EPA 608", "A2L Refrigerants", "NATE Certification", "OSHA 30", "Journeyman Card"]
+            }
+        },
+        {
+            params: { industry: 'plumbing' },
+            props: {
+                title: "Plumbing & Piping",
+                accent: "text-cyan-600",
+                description: "Keep your pipefitters on-site with automated medical gas and backflow prevention tracking. No more human error in manual logs.",
+                certs: ["Backflow Prevention", "Medical Gas Cert", "Plumbing License", "OSHA 10", "Safety Manuals"]
+            }
+        },
+        {
+            params: { industry: 'general-contracting' },
+            props: {
+                title: "General Contracting",
+                accent: "text-orange-600",
+                description: "Manage subcontractor compliance and liability without the spreadsheet headache. Get audit-ready in minutes.",
+                certs: ["Subcontractor COIs", "Safety Orientation", "W9 Tracking", "Site-Specific Safety Plans"]
+            }
+        },
+        {
+            params: { industry: 'heavy-equipment' },
+            props: {
+                title: "Heavy Equipment Operators",
+                accent: "text-amber-700",
+                description: "Track complex operator licenses and ensure daily inspection logs are tied to the right-certified individual automatically.",
+                certs: ["NCCCO License", "Crane Operator Cert", "Daily Inspection Logs", "Rigging/Signaling", "Heavy Haul Permits"]
+            }
+        },
+        {
+            params: { industry: 'welding' },
+            props: {
+                title: "Welding Supervisors",
+                accent: "text-red-600",
+                description: "Track individual welder continuity logs and manage multiple AWS/ASME qualifications like D1.1 and 6G from one dashboard.",
+                certs: ["AWS D1.1", "ASME 6G", "Continuity Logs", "CWI Credentials", "WPS Documentation"]
+            }
+        },
+        {
+            params: { industry: 'healthcare' },
+            props: {
+                title: "Healthcare & Medical Teams",
+                accent: "text-emerald-500",
+                description: "Manage a mix of state-level licenses and critical certifications (BLS, PALS, ACLS) across rotating shifts and departments.",
+                certs: ["RN/LPN Licenses", "BLS Certification", "PALS/ACLS", "HIPAA Compliance", "CEU Credits"]
+            }
+        },
+        {
+            params: { industry: 'pharmacy' },
+            props: {
+                title: "Pharmacy Compliance",
+                accent: "text-indigo-500",
+                description: "Manage CPhT licenses, state registrations, and specialized certs like CSPT or USP 800 for your entire technician staff.",
+                certs: ["CPhT License", "CSPT Certification", "USP 800", "State Registration", "Board Pharmacy Credits"]
+            }
+        },
+        {
+            params: { industry: 'it-professionals' },
+            props: {
+                title: "IT Professionals",
+                accent: "text-blue-400",
+                description: "Track vendor-specific certs like CompTIA, Cisco, and AWS required for cloud projects. Ensure engineers are compliant before deployment.",
+                certs: ["CompTIA A+/Security+", "Cisco CCNA", "AWS Cloud Practitioner", "Azure Solutions Architect", "CISSP"]
+            }
+        },
+        {
+            params: { industry: 'low-voltage' },
+            props: {
+                title: "Low Voltage Technicians",
+                accent: "text-teal-500",
+                description: "Track BICSI cabling, fire alarm (NICET), and security alarm (ESA) certifications needed for specialized installations.",
+                certs: ["BICSI Cabling", "NICET Fire Alarm", "ESA Security", "Fiber Optic Cert", "Low Voltage License"]
+            }
+        },
+        {
+            params: { industry: 'fire-safety' },
+            props: {
+                title: "Fire Safety Services",
+                accent: "text-rose-600",
+                description: "Manage NICET certs for water-based systems and state licenses for fire extinguisher technicians to ensure legal inspections.",
+                certs: ["NICET Water-Based", "Extinguisher License", "Fire Alarm Inspector", "Backflow Testing", "State Fire Marshal Cert"]
+            }
+        },
+        {
+            params: { industry: 'construction-management' },
+            props: {
+                title: "Construction Managers",
+                accent: "text-stone-600",
+                description: "Track high-level credentials like CCM and ICC inspector certs, plus software-specific training like Procore for your management team.",
+                certs: ["CCM Credential", "ICC Inspector", "Procore Certification", "PMP License", "Safety Director Training"]
+            }
+        },
+        {
+            params: { industry: 'landscaping' }, // Match this to the slug used in your Index page
+            props: {
+                title: "Landscaping & Arboriculture",
+                accent: "text-green-600",
+                description: "Juggling ISA Arborist certifications and state-specific Pesticide Applicator licenses is a liability trap. Automate your renewals and keep your crews field-ready.",
+                certs: ["ISA Certified Arborist", "Pesticide Applicator", "Commercial Driver (CDL)", "OSHA 10", "First Aid/CPR"]
+            }
+        }
+
+    ];
+
+    return industries;
+}
+
+const { title, description, certs, accent } = Astro.props;
+---
+
+<Layout title={`${title} Compliance | AutoInSync`} description={description}>
+    <SolutionsHero
+            title={title}
+            description={description}
+            certs={certs}
+            accentClass={accent}
+    />
+    <main class="max-w-7xl mx-auto px-4 py-16 lg:py-24">
+        <div class="max-w-4xl">
+            <span class={`font-bold tracking-widest uppercase text-sm ${accent}`}>Industry Solutions</span>
+            <h1 class="text-4xl md:text-6xl font-extrabold mt-4 mb-6 leading-tight">
+                {title} <br/><span class="text-gray-400">Compliance Automation</span>
+            </h1>
+            <p class="text-xl text-gray-600 dark:text-gray-400 mb-8 leading-relaxed max-w-2xl">
+                {description}
+            </p>
+        </div>
+
+        <div class="grid lg:grid-cols-2 gap-12 mt-16">
+            <div class="bg-gray-900 rounded-[2rem] p-10 text-white">
+                <h2 class="text-2xl font-bold mb-8">Trade-Specific Tracking</h2>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    {certs.map(cert => (
+                            <div class="bg-white/5 border border-white/10 p-4 rounded-xl flex items-center gap-3">
+                                <div class="w-2 h-2 rounded-full bg-blue-500"></div>
+                                <span class="text-sm font-medium">{cert}</span>
+                            </div>
+                    ))}
+                </div>
+            </div>
+
+            <div class="flex flex-col justify-center space-y-8">
+                <div class="flex gap-4">
+                    <div class={`w-12 h-12 rounded-xl bg-gray-100 dark:bg-gray-800 flex items-center justify-center shrink-0 ${accent}`}>
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-lg">Instant Validation</h4>
+                        <p class="text-gray-500 text-sm">Verify every member of the crew has the legal right to be on-site before they pull into the parking lot.</p>
+                    </div>
+                </div>
+                <div class="flex gap-4">
+                    <div class={`w-12 h-12 rounded-xl bg-gray-100 dark:bg-gray-800 flex items-center justify-center shrink-0 ${accent}`}>
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"></path></svg>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-lg">Auto-Renewal Alerts</h4>
+                        <p class="text-gray-500 text-sm">90, 60, and 30-day automated emails to technicians to refresh their specific trade certifications.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+</Layout>

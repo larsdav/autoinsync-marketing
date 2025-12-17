@@ -1,0 +1,105 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import PublicHeader from "../../components/layout/PublicHeader.jsx";
+import Footer from "../../components/layout/Footer.astro";
+import ComparisonTable from "../../components/ComparisonTable.astro";
+
+const competitors = [
+    {
+        name: "Drata",
+        slug: "drata",
+        tagline: "The Enterprise Giant",
+        description: "Best for 500+ employee tech firms. Overkill for trade contractors."
+    },
+    {
+        name: "Vanta",
+        slug: "vanta",
+        tagline: "The SaaS Specialist",
+        description: "Great for cloud security, but lacks field-ready workforce tracking."
+    },
+    {
+        name: "SafetyCulture",
+        slug: "safetyculture",
+        tagline: "The Inspection Expert",
+        description: "World-class for daily checklists, but manual for long-term cert tracking."
+    },
+    {
+        name: "Procore",
+        slug: "procore",
+        tagline: "The PM Behemoth",
+        description: "The standard for blueprints; clunky for automated workforce compliance."
+    },
+    {
+        name: "Spreadsheets",
+        slug: "spreadsheets",
+        tagline: "The Legacy Method",
+        description: "Free to start, but carries a hidden 88% error rate and massive labor costs."
+    }
+];
+---
+
+<Layout
+        title="Comparison Hub | AutoInSync vs The Market"
+        description="See how AutoInSync stacks up against Vanta, Drata, Procore, SafetyCulture, and manual spreadsheets for workforce compliance.">
+
+    <main class="max-w-6xl mx-auto px-4 py-16 lg:py-24">
+        {/* Header Section */}
+        <div class="text-center mb-16">
+            <h1 class="text-4xl md:text-6xl font-extrabold mb-6 tracking-tight">
+                Choose the <span class="text-[#2196F3]">Right Tool</span> for the Job
+            </h1>
+            <p class="text-xl text-gray-600 dark:text-gray-400 max-w-3xl mx-auto leading-relaxed">
+                Compliance isn't one-size-fits-all. While others focus on server logs and blueprints, we focus on the people doing the work.
+            </p>
+        </div>
+
+        {/* The Full Comparison Matrix */}
+        <div class="mb-24">
+            <h2 class="text-2xl font-bold mb-8 text-center uppercase tracking-widest text-gray-500">The Market Landscape</h2>
+            <ComparisonTable compareWith="all" />
+        </div>
+
+        {/* Competitor Grid */}
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {competitors.map((comp) => (
+                    <a href={`/compare/${comp.slug}/`} class="group p-8 bg-white dark:bg-gray-800 rounded-3xl border border-gray-100 dark:border-gray-700 shadow-sm hover:shadow-xl hover:border-[#2196F3] transition-all duration-300 flex flex-col justify-between">
+                        <div>
+                            <div class="flex justify-between items-start mb-4">
+                                <h2 class="text-2xl font-bold group-hover:text-[#2196F3] transition-colors">{comp.name}</h2>
+                            </div>
+                            <span class="inline-block text-[10px] font-bold uppercase tracking-widest text-blue-600 dark:text-blue-400 bg-blue-50 dark:bg-blue-900/30 px-2 py-1 rounded mb-4">
+                            {comp.tagline}
+                        </span>
+                            <p class="text-gray-600 dark:text-gray-400 text-sm mb-6 leading-relaxed">
+                                {comp.description}
+                            </p>
+                        </div>
+
+                        <span class="text-[#2196F3] text-sm font-bold flex items-center gap-2">
+                        View Head-to-Head <svg class="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path></svg>
+                    </span>
+                    </a>
+            ))}
+        </div>
+
+        {/* Migration CTA */}
+        <div class="mt-20 bg-gray-900 dark:bg-blue-950 rounded-[3rem] p-12 text-center text-white relative overflow-hidden">
+            <div class="relative z-10">
+                <h2 class="text-3xl font-bold mb-4">Ready to ditch the manual work?</h2>
+                <p class="text-gray-400 mb-8 max-w-xl mx-auto">
+                    We've helped teams migrate from nearly every legacy system and spreadsheet on the market. Our team handles the data import for you.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                    <a href="/contact/" class="px-8 py-3 bg-[#2196F3] text-white rounded-xl font-bold hover:bg-blue-600 transition-all">
+                        Talk to a Migration Expert
+                    </a>
+                    <a href="/pricing/" class="px-8 py-3 bg-white/10 text-white border border-white/20 rounded-xl font-bold hover:bg-white/20 transition-all">
+                        View Transparent Pricing
+                    </a>
+                </div>
+            </div>
+            <div class="absolute top-0 right-0 w-64 h-64 bg-blue-500/10 blur-[80px] rounded-full -translate-y-1/2 translate-x-1/2"></div>
+        </div>
+    </main>
+
+</Layout>

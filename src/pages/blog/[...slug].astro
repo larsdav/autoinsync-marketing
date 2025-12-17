@@ -5,6 +5,7 @@ import Footer from '../../components/layout/Footer.astro';
 import { Image } from 'astro:assets';
 import BaseHead from "../../components/layout/BaseHead.astro";
 import TableOfContents from '../../components/TableOfContents.astro';
+import RelatedPosts from "../../components/RelatedPosts.astro";
 
 // 1. Generate a path for every blog post
 export async function getStaticPaths() {
@@ -160,6 +161,8 @@ const ogImage = entry.data.image?.src || '/og-default.jpg';
             </div>
         </aside>
     </div>
+
+    <RelatedPosts currentPostId={entry.id} tags={entry.data.tags} limit={3} />
 
 </main>
 

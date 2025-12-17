@@ -1,0 +1,61 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PublicHeader from '../components/layout/PublicHeader.jsx';
+import Footer from '../components/layout/Footer.astro';
+
+const seoTitle = "404 - Looks like this cert expired | AutoInSync";
+---
+
+<Layout title={seoTitle}>
+
+    <main class="min-h-[90vh] flex items-center justify-center px-4 pt-32 pb-20 lg:pt-48 lg:pb-32">
+        <div class="max-w-2xl w-full text-center">
+            <div class="mb-8 inline-flex items-center justify-center w-24 h-24 bg-red-50 dark:bg-red-900/20 rounded-3xl border-2 border-dashed border-red-200 dark:border-red-800">
+                <svg class="w-12 h-12 text-red-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                </svg>
+            </div>
+
+            <h1 class="text-4xl md:text-6xl font-extrabold text-slate-900 dark:text-white mb-6 tracking-tight">
+                Oops! Looks like this <span class="text-red-500 underline decoration-wavy">cert expired.</span>
+            </h1>
+
+            <p class="text-xl text-slate-600 dark:text-slate-400 mb-12 leading-relaxed max-w-lg mx-auto">
+                We couldn't find the page you're looking for. It might have moved, or perhaps it lapsed while we weren't looking. Let's get you back on the job site.
+            </p>
+
+            <div class="grid sm:grid-cols-2 gap-4 max-w-lg mx-auto">
+                <a href="/solutions/" class="flex flex-col items-center p-6 bg-white dark:bg-slate-800 border border-slate-100 dark:border-slate-700 rounded-2xl hover:border-[#2196F3] hover:shadow-xl transition-all group">
+                    <span class="text-2xl mb-2">🏗️</span>
+                    <span class="font-bold text-slate-900 dark:text-white group-hover:text-[#2196F3]">Browse Solutions</span>
+                    <span class="text-xs text-slate-500 mt-1 text-center">Find your specific trade</span>
+                </a>
+
+                <a href="/compare/" class="flex flex-col items-center p-6 bg-white dark:bg-slate-800 border border-slate-100 dark:border-slate-700 rounded-2xl hover:border-[#2196F3] hover:shadow-xl transition-all group">
+                    <span class="text-2xl mb-2">📊</span>
+                    <span class="font-bold text-slate-900 dark:text-white group-hover:text-[#2196F3]">Compare Hub</span>
+                    <span class="text-xs text-slate-500 mt-1 text-center">See how we stack up</span>
+                </a>
+
+                <a href="/blog/" class="flex flex-col items-center p-6 bg-white dark:bg-slate-800 border border-slate-100 dark:border-slate-700 rounded-2xl hover:border-[#2196F3] hover:shadow-xl transition-all group">
+                    <span class="text-2xl mb-2">📰</span>
+                    <span class="font-bold text-slate-900 dark:text-white group-hover:text-[#2196F3]">Compliance Blog</span>
+                    <span class="text-xs text-slate-500 mt-1 text-center">Stay ahead of OSHA</span>
+                </a>
+
+                <a href="/" class="flex flex-col items-center p-6 bg-blue-600 rounded-2xl hover:bg-blue-700 hover:shadow-xl transition-all group">
+                    <span class="text-2xl mb-2">🏠</span>
+                    <span class="font-bold text-white">Back to Home</span>
+                    <span class="text-xs text-blue-100 mt-1 text-center">Start from the top</span>
+                </a>
+            </div>
+
+            <div class="mt-16 pt-8 border-t border-slate-100 dark:border-slate-800">
+                <p class="text-sm text-slate-500">
+                    Think this is a mistake? <a href="/contact/" class="text-[#2196F3] font-bold hover:underline">Report a broken link</a>
+                </p>
+            </div>
+        </div>
+    </main>
+</Layout>

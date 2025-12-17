@@ -3,13 +3,15 @@ import { getCollection } from 'astro:content';
 import { Image } from 'astro:assets';
 import Layout from '../layouts/Layout.astro';
 import screenshot from '../assets/app.png';
+import PublicHeader from '../components/layout/PublicHeader.jsx';
+import Footer from '../components/layout/Footer.astro';
 
-// 1. Fetch Latest Blog Posts for the News Section
+// 1. Fetch Latest Blog Posts
 const latestPosts = (await getCollection('blog'))
     .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
     .slice(0, 3);
 
-// 2. Data for Sections
+// 2. Data
 const industries = [
     { name: 'Electrical', icon: '⚡' },
     { name: 'HVAC & Plumbing', icon: '🔧' },
@@ -17,163 +19,92 @@ const industries = [
     { name: 'Safety Managers', icon: '🛡️' }
 ];
 
-const features = [
-    {
-        title: "Automated OSHA Tracking",
-        description: "Stay compliant with hands-free monitoring of OSHA 10/30, NFPA 70E, and safety certifications.",
-        icon: "compliant"
-    },
-    {
-        title: "Mobile Proof Uploads",
-        description: "Field technicians can snap photos of new certification cards for instant admin verification.",
-        icon: "forms"
-    },
-    {
-        title: "Audit-Ready Reporting",
-        description: "Generate full workforce compliance reports in seconds when inspectors or GCs arrive on site.",
-        icon: "user"
-    }
-];
-
 const seoTitle = "AutoInSync | Automated Safety Certification & OSHA Tracking Software";
 const seoDescription = "The all-in-one compliance platform for tracking technician certifications and safety licenses. Eliminate spreadsheets, reduce liability, and stay audit-ready.";
 ---
 
 <Layout title={seoTitle} description={seoDescription}>
+    <PublicHeader client:load currentPath="/" />
 
-    <script type="application/ld+json" is:inline slot="head" set:html={JSON.stringify({
-        "@context": "https://schema.org",
-        "@graph": [
-            {
-                "@type": "Organization",
-                "name": "AutoInSync",
-                "url": "https://autoinsync.com",
-                "logo": "https://autoinsync.com/favicon.ico"
-            },
-            {
-                "@type": "SoftwareApplication",
-                "name": "AutoInSync",
-                "operatingSystem": "Web, iOS, Android",
-                "applicationCategory": "BusinessApplication",
-                "description": "Automated certification tracking software for skilled trades.",
-                "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
-            }
-        ]
-    })} />
+    <section class="relative bg-slate-900 dark:bg-black overflow-hidden pt-32 pb-16 lg:pt-48 lg:pb-32 border-b border-slate-800">
+        <div class="absolute top-0 right-0 w-1/2 h-full bg-blue-600/10 blur-[120px] rounded-full translate-x-1/2 -translate-y-1/2"></div>
 
-    <section class="relative bg-slate-50 dark:bg-slate-950 border-b border-slate-200 dark:border-slate-800 overflow-hidden">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 py-16 sm:py-24 lg:py-32 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-            <div class="text-center lg:text-left z-10">
-                <h1 class="text-4xl font-extrabold tracking-tight text-slate-900 dark:text-white sm:text-5xl md:text-6xl mb-6">
-                    <span class="block text-blue-600">OSHA Compliance,</span>
-                    <span class="block">Automated.</span>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center relative z-10">
+            <div class="text-center lg:text-left">
+                <h1 class="text-4xl font-extrabold tracking-tight text-white sm:text-5xl md:text-6xl mb-6 leading-tight">
+                    <span class="block text-[#2196F3]">OSHA Compliance,</span>
+                    <span class="block text-white">Automated.</span>
                 </h1>
-                <p class="mt-4 max-w-2xl mx-auto lg:mx-0 text-lg sm:text-xl text-slate-600 dark:text-slate-400 mb-10">
-                    The platform for tracking <span class="font-semibold text-slate-800 dark:text-slate-200">employee certifications</span> and ensuring your skilled trade team is always audit-ready.
+                <p class="mt-4 max-w-2xl mx-auto lg:mx-0 text-lg sm:text-xl text-slate-400 mb-10 leading-relaxed">
+                    The platform for tracking <span class="font-semibold text-white">employee certifications</span> and ensuring your skilled trade team is always audit-ready.
                 </p>
                 <div class="flex flex-col sm:flex-row justify-center lg:justify-start gap-4">
-                    <a href="https://app.autoinsync.com/signup" class="px-8 py-3 border border-transparent text-base font-bold rounded-lg text-white bg-blue-600 hover:bg-blue-700 transition-transform hover:-translate-y-0.5 shadow-lg shadow-blue-500/30">Sign Up For Free</a>
-                    <a href="/contact" class="px-8 py-3 border-2 border-slate-300 dark:border-slate-700 text-base font-bold rounded-lg text-slate-700 dark:text-slate-300 bg-white dark:bg-slate-800 hover:bg-slate-50 transition-colors">Request a Demo</a>
+                    <a href="https://app.autoinsync.com/signup" class="px-8 py-4 text-base font-bold rounded-xl text-white bg-[#2196F3] hover:bg-blue-600 transition-all shadow-xl shadow-blue-500/20">Sign Up For Free</a>
+                    <a href="/contact/" class="px-8 py-4 border border-white/10 text-base font-bold rounded-xl text-white bg-white/5 hover:bg-white/10 transition-colors backdrop-blur-sm">Request a Demo</a>
                 </div>
             </div>
+
             <div class="hidden lg:block relative">
-                <div class="absolute inset-0 bg-gradient-to-tr from-blue-100 to-transparent rounded-full blur-3xl opacity-50 -z-10 transform translate-x-10 translate-y-10"></div>
-                <Image src={screenshot} alt="AutoInSync Dashboard showing employee certification status and expiration alerts" class="relative rounded-xl shadow-2xl border-4 border-white dark:border-slate-800 transform rotate-1 hover:rotate-0 transition-transform duration-500" width={800} height={600} quality="high" format="webp" />
+                <div class="absolute inset-0 bg-[#2196F3]/20 blur-3xl rounded-full opacity-30 -z-10"></div>
+                <Image
+                        src={screenshot}
+                        alt="AutoInSync Dashboard"
+                        class="relative rounded-2xl shadow-2xl border border-white/10 transform rotate-1 hover:rotate-0 transition-transform duration-700"
+                        width={800}
+                        height={600}
+                        quality="high"
+                        format="webp"
+                />
             </div>
         </div>
     </section>
 
-    <section class="py-20 bg-white dark:bg-slate-900">
+    <section class="py-24 bg-white dark:bg-slate-900">
         <div class="max-w-7xl mx-auto px-4 sm:px-6">
             <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
                 <div>
-                    <h2 class="text-3xl font-bold text-slate-900 dark:text-white mb-6">Stop Gambling with Expiration Dates</h2>
-                    <p class="text-lg text-slate-600 dark:text-slate-400 mb-6">
+                    <h2 class="text-3xl md:text-4xl font-bold text-slate-900 dark:text-white mb-6">Stop Gambling with Expiration Dates</h2>
+                    <p class="text-lg text-slate-600 dark:text-slate-400 mb-6 leading-relaxed">
                         Managing certifications via spreadsheets is a liability waiting to happen. One missed expiration could mean a shut-down job site, massive OSHA fines, or a voided insurance claim.
                     </p>
                     <ul class="space-y-4">
                         {['No more manual spreadsheet updates', 'No more "unbillable" technicians sent home', 'No more panic during surprise audits'].map(item => (
-                                <li class="flex items-center text-slate-700 dark:text-slate-300">
-                                    <svg class="w-5 h-5 text-red-500 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                                <li class="flex items-center text-slate-700 dark:text-slate-300 font-medium">
+                                    <svg class="w-5 h-5 text-red-500 mr-3 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M6 18L18 6M6 6l12 12"></path></svg>
                                     {item}
                                 </li>
                         ))}
                     </ul>
                 </div>
-                <div class="bg-blue-50 dark:bg-slate-800 p-8 rounded-3xl border-2 border-dashed border-blue-200 dark:border-slate-700">
-                    <p class="text-xl italic text-slate-700 dark:text-slate-300 mb-4">"We used to spend 10 hours a week just checking safety cards. With AutoInSync, we spend 10 minutes."</p>
-                    <p class="font-bold text-blue-600">— Safety Director, Electrical Fleet</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <section class="bg-blue-600 py-12">
-        <div class="max-w-7xl mx-auto px-4 grid grid-cols-1 md:grid-cols-3 gap-8 text-center text-white">
-            <div>
-                <div class="text-4xl font-bold mb-1">100%</div>
-                <div class="text-blue-100 uppercase text-xs tracking-widest font-semibold">Audit Readiness</div>
-            </div>
-            <div>
-                <div class="text-4xl font-bold mb-1">24/7</div>
-                <div class="text-blue-100 uppercase text-xs tracking-widest font-semibold">Mobile Access</div>
-            </div>
-            <div>
-                <div class="text-4xl font-bold mb-1">0</div>
-                <div class="text-blue-100 uppercase text-xs tracking-widest font-semibold">Lapsed Certifications</div>
-            </div>
-        </div>
-    </section>
-
-    <section class="py-20 bg-slate-50 dark:bg-slate-950">
-        <div class="max-w-7xl mx-auto px-4">
-            <h2 class="text-center text-3xl font-bold text-slate-900 dark:text-white mb-12">Tailored Solutions for Every Trade</h2>
-            <div class="grid grid-cols-2 lg:grid-cols-4 gap-6">
-                {industries.map(industry => (
-                        <div class="bg-white dark:bg-slate-900 p-8 rounded-2xl text-center shadow-sm border border-slate-200 dark:border-slate-800 hover:shadow-md transition-shadow">
-                            <div class="text-3xl mb-4">{industry.icon}</div>
-                            <span class="font-bold text-slate-900 dark:text-white">{industry.name}</span>
+                <div class="bg-blue-50 dark:bg-slate-800 p-10 rounded-[2.5rem] border border-blue-100 dark:border-slate-700 shadow-inner">
+                    <p class="text-xl italic text-slate-700 dark:text-slate-300 mb-6 leading-relaxed">"We used to spend 10 hours a week just checking safety cards. With AutoInSync, we spend 10 minutes."</p>
+                    <div class="flex items-center gap-4">
+                        <div class="w-12 h-12 bg-[#2196F3] rounded-full flex items-center justify-center text-white font-bold">JD</div>
+                        <div>
+                            <p class="font-bold text-slate-900 dark:text-white">Safety Director</p>
+                            <p class="text-sm text-[#2196F3] font-bold uppercase tracking-wider">Electrical Fleet</p>
                         </div>
-                ))}
-            </div>
-            <div class="text-center mt-12">
-                <a href="/use-cases" class="text-blue-600 font-bold hover:underline">See all 15+ industry solutions →</a>
-            </div>
-        </div>
-    </section>
-
-    <section class="py-20 bg-white dark:bg-slate-900">
-        <div class="max-w-7xl mx-auto px-4">
-            <div class="flex justify-between items-end mb-12">
-                <div>
-                    <h2 class="text-3xl font-bold text-slate-900 dark:text-white">Compliance Insights</h2>
-                    <p class="text-slate-600 dark:text-slate-400">Expert advice on safety standards and workforce management.</p>
+                    </div>
                 </div>
-                <a href="/blog" class="hidden md:block text-blue-600 font-bold">View all posts →</a>
-            </div>
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-                {latestPosts.map(post => (
-                        <a href={`/blog/${post.id}`} class="group">
-                            <div class="aspect-video bg-slate-100 dark:bg-slate-800 rounded-xl mb-4 overflow-hidden">
-                                {post.data.image && <img src={post.data.image.src} alt={post.data.title} class="w-full h-full object-cover group-hover:scale-105 transition-transform" />}
-                            </div>
-                            <h3 class="font-bold text-xl mb-2 group-hover:text-blue-600 transition-colors">{post.data.title}</h3>
-                            <p class="text-slate-600 dark:text-slate-400 text-sm line-clamp-2">{post.data.description}</p>
-                        </a>
-                ))}
             </div>
         </div>
     </section>
 
-    <section class="bg-slate-900 dark:bg-black py-20 text-center">
-        <div class="max-w-4xl mx-auto px-4">
-            <h2 class="text-3xl sm:text-4xl font-extrabold text-white mb-6">Ready to Automate Your Compliance?</h2>
-            <p class="text-lg text-slate-300 mb-10">Join the smart businesses that have stopped gambling with expiration dates.</p>
-            <div class="flex flex-col sm:flex-row justify-center gap-4">
-                <a href="/pricing" class="px-8 py-4 font-bold rounded-lg text-blue-600 bg-white hover:bg-blue-50 transition-colors shadow-xl">View Plans & Pricing</a>
-                <a href="https://app.autoinsync.com/signup" class="px-8 py-4 font-bold rounded-lg text-white border-2 border-blue-500 hover:bg-blue-900/50 transition-colors">Start Free Trial</a>
+
+    <section class="bg-[#2196F3] py-16">
+        <div class="max-w-7xl mx-auto px-4 grid grid-cols-1 md:grid-cols-3 gap-12 text-center text-white">
+            <div>
+                <div class="text-5xl font-extrabold mb-2 tracking-tighter">100%</div>
+                <div class="text-blue-100 uppercase text-xs tracking-widest font-bold">Audit Readiness</div>
+            </div>
+            <div>
+                <div class="text-5xl font-extrabold mb-2 tracking-tighter">24/7</div>
+                <div class="text-blue-100 uppercase text-xs tracking-widest font-bold">Mobile Access</div>
+            </div>
+            <div>
+                <div class="text-5xl font-extrabold mb-2 tracking-tighter">0</div>
+                <div class="text-blue-100 uppercase text-xs tracking-widest font-bold">Lapsed Certifications</div>
             </div>
         </div>
     </section>
-
 </Layout>

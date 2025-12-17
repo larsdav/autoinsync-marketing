@@ -1,0 +1,112 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PublicHeader from '../components/layout/PublicHeader.jsx';
+
+const lastUpdated = "December 17, 2025";
+
+const subProcessors = [
+    {
+        name: "Auth0 (by Okta)",
+        purpose: "Identity Management & Authentication Services",
+        location: "United States",
+        privacyLink: "https://auth0.com/privacy"
+    },
+    {
+        name: "Cloudflare",
+        purpose: "Content Delivery Network (CDN), DNS, and Web Security",
+        location: "United States / Global",
+        privacyLink: "https://www.cloudflare.com/privacypolicy/"
+    },
+    {
+        name: "Stripe",
+        purpose: "Payment Processing, Billing, and Fraud Prevention",
+        location: "United States",
+        privacyLink: "https://stripe.com/privacy"
+    },
+    {
+        name: "SendGrid (Twilio)",
+        purpose: "Transactional and Marketing Email Delivery",
+        location: "United States",
+        privacyLink: "https://www.twilio.com/en-us/trust-center/privacy"
+    },
+    {
+        name: "Google Analytics",
+        purpose: "Website Traffic Analytics and User Behavior Tracking",
+        location: "United States",
+        privacyLink: "https://policies.google.com/privacy"
+    },
+    {
+        name: "Sentry",
+        purpose: "Real-time Error Monitoring and Performance Tracking",
+        location: "United States",
+        privacyLink: "https://sentry.io/privacy/"
+    },
+    {
+        name: "Instatus",
+        purpose: "System Status Page & Uptime Reporting",
+        location: "United States",
+        privacyLink: "https://instatus.com/privacy"
+    },
+];
+---
+
+<Layout
+        title="Sub-processor List | AutoInSync Compliance"
+        description="Transparency is key to compliance. View the third-party sub-processors used by AutoInSync to provide our services."
+>
+    <PublicHeader client:load currentPath="/sub-processors" />
+
+    <main class="bg-gray-50 dark:bg-gray-900 min-h-screen pt-24 pb-20 lg:pt-40 lg:pb-32">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6">
+
+            <div class="text-center mb-12 lg:mb-16">
+                <h1 class="text-3xl sm:text-5xl font-extrabold text-gray-900 dark:text-white mb-6">
+                    Sub-processor <span class="text-[#2196F3]">List</span>
+                </h1>
+                <p class="text-lg text-gray-600 dark:text-gray-400 max-w-2xl mx-auto">
+                    To support the delivery of our Services, AutoInSync uses certain third-party sub-processors to assist in our data processing activities.
+                </p>
+                <p class="mt-4 text-sm font-bold text-[#2196F3] uppercase tracking-widest">
+                    Last Updated: {lastUpdated}
+                </p>
+            </div>
+
+            <div class="bg-white dark:bg-gray-800 rounded-[2rem] shadow-sm border border-gray-100 dark:border-gray-700 overflow-hidden">
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                        <tr class="bg-gray-50 dark:bg-gray-700/50">
+                            <th class="px-8 py-5 text-xs font-bold uppercase tracking-widest text-gray-500 dark:text-gray-400">Entity Name</th>
+                            <th class="px-8 py-5 text-xs font-bold uppercase tracking-widest text-gray-500 dark:text-gray-400">Purpose</th>
+                            <th class="px-8 py-5 text-xs font-bold uppercase tracking-widest text-gray-500 dark:text-gray-400">Location</th>
+                            <th class="px-8 py-5 text-xs font-bold uppercase tracking-widest text-gray-500 dark:text-gray-400 text-right">Privacy</th>
+                        </tr>
+                        </thead>
+                        <tbody class="divide-y divide-gray-100 dark:divide-gray-700">
+                        {subProcessors.map((sp) => (
+                                <tr class="hover:bg-gray-50/50 dark:hover:bg-gray-700/30 transition-colors">
+                                    <td class="px-8 py-6 font-bold text-gray-900 dark:text-white">{sp.name}</td>
+                                    <td class="px-8 py-6 text-sm text-gray-600 dark:text-gray-300">{sp.purpose}</td>
+                                    <td class="px-8 py-6 text-sm text-gray-600 dark:text-gray-300">{sp.location}</td>
+                                    <td class="px-8 py-6 text-right">
+                                        <a href={sp.privacyLink} target="_blank" rel="noopener noreferrer" class="text-[#2196F3] text-sm font-bold hover:underline">
+                                            View Policy →
+                                        </a>
+                                    </td>
+                                </tr>
+                        ))}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="mt-12 p-8 bg-blue-50 dark:bg-blue-900/20 rounded-3xl border border-blue-100 dark:border-blue-800">
+                <h3 class="font-bold text-blue-900 dark:text-blue-300 mb-2">Updates to this list</h3>
+                <p class="text-sm text-blue-800/80 dark:text-blue-200/60 leading-relaxed">
+                    As our business grows, we may update this list of sub-processors. We will notify customers of any material changes to our sub-processor list in accordance with our Data Processing Agreement (DPA).
+                </p>
+            </div>
+        </div>
+    </main>
+
+</Layout>

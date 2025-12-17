@@ -1,0 +1,35 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import ComparisonTable from "../../components/ComparisonTable.astro";
+---
+
+<Layout
+        title="AutoInSync vs Procore | Specialized Compliance for Subcontractors"
+        description="Procore is built for project owners and GCs. AutoInSync is built for the specialty trades. See why HVAC, electrical, and roofing teams choose us for workforce tracking.">
+
+    <main class="max-w-6xl mx-auto px-4 py-16 lg:py-24">
+        <div class="text-center mb-16">
+            <h1 class="text-4xl md:text-6xl font-extrabold mb-6">AutoInSync vs <span class="text-[#f60]">Procore</span></h1>
+            <p class="text-xl text-gray-600 dark:text-gray-400 max-w-3xl mx-auto">
+                Procore is a great "Project" tool, but a complex "Compliance" tool. We focus on the one thing they don't: The Technician.
+            </p>
+        </div>
+
+        <ComparisonTable compareWith="procore" />
+
+        <section class="grid md:grid-cols-2 gap-12 mt-20">
+            <div class="p-8 bg-white dark:bg-gray-800 rounded-3xl border border-gray-100 dark:border-gray-700">
+                <h3 class="text-2xl font-bold mb-4">The "GC Tax"</h3>
+                <p class="text-gray-600 dark:text-gray-400">
+                    Procore is designed for General Contractors to manage blueprints and RFI's. Subcontractors often find its compliance modules "clunky" because they are designed for the office, not the field crew.
+                </p>
+            </div>
+            <div class="p-8 bg-blue-50 dark:bg-blue-900/10 rounded-3xl border border-blue-100 dark:border-blue-900/30">
+                <h3 class="text-2xl font-bold text-[#2196F3] mb-4">The Trade Advantage</h3>
+                <p class="text-gray-600 dark:text-gray-400">
+                    AutoInSync doesn't care about your blueprints. We care that your HVAC lead has a valid EPA 608 card and your foreman's OSHA 30 hasn't expired. We do one thing—**workforce validation**—better than anyone else.
+                </p>
+            </div>
+        </section>
+    </main>
+</Layout>
