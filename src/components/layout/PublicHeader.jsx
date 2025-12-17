@@ -1,13 +1,17 @@
-import React, {useEffect, useState} from 'react';
+import React, { useEffect, useState, useRef } from 'react';
 import Button from '../ui/Button.jsx';
 import { icons } from '../lib/icons.jsx';
 import AutoInSyncLogo from '../../assets/AutoInSync_Logo.jpg';
 
 const PublicHeader = ({ currentPath = '/', logo }) => {
     const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-    const [isSolutionsOpen, setIsSolutionsOpen] = useState(false);
+    const [isDesktopSolutionsOpen, setIsDesktopSolutionsOpen] = useState(false);
+    const [isMobileSolutionsOpen, setIsMobileSolutionsOpen] = useState(false);
     const [isScrolled, setIsScrolled] = useState(false);
 
+    const dropdownRef = useRef(null);
+
+    // Handle Scroll
     useEffect(() => {
         const handleScroll = () => {
             setIsScrolled(window.scrollY > 20);
@@ -15,6 +19,23 @@ const PublicHeader = ({ currentPath = '/', logo }) => {
         window.addEventListener('scroll', handleScroll);
         return () => window.removeEventListener('scroll', handleScroll);
     }, []);
+
+    // Handle Click Outside to close dropdown
+    useEffect(() => {
+        const handleClickOutside = (event) => {
+            if (dropdownRef.current && !dropdownRef.current.contains(event.target)) {
+                setIsDesktopSolutionsOpen(false);
+            }
+        };
+
+        if (isDesktopSolutionsOpen) {
+            document.addEventListener('mousedown', handleClickOutside);
+        }
+
+        return () => {
+            document.removeEventListener('mousedown', handleClickOutside);
+        };
+    }, [isDesktopSolutionsOpen]);
 
     const industries = [
         { label: 'Electrical', to: '/solutions/electrical/' },
@@ -65,9 +86,7 @@ const PublicHeader = ({ currentPath = '/', logo }) => {
                         alt="AutoInSync Logo"
                         className="h-8 w-8 sm:h-10 sm:w-10 rounded-xl shadow-lg border border-white/20"
                     />
-                    <span className={`text-xl sm:text-2xl font-black tracking-tighter transition-colors ${
-                        isScrolled ? 'text-slate-900 dark:text-white' : 'text-slate-900 dark:text-white'
-                    }`}>
+                    <span className="text-xl sm:text-2xl font-black tracking-tighter text-slate-900 dark:text-white">
                         AutoIn<span className="text-[#2196F3]">Sync</span>
                     </span>
                 </a>
@@ -75,27 +94,34 @@ const PublicHeader = ({ currentPath = '/', logo }) => {
                 {/* Desktop Navigation */}
                 <nav className="hidden md:flex items-center space-x-1 lg:space-x-2">
                     {/* Solutions Dropdown */}
-                    <div className="relative group">
+                    <div className="relative" ref={dropdownRef}>
                         <button
+                            onClick={() => setIsDesktopSolutionsOpen(!isDesktopSolutionsOpen)}
                             className={`flex items-center gap-1 px-4 py-2 text-sm font-bold transition-all duration-200 rounded-lg ${
-                                isSolutionsActive
+                                isSolutionsActive || isDesktopSolutionsOpen
                                     ? 'text-[#2196F3] bg-blue-50/50 dark:bg-blue-900/20'
                                     : 'text-slate-700 dark:text-slate-200 hover:bg-white/50 dark:hover:bg-slate-800/50'
                             }`}
                         >
                             Solutions
-                            <svg className="w-4 h-4 transition-transform group-hover:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <svg className={`w-4 h-4 transition-transform duration-200 ${isDesktopSolutionsOpen ? 'rotate-180' : ''}`} fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path d="M19 9l-7 7-7-7" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"></path>
                             </svg>
                         </button>
 
-                        <div className="absolute top-full left-0 w-72 bg-white dark:bg-slate-800 border border-slate-100 dark:border-slate-700 rounded-2xl shadow-2xl opacity-0 translate-y-2 pointer-events-none group-hover:opacity-100 group-hover:translate-y-0 group-hover:pointer-events-auto transition-all duration-200 p-2 mt-2">
+                        {/* Desktop Dropdown Menu */}
+                        <div className={`absolute top-full left-0 w-72 bg-white dark:bg-slate-800 border border-slate-100 dark:border-slate-700 rounded-2xl shadow-2xl transition-all duration-200 p-2 mt-2 ${
+                            isDesktopSolutionsOpen
+                                ? 'opacity-100 translate-y-0 pointer-events-auto'
+                                : 'opacity-0 translate-y-2 pointer-events-none'
+                        }`}>
                             <div className="grid grid-cols-1 max-h-[400px] overflow-y-auto custom-scrollbar">
                                 {industries.map((ind) => (
                                     <a
                                         key={ind.to}
                                         href={ind.to}
                                         className="block px-4 py-2.5 text-sm font-bold text-slate-600 dark:text-slate-300 hover:bg-blue-50 dark:hover:bg-blue-900/30 hover:text-[#2196F3] rounded-xl transition-colors"
+                                        onClick={() => setIsDesktopSolutionsOpen(false)}
                                     >
                                         {ind.label}
                                     </a>
@@ -132,6 +158,7 @@ const PublicHeader = ({ currentPath = '/', logo }) => {
                         </a>
                     </div>
 
+                    {/* Mobile Menu Toggle */}
                     <div className="md:hidden">
                         <Button
                             variant="ghost"
@@ -156,15 +183,15 @@ const PublicHeader = ({ currentPath = '/', logo }) => {
                     <nav className="flex flex-col space-y-1 px-4 py-6">
                         <div>
                             <button
-                                onClick={() => setIsSolutionsOpen(!isSolutionsOpen)}
+                                onClick={() => setIsMobileSolutionsOpen(!isMobileSolutionsOpen)}
                                 className="flex items-center justify-between w-full px-4 py-3 text-lg font-bold text-slate-800 dark:text-slate-100"
                             >
                                 Solutions
-                                <svg className={`w-5 h-5 transition-transform ${isSolutionsOpen ? 'rotate-180' : ''}`} fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <svg className={`w-5 h-5 transition-transform ${isMobileSolutionsOpen ? 'rotate-180' : ''}`} fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                     <path d="M19 9l-7 7-7-7" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"></path>
                                 </svg>
                             </button>
-                            {isSolutionsOpen && (
+                            {isMobileSolutionsOpen && (
                                 <div className="pl-6 space-y-1 mt-2 border-l-4 border-blue-100 dark:border-blue-900 ml-4">
                                     {industries.map((ind) => (
                                         <a
