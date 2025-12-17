@@ -129,6 +129,126 @@ export async function getStaticPaths() {
                 related: ["SOC 2 Type II", "Processing Integrity", "Compliance Documentation"],
                 category: "Security"
             }
+        },
+        {
+            params: { term: 'tprm' },
+            props: {
+                title: "Third-Party Risk Management",
+                definition: "A form of risk management that focuses on identifying and reducing risks relating to the use of third parties (vendors, partners, etc.).",
+                details: "AutoInSync helps organizations maintain a centralized sub-processor and vendor list to fulfill TPRM requirements for SOC 2 and GDPR.",
+                related: ["Sub-processor", "Security Overview", "Audit Trail"],
+                category: "Security"
+            }
+        },
+        {
+            params: { term: 'tls-1-3' },
+            props: {
+                title: "TLS 1.3 Encryption",
+                definition: "The latest version of the Transport Layer Security protocol, which provides improved security and performance for data in transit.",
+                details: "AutoInSync enforces TLS 1.3 for all web traffic via Cloudflare to ensure the highest level of encryption while data moves between your device and our servers.",
+                related: ["AES-256", "Encryption in Transit", "Cloudflare"],
+                category: "Security"
+            }
+        },
+        {
+            params: { term: 'tsca' },
+            props: {
+                title: "Toxic Substances Control Act (TSCA)",
+                definition: "A U.S. law that provides EPA with authority to require reporting, record-keeping, and testing requirements relating to chemical substances.",
+                details: "For trades handling hazardous materials, keeping accurate technician training logs for TSCA-regulated substances is mandatory.",
+                related: ["HAZCOM", "SDS", "PPE"],
+                category: "Safety"
+            }
+        },
+        {
+            params: { term: 'underwriter' },
+            props: {
+                title: "Underwriter",
+                definition: "The individual or entity that evaluates and assumes another party's risk for a fee, such as in insurance or banking.",
+                details: "When applying for insurance, underwriters review your compliance history. AutoInSync provides the reports needed to prove your risk is well-managed.",
+                related: ["COI Validation", "Liability", "Workers' Compensation"],
+                category: "Liability"
+            }
+        },
+        {
+            params: { term: 'vulnerability-scanning' },
+            props: {
+                title: "Vulnerability Scanning",
+                definition: "The automated process of identifying security weaknesses in a network, system, or application.",
+                details: "As part of our security commitment, we perform continuous vulnerability scanning to identify and patch security flaws before they can be exploited.",
+                related: ["SOC 2 Type II", "Security Overview", "Penetration Test"],
+                category: "Security"
+            }
+        },
+        {
+            params: { term: 'vpp' },
+            props: {
+                title: "VPP (Voluntary Protection Programs)",
+                definition: "An OSHA program that recognizes employers and workers who have implemented effective safety and health management systems.",
+                details: "Participating in VPP indicates an organization is operating at a 'Gold Standard' of safety. Tracking certifications via AutoInSync supports your VPP audit readiness.",
+                related: ["OSHA 300A", "Safety Culture", "JHA"],
+                category: "Safety"
+            }
+        },
+        {
+            params: { term: 'workers-comp' },
+            props: {
+                title: "Workers' Compensation",
+                definition: "A form of insurance providing wage replacement and medical benefits to employees injured in the course of employment.",
+                details: "Contractors must ensure every technician on site is covered. AutoInSync tracks policy expiration dates and coverage limits in real-time.",
+                related: ["Liability", "COI Validation", "Underwriter"],
+                category: "Liability"
+            }
+        },
+        {
+            params: { term: 'workforce-compliance' },
+            props: {
+                title: "Workforce Compliance",
+                definition: "The process of ensuring that an organization's employees and contractors follow all legal and regulatory requirements.",
+                details: "Our platform is designed specifically to solve workforce compliance by automating the tracking of licenses, certs, and training requirements.",
+                related: ["Audit Trail", "Safety Glossary", "Compliance Blog"],
+                category: "General"
+            }
+        },
+        {
+            params: { term: 'x-ray-safety' },
+            props: {
+                title: "X-Ray Safety Standards",
+                definition: "Regulatory requirements designed to protect healthcare workers and patients from unnecessary radiation exposure.",
+                details: "Medical facilities must track lead-shielding inspections and technician dosimetry records to stay compliant with state and federal health laws.",
+                related: ["Healthcare Compliance", "PHI", "Medical Surveillance"],
+                category: "Healthcare"
+            }
+        },
+        {
+            params: { term: 'yield-strength' },
+            props: {
+                title: "Yield Strength (Materials)",
+                definition: "The maximum stress that a material can withstand without permanent deformation.",
+                details: "In structural trades and heavy equipment operation, understanding material yield strength is critical for load calculations and safety compliance.",
+                related: ["Trades", "OSHA 10", "Safety Culture"],
+                category: "Trades"
+            }
+        },
+        {
+            params: { term: 'zero-harm' },
+            props: {
+                title: "Zero Harm Culture",
+                definition: "A safety philosophy that operates on the belief that all workplace injuries and incidents are preventable.",
+                details: "A Zero Harm culture requires real-time data to identify risks before they lead to injury. AutoInSync provides the transparency needed to achieve this.",
+                related: ["Safety Culture", "JHA", "PPE"],
+                category: "Safety"
+            }
+        },
+        {
+            params: { term: 'zone-of-danger' },
+            props: {
+                title: "Zone of Danger",
+                definition: "The area around a hazard where a technician could be seriously injured or killed if an incident occurs.",
+                details: "OSHA requires specific training and signage for workers entering these zones (e.g., around cranes or electrical high-voltage areas).",
+                related: ["Safety", "LOTO", "Fall Protection"],
+                category: "Safety"
+            }
         }
     ];
 

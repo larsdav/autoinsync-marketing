@@ -38,7 +38,20 @@ const glossaryTerms = [
     { title: "Audit Trail", slug: "audit-trail", category: "Security" },
     { title: "Encryption at Rest", slug: "encryption-at-rest", category: "Security" },
     { title: "Encryption in Transit", slug: "encryption-in-transit", category: "Security" },
-    { title: "PII Protection", slug: "pii-protection", category: "Security" }
+    { title: "PII Protection", slug: "pii-protection", category: "Security" },
+
+    { title: "Third-Party Risk Management", slug: "tprm", category: "Security" },
+    { title: "TLS 1.3 Encryption", slug: "tls-1-3", category: "Security" },
+    { title: "Toxic Substances Control Act", slug: "tsca", category: "Safety" },
+    { title: "Underwriter", slug: "underwriter", category: "Liability" },
+    { title: "Vulnerability Scanning", slug: "vulnerability-scanning", category: "Security" },
+    { title: "VPP (Voluntary Protection Programs)", slug: "vpp", category: "Safety" },
+    { title: "Workers' Compensation", slug: "workers-comp", category: "Liability" },
+    { title: "Workforce Compliance", slug: "workforce-compliance", category: "General" },
+    { title: "X-Ray Safety Standards", slug: "x-ray-safety", category: "Healthcare" },
+    { title: "Yield Strength (Materials)", slug: "yield-strength", category: "Trades" },
+    { title: "Zero Harm Culture", slug: "zero-harm", category: "Safety" },
+    { title: "Zone of Danger", slug: "zone-of-danger", category: "Safety" }
 ].sort((a, b) => a.title.localeCompare(b.title));
 
 // Group terms by their first letter for the UI
