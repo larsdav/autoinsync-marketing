@@ -1,8 +1,6 @@
 3. "Wall of Love" (Testimonials Page)
    In the compliance world, no one wants to be the "first" customer. They want to see that other trade leaders trust you.
-
 Path: src/pages/customers.astro
-
 Feature: Include logos of trade associations or partner companies. Even if you only have three quotes, dedicate a page to them with "Proof of Results" (e.g., "Reduced audit prep time by 80%").
 
 5. Automated "Social Open Graph" Images
@@ -19,8 +17,3 @@ Why: It’s lightning-fast, runs entirely on the client side, and doesn't requir
    Most people won't buy a compliance tool on the first visit. You need their email.
 Asset: Create a "Pre-Audit Checklist" PDF.
 Implementation: Add a simple modal that triggers when they've read 70% of a blog post.
-
-10. Breadcrumbs Component
-    For your nested pages (/compare/drata/ or /blog/how-to-audit/), breadcrumbs help Google understand the site hierarchy and allow users to navigate back to the "Hub" easily.
-Suggested Next Step:
-Would you like me to generate the code for a Breadcrumbs.astro component? It’s a small addition that significantly improves the "Professional" feel of your blog and comparison pages.
