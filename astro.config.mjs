@@ -7,6 +7,7 @@ import tailwind from '@astrojs/tailwind';
 
 export default defineConfig({
     site: 'https://autoinsync.com',
+    trailingSlash: 'always',
     image: {
         // These apply to all <Image /> components unless overridden
         service: {
@@ -18,7 +19,9 @@ export default defineConfig({
         domains: [], // Add remote domains here if using remote images
     },
     integrations: [
-        mdx(),
+        mdx({
+            smartypants: false
+        }),
         sitemap(),
         react(),
         tailwind()

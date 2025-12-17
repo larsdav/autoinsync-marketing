@@ -1,0 +1,31 @@
+---
+const { headings } = Astro.props;
+
+// Filter to only show H2 and H3 for a cleaner sidebar
+const filteredHeadings = headings.filter((h) => h.depth >= 2 && h.depth <= 3);
+---
+
+<nav class="toc sticky top-24 max-h-[calc(100vh-6rem)] overflow-y-auto hidden lg:block pr-4">
+    <h2 class="text-xs font-bold uppercase tracking-widest text-slate-400 mb-4 px-2">
+        On This Page
+    </h2>
+    <ul class="space-y-3 border-l border-slate-200 dark:border-slate-800">
+        {filteredHeadings.map((heading) => (
+                <li class={`leading-tight ${heading.depth === 3 ? 'pl-6' : 'pl-4'}`}>
+                    <a
+                            href={`#${heading.slug}`}
+                            class="block text-sm text-slate-600 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 transition-colors border-l-2 border-transparent -ml-[2px] py-1"
+                    >
+                        {heading.text}
+                    </a>
+                </li>
+        ))}
+    </ul>
+</nav>
+
+<style>
+    /* Highlight the active link (Optional: requires small JS snippet below) */
+    .active-toc-link {
+        @apply text-blue-600 dark:text-blue-400 border-blue-600 font-semibold;
+    }
+</style>

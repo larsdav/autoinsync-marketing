@@ -35,7 +35,7 @@ const currentPath = Astro.url.pathname;
     <title>{title} | AutoInSync</title>
     <meta name="title" content={`${title} | AutoInSync`} />
     <meta name="description" content={description} />
-    <link rel="canonical" href={canonicalURL} />
+    <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
 
     <meta property="og:type" content={type} />
     <meta property="og:url" content={canonicalURL} />

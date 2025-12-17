@@ -1,0 +1,26 @@
+---
+const items = [
+    "Digital Wallet for every technician configured?",
+    "90/60/30 day automated alert sequence active?",
+    "Trade-specific micro-certs (A2L, NFPA, EVITP) identified?",
+    "Mobile photo-proof upload workflow tested?",
+    "Public 'Audit-Ready' link generated for GCs?"
+];
+---
+
+<div class="my-10 p-8 bg-blue-50 border-2 border-blue-200 rounded-2xl">
+    <h3 class="text-2xl font-bold text-blue-900 mb-6 flex items-center">
+        <span class="mr-2">📋</span> 2026 Readiness Checklist
+    </h3>
+    <ul class="space-y-4">
+        {items.map(item => (
+                <li class="flex items-start">
+                    <input type="checkbox" class="mt-1.5 h-5 w-5 rounded border-blue-300 text-blue-600 focus:ring-blue-500" />
+                    <span class="ml-3 text-slate-700 font-medium">{item}</span>
+                </li>
+        ))}
+    </ul>
+    <p class="mt-6 text-sm text-blue-700 italic">
+        Tip: If you checked fewer than 3, your business is at high risk for a 2026 audit failure.
+    </p>
+</div>

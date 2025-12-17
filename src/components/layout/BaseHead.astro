@@ -6,7 +6,7 @@ interface Props {
 }
 
 const { title, description, image = '/default-og.jpg' } = Astro.props;
-const canonicalURL = new URL(Astro.url.pathname, Astro.site);
+const canonicalURL = new URL(Astro.url.pathname.replace(/\/?$/, '/'), Astro.site);
 ---
 
 <title>{title}</title>
@@ -23,3 +23,5 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 <meta property="twitter:title" content={title} />
 <meta property="twitter:description" content={description} />
 <meta property="twitter:image" content={new URL(image, Astro.url)} />
+
+<link rel="canonical" href={canonicalURL} />

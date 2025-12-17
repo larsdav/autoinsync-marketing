@@ -1,0 +1,28 @@
+---
+interface Props {
+    question: string;
+    answer: string;
+}
+
+const { question, answer } = Astro.props;
+
+const schema = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [{
+        "@type": "Question",
+        "name": question,
+        "acceptedAnswer": {
+            "@type": "Answer",
+            "text": answer
+        }
+    }]
+};
+---
+
+<div class="my-8 p-6 bg-slate-50 border-l-4 border-primary-500 rounded-r-lg shadow-sm">
+    <h2 class="text-xl font-bold mb-3 text-slate-900">{question}</h2>
+    <p class="text-slate-700 leading-relaxed">{answer}</p>
+</div>
+
+<script type="application/ld+json" set:html={JSON.stringify(schema)} />

@@ -4,18 +4,28 @@ import PublicHeader from '../../components/layout/PublicHeader.jsx';
 import Footer from '../../components/layout/Footer.astro';
 import { Image } from 'astro:assets';
 import BaseHead from "../../components/layout/BaseHead.astro";
+import TableOfContents from '../../components/TableOfContents.astro';
 
 // 1. Generate a path for every blog post
 export async function getStaticPaths() {
     const blogEntries = await getCollection('blog');
     return blogEntries.map(entry => ({
-        params: { slug: entry.id }, props: { entry },
+        params: { slug: entry.id },
+        props: { entry },
     }));
 }
 
-// 2. Get the specific post data
+// 2. Get the specific post data and render MDX
 const { entry } = Astro.props;
-const { Content } = await render(entry);
+const { Content, headings } = await render(entry);
+
+const getReadingTime = (content) => {
+    const wordsPerMinute = 200;
+    const numberOfWords = content.split(/\s/g).length;
+    return Math.ceil(numberOfWords / wordsPerMinute);
+};
+
+const readingTime = getReadingTime(entry.body);
 
 const formatDate = (date) => {
     return new Date(date).toLocaleDateString('en-US', {
@@ -28,67 +38,64 @@ const formatDate = (date) => {
 // --- Helper: Resolve Image ---
 const resolveImage = (imagePayload, altFallback = "Blog post image") => {
     if (!imagePayload) return { src: null, alt: altFallback };
-
-    // Case 1: Astro Local Image Object (the helper transforms string path into an object)
     if (typeof imagePayload === 'object' && imagePayload.src) {
-        return {
-            src: imagePayload.src,
-            alt: altFallback
-        };
+        return { src: imagePayload.src, alt: altFallback };
     }
-
-    // Case 2: Remote URL object (if you use R2 in the future)
     if (typeof imagePayload === 'object' && imagePayload.url) {
-        return {
-            src: imagePayload.url,
-            alt: imagePayload.alt || altFallback
-        };
+        return { src: imagePayload.url, alt: imagePayload.alt || altFallback };
     }
-
-    // Case 3: Raw string fallback
     if (typeof imagePayload === 'string') {
         return { src: imagePayload, alt: altFallback };
     }
-
     return { src: null, alt: altFallback };
 };
 
-// Call the helper for the main post image
 const resolvedImage = resolveImage(entry.data.image, entry.data.imageAlt || entry.data.title);
 const ogImage = entry.data.image?.src || '/og-default.jpg';
 ---
 
+<!DOCTYPE html>
 <html lang="en">
 <head>
-    <script type="application/ld+json" is:inline set:html={JSON.stringify({
-        "@context": "https://schema.org",
-        "@type": "BlogPosting",
-        "headline": entry.data.title,
-        "description": entry.data.description,
-        "image": [new URL(ogImage, Astro.site)],
-        "datePublished": entry.data.pubDate.toISOString(),
-        "author": {
-            "@type": "Person",
-            "name": entry.data.author
-        }
-    })} />
+    <meta charset="utf-8" />
     <BaseHead
             title={`${entry.data.title} | AutoInSync Blog`}
             description={entry.data.description}
             image={ogImage}
     />
+
+    <script type="application/ld+json" is:inline set:html={JSON.stringify({
+        "@context": "https://schema.org",
+        "@type": "BlogPosting",
+        "headline": entry.data.title,
+        "description": entry.data.description,
+        "image": [new URL(ogImage, Astro.site || 'https://autoinsync.com')],
+        "datePublished": entry.data.pubDate.toISOString(),
+        "author": {
+            "@type": "Person",
+            "name": entry.data.author || "AutoInSync Team",
+            "url": "https://autoinsync.com/about"
+        }
+    })} />
 </head>
-<body class="bg-gray-50 dark:bg-gray-900 font-sans text-gray-900 dark:text-white">
+<body class="bg-gray-50 dark:bg-gray-900 font-sans text-gray-900 dark:text-white antialiased">
 
 <PublicHeader client:load currentPath="/blog" />
 
-<article class="max-w-4xl mx-auto px-4 sm:px-6 py-12 sm:py-20">
+<main class="max-w-7xl mx-auto px-4 sm:px-6 py-12 lg:py-20">
 
-    <header class="text-center mb-10">
+    <header class="max-w-4xl mx-auto text-center mb-12">
         <div class="flex items-center justify-center gap-3 text-sm text-gray-500 dark:text-gray-400 mb-6">
             <time datetime={entry.data.pubDate.toISOString()}>
                 {formatDate(entry.data.pubDate)}
             </time>
+
+            <span class="text-gray-300 dark:text-gray-700">•</span>
+
+            <span class="flex items-center gap-1">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                {readingTime} min read
+            </span>
             {entry.data.featured && (
                     <span class="bg-blue-100 text-blue-800 text-xs font-bold px-2.5 py-0.5 rounded dark:bg-blue-900 dark:text-blue-300 uppercase tracking-wide">
                     Featured
@@ -100,74 +107,61 @@ const ogImage = entry.data.image?.src || '/og-default.jpg';
             {entry.data.title}
         </h1>
 
-        <p class="text-xl text-gray-600 dark:text-gray-300 mb-8 max-w-2xl mx-auto leading-relaxed">
-            {entry.data.description}
-        </p>
-
         <div class="flex items-center justify-center gap-3 mb-8">
-            <div class="h-10 w-10 rounded-full bg-gradient-to-br from-blue-500 to-purple-600 flex items-center justify-center text-white font-bold text-lg shadow-md">
+            <div class="h-10 w-10 rounded-full bg-[#2196F3] flex items-center justify-center text-white font-bold text-lg shadow-md">
                 {entry.data.author ? entry.data.author[0] : 'A'}
             </div>
             <div class="text-left text-sm">
-                <p class="font-bold text-gray-900 dark:text-white">{entry.data.author}</p>
-                <p class="text-gray-500 dark:text-gray-400">AutoInSync Team</p>
+                <p class="font-bold text-gray-900 dark:text-white">{entry.data.author || "AutoInSync Team"}</p>
+                <p class="text-gray-500 dark:text-gray-400">Compliance Experts</p>
             </div>
         </div>
-
-        {entry.data.tags && entry.data.tags.length > 0 && (
-                <div class="flex flex-wrap gap-2 justify-center">
-                    {entry.data.tags.map(tag => (
-                            <span class="bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-400 px-3 py-1 rounded-full text-xs font-semibold border border-gray-200 dark:border-gray-700">
-                        #{tag}
-                    </span>
-                    ))}
-                </div>
-        )}
     </header>
 
-    {/* Featured Image - IMPLEMENTED RESOLUTION */}
-    <div class="rounded-2xl overflow-hidden shadow-lg mb-12 border border-gray-100 dark:border-gray-800">
+    <div class="max-w-5xl mx-auto rounded-2xl overflow-hidden shadow-xl mb-16 border border-gray-100 dark:border-gray-800">
         {resolvedImage.src ? (
                 <Image
                         src={entry.data.image}
                         alt={entry.data.imageAlt || entry.data.title}
                         width={1200}
-            height={600}
-        quality="mid"
-        format="webp"
-        class="w-full object-cover max-h-[500px]"
-        />
+                        height={600}
+                        quality="high"
+                        format="webp"
+                        class="w-full object-cover max-h-[600px]"
+                />
         ) : (
-                <div class="w-full h-64 sm:h-96 bg-gradient-to-br from-[#2196F3] to-blue-900 flex items-center justify-center relative overflow-hidden">
-                    <div class="absolute top-0 left-0 w-full h-full opacity-10 pointer-events-none">
-                        <svg viewBox="0 0 100 100" preserveAspectRatio="none" class="w-full h-full">
-                            <path d="M0 100 C 20 0 50 0 100 100 Z" fill="white" />
-                        </svg>
-                    </div>
-                    <div class="text-center z-10">
-                        <span class="block text-white/30 text-6xl mb-2">
-                            <svg class="w-20 h-20 mx-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2m-4-3H9M7 16h6M7 8h6v4H7V8z"></path></svg>
-                        </span>
-                        <span class="text-white font-bold text-xl tracking-widest uppercase opacity-90">
-                            Blog Update
-                        </span>
-                    </div>
+                <div class="w-full h-96 bg-gradient-to-br from-[#2196F3] to-blue-900 flex items-center justify-center">
+                    <span class="text-white font-bold text-2xl tracking-widest uppercase opacity-90">AutoInSync Insights</span>
                 </div>
         )}
     </div>
 
-    <div class="prose prose-lg dark:prose-invert mx-auto prose-a:text-[#2196F3] prose-headings:font-bold prose-img:rounded-xl">
-        <Content />
+    <div class="flex flex-col lg:flex-row gap-12 items-start">
+
+        <article class="flex-1 min-w-0 prose prose-lg lg:prose-xl dark:prose-invert prose-a:text-[#2196F3] prose-headings:font-bold prose-img:rounded-xl max-w-none">
+            <Content />
+
+            <div class="mt-16 pt-8 border-t border-gray-200 dark:border-gray-800">
+                <a href="/blog/" class="inline-flex items-center text-gray-600 dark:text-gray-400 hover:text-[#2196F3] transition-colors font-medium">
+                    ← Back to all posts
+                </a>
+            </div>
+        </article>
+
+        <aside class="hidden lg:block w-72 sticky top-24">
+            <TableOfContents headings={headings} />
+
+            <div class="mt-10 p-6 bg-blue-50 dark:bg-gray-800 rounded-2xl border border-blue-100 dark:border-gray-700">
+                <h4 class="font-bold text-gray-900 dark:text-white mb-2">Want to automate this?</h4>
+                <p class="text-sm text-gray-600 dark:text-gray-400 mb-4">Stop tracking certs on spreadsheets. Get audit-ready in minutes.</p>
+                <a href="/pricing/" class="block text-center bg-[#2196F3] text-white py-2 rounded-lg font-bold hover:bg-blue-600 transition-colors">
+                    View Pricing
+                </a>
+            </div>
+        </aside>
     </div>
 
-</article>
-
-<div class="max-w-4xl mx-auto px-4 sm:px-6 pb-20">
-    <hr class="border-gray-200 dark:border-gray-800 mb-10" />
-    <a href="/blog" class="inline-flex items-center text-gray-600 dark:text-gray-400 hover:text-[#2196F3] transition-colors font-medium">
-        ← Back to all posts
-    </a>
-</div>
+</main>
 
 <Footer />
 </body>
