@@ -3,7 +3,7 @@ import Button from '../ui/Button.jsx';
 import { icons } from '../lib/icons.jsx';
 import AutoInSyncLogo from '../../assets/AutoInSync_Logo.jpg';
 
-const PublicHeader = ({ currentPath = '/' }) => {
+const PublicHeader = ({ currentPath = '/', logo }) => {
     const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
     const [isSolutionsOpen, setIsSolutionsOpen] = useState(false);
     const [isScrolled, setIsScrolled] = useState(false);
@@ -61,7 +61,7 @@ const PublicHeader = ({ currentPath = '/' }) => {
                 {/* Logo */}
                 <a href="/" className="flex items-center space-x-2 sm:space-x-3" aria-label="AutoInSync Home">
                     <img
-                        src={AutoInSyncLogo.src || AutoInSyncLogo}
+                        src={logo.src}
                         alt="AutoInSync Logo"
                         className="h-8 w-8 sm:h-10 sm:w-10 rounded-xl shadow-lg border border-white/20"
                     />
