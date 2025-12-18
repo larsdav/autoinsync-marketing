@@ -122,5 +122,9 @@ const compareLinks = [
             document.getElementById('status-text').innerText = 'Status Page';
         }
     }
-    updateStatus();
+    if (window.requestIdleCallback) {
+        requestIdleCallback(() => updateStatus());
+    } else {
+        setTimeout(updateStatus, 2000);
+    }
 </script>

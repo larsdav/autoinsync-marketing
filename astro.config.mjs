@@ -13,11 +13,15 @@ export default defineConfig({
     },
     vite: {
         build: {
-            cssCodeSplit: true, // Ensures only the CSS for the current page is loaded
+            cssCodeSplit: true,
+            rollupOptions: {
+                output: {
+                    manualChunks: undefined,
+                },
+            },
         }
     },
     image: {
-        // These apply to all <Image /> components unless overridden
         service: {
             entrypoint: 'astro/assets/services/sharp', // Default high-performance engine
             config: {
