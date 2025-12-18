@@ -1,4 +1,4 @@
-import React, {useEffect, useRef, useState} from 'react';
+import { useState, useEffect, useRef } from 'preact/hooks';
 import Button from '../ui/Button.jsx';
 import {icons} from '../lib/icons.jsx';
 

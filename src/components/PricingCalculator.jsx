@@ -1,4 +1,5 @@
-import React, { useState } from 'react';
+import { useState } from 'preact/hooks';
+
 import Button from './ui/Button.jsx';
 
 // Inline Icons to avoid dependency issues on the public site

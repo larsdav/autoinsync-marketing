@@ -1,4 +1,3 @@
-import React from 'react';
 import { icons } from './lib/icons.jsx';
 
 const SolutionCard = ({ iconKey, title, painPoint, solution }) => {

@@ -1,8 +1,3 @@
-import React from 'react';
-
-// This file centralizes all SVG icons for easy management and consistency.
-// Icons are from the 'lucide-react' library, converted to JSX.
-
 export const icons = {
     // Existing Icons
     dashboard: <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"

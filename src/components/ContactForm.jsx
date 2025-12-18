@@ -1,4 +1,4 @@
-import React, {useEffect, useRef, useState} from 'react';
+import { useState, useEffect, useRef } from 'preact/hooks';
 
 // Icons as inline SVG to avoid dependency issues
 const MailIcon = () => (
