@@ -28,7 +28,8 @@ export default defineConfig({
                 limitInputPixels: false,
             }
         },
-        domains: [], // Add remote domains here if using remote images
+        domains: [],
+        format: ['webp', 'avif'],// Add remote domains here if using remote images
     },
     integrations: [
         mdx({
