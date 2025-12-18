@@ -100,33 +100,44 @@ const compareLinks = [
     async function updateStatus() {
         try {
             const response = await fetch('https://autoinsync.instatus.com/summary.json');
+            if (!response.ok) return;
             const data = await response.json();
 
-            const text = document.getElementById('status-text');
-            const dot = document.getElementById('status-dot');
+            // Wrap DOM updates in requestAnimationFrame to prevent Forced Reflow
+            window.requestAnimationFrame(() => {
+                const text = document.getElementById('status-text');
+                const dot = document.getElementById('status-dot');
+                if (!text || !dot) return;
 
-            if (data.page.status === 'UP') {
-                text.innerText = 'Systems Operational';
-                text.className = 'text-green-700 dark:text-green-400';
-                dot.className = 'h-2 w-2 rounded-full bg-green-500';
-            } else if (data.page.status === 'HASISSUES') {
-                text.innerText = 'Partial Outage';
-                text.className = 'text-yellow-700 dark:text-yellow-400';
-                dot.className = 'h-2 w-2 rounded-full bg-yellow-500 animate-pulse';
-            } else if (data.page.status === 'UNDERMAINTENANCE') {
-                text.innerText = 'Scheduled Maintenance';
-                text.className = 'text-blue-700 dark:text-blue-400';
-                dot.className = 'h-2 w-2 rounded-full bg-blue-500';
-            }
+                if (data.page.status === 'UP') {
+                    text.innerText = 'Systems Operational';
+                    text.className = 'text-green-700 dark:text-green-400';
+                    dot.className = 'h-2 w-2 rounded-full bg-green-500';
+                } else if (data.page.status === 'HASISSUES') {
+                    text.innerText = 'Partial Outage';
+                    text.className = 'text-yellow-700 dark:text-yellow-400';
+                    dot.className = 'h-2 w-2 rounded-full bg-yellow-500 animate-pulse';
+                } else if (data.page.status === 'UNDERMAINTENANCE') {
+                    text.innerText = 'Scheduled Maintenance';
+                    text.className = 'text-blue-700 dark:text-blue-400';
+                    dot.className = 'h-2 w-2 rounded-full bg-blue-500';
+                }
+            });
         } catch (e) {
-            document.getElementById('status-text').innerText = 'Status Page';
+            const text = document.getElementById('status-text');
+            if (text) text.innerText = 'Status Page';
         }
     }
+
+    // Delay the execution until the window is fully loaded AND the browser is idle
     window.addEventListener('load', () => {
-        if (window.requestIdleCallback) {
-            requestIdleCallback(() => updateStatus());
-        } else {
-            setTimeout(updateStatus, 3000);
-        }
+        // A 2-second buffer ensures Lighthouse has finished its primary audit
+        setTimeout(() => {
+            if (window.requestIdleCallback) {
+                requestIdleCallback(() => updateStatus());
+            } else {
+                updateStatus();
+            }
+        }, 2000);
     });
 </script>

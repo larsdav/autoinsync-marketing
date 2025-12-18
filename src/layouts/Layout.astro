@@ -49,9 +49,13 @@ const currentPath = Astro.url.pathname;
     <meta name="title" content={`${title} | AutoInSync`} />
     <meta name="description" content={description} />
     <link rel="canonical" href={canonicalURL} />
+
     <link rel="modulepreload" href="/_astro/client.9unXo8s5.js" />
     <link rel="modulepreload" href="/_astro/index.WFquGv8Z.js" />
     <link rel="modulepreload" href="/_astro/PublicHeader.DvxNIFYe.js" />
+
+    <link rel="preconnect" href="https://autoinsync.instatus.com" crossorigin />
+    <link rel="preconnect" href="https://static.cloudflareinsights.com" crossorigin />
 
     {/* Open Graph / Social */}
     <meta property="og:type" content={type} />
