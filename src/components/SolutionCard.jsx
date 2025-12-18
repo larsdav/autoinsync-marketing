@@ -9,7 +9,7 @@ const SolutionCard = ({ iconKey, title, painPoint, solution }) => {
         <div className="h-full flex flex-col bg-white dark:bg-gray-800 rounded-[2rem] border border-gray-100 dark:border-gray-700 shadow-sm group-hover:shadow-2xl group-hover:border-blue-500/30 transition-all duration-500 overflow-hidden">
             <div className="p-8">
                 {/* Icon Container */}
-                <div className="w-14 h-14 bg-blue-50 dark:bg-blue-900/20 text-[#2196F3] rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 group-hover:bg-[#2196F3] group-hover:text-white transition-all duration-500">
+                <div className="w-14 h-14 bg-blue-50 dark:bg-blue-900/20 text-[#1D82D2] rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 group-hover:bg-[#1D82D2] group-hover:text-white transition-all duration-500">
                     <span className="w-7 h-7 block">{Icon}</span>
                 </div>
 

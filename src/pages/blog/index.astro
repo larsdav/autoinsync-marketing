@@ -30,7 +30,7 @@ const seoDescription = "Stay updated with the latest in OSHA compliance, safety 
 
         <div class="text-center mb-16">
             <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight mb-6 leading-tight">
-                Latest News & <span class="text-[#2196F3]">Insights</span>
+                Latest News & <span class="text-[#1D82D2]">Insights</span>
             </h1>
             <p class="text-xl text-gray-600 dark:text-gray-400 max-w-2xl mx-auto leading-relaxed">
                 Expert advice on <span class="font-semibold text-gray-900 dark:text-white">compliance management</span>, safety standards, and industry news for skilled trades.
@@ -60,23 +60,23 @@ const seoDescription = "Stay updated with the latest in OSHA compliance, safety 
                                         </div>
                                 )}
                                 <div class="absolute top-6 left-6">
-                                <span class="bg-[#2196F3] text-white text-xs font-bold uppercase tracking-widest px-4 py-2 rounded-full shadow-lg">
+                                <span class="bg-[#1D82D2] text-white text-xs font-bold uppercase tracking-widest px-4 py-2 rounded-full shadow-lg">
                                     Featured Post
                                 </span>
                                 </div>
                             </div>
 
                             <div class="lg:w-2/5 p-8 lg:p-12 flex flex-col justify-center">
-                                <div class="flex items-center text-xs font-bold uppercase tracking-widest text-[#2196F3] mb-4">
+                                <div class="flex items-center text-xs font-bold uppercase tracking-widest text-[#1D82D2] mb-4">
                                     {formatDate(featuredPost.data.pubDate)}
                                 </div>
-                                <h2 class="text-3xl lg:text-4xl font-extrabold text-gray-900 dark:text-white mb-6 group-hover:text-[#2196F3] transition-colors leading-tight">
+                                <h2 class="text-3xl lg:text-4xl font-extrabold text-gray-900 dark:text-white mb-6 group-hover:text-[#1D82D2] transition-colors leading-tight">
                                     {featuredPost.data.title}
                                 </h2>
                                 <p class="text-lg text-gray-600 dark:text-gray-300 mb-8 leading-relaxed line-clamp-4">
                                     {featuredPost.data.description}
                                 </p>
-                                <div class="flex items-center text-[#2196F3] font-bold text-lg mt-auto">
+                                <div class="flex items-center text-[#1D82D2] font-bold text-lg mt-auto">
                                     Read Article <span class="ml-2 transition-transform group-hover:translate-x-2">→</span>
                                 </div>
                             </div>
@@ -112,17 +112,17 @@ const seoDescription = "Stay updated with the latest in OSHA compliance, safety 
                                     <time datetime={post.data.pubDate.toISOString()}>
                                         {formatDate(post.data.pubDate)}
                                     </time>
-                                    <span class="text-[#2196F3]">
+                                    <span class="text-[#1D82D2]">
                                     {(post.data.tags && post.data.tags.length > 0) ? post.data.tags[0] : 'Insight'}
                                 </span>
                                 </div>
-                                <h3 class="text-2xl font-bold text-gray-900 dark:text-white mb-4 group-hover:text-[#2196F3] transition-colors line-clamp-2 leading-tight">
+                                <h3 class="text-2xl font-bold text-gray-900 dark:text-white mb-4 group-hover:text-[#1D82D2] transition-colors line-clamp-2 leading-tight">
                                     {post.data.title}
                                 </h3>
                                 <p class="text-gray-600 dark:text-gray-300 mb-6 flex-1 leading-relaxed">
                                     {post.data.description}
                                 </p>
-                                <div class="flex items-center text-[#2196F3] font-bold text-sm mt-auto">
+                                <div class="flex items-center text-[#1D82D2] font-bold text-sm mt-auto">
                                     Read Full Article <span class="ml-2 transition-transform group-hover:translate-x-1">→</span>
                                 </div>
                             </div>

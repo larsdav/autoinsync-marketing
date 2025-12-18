@@ -86,7 +86,7 @@ const PublicHeader = ({ currentPath = '/', logo }) => {
                         className="h-8 w-8 sm:h-10 sm:w-10"
                     />
                     <span className="text-xl sm:text-2xl font-black tracking-tighter text-slate-900 dark:text-white">
-                        AutoIn<span className="text-[#2196F3]">Sync</span>
+                        AutoIn<span className="text-[#1D82D2]">Sync</span>
                     </span>
                 </a>
 
@@ -98,7 +98,7 @@ const PublicHeader = ({ currentPath = '/', logo }) => {
                             onClick={() => setIsDesktopSolutionsOpen(!isDesktopSolutionsOpen)}
                             className={`flex items-center gap-1 px-4 py-2 text-sm font-bold transition-all duration-200 rounded-lg ${
                                 isSolutionsActive || isDesktopSolutionsOpen
-                                    ? 'text-[#2196F3] bg-blue-50/50 dark:bg-blue-900/20'
+                                    ? 'text-[#1D82D2] bg-blue-50/50 dark:bg-blue-900/20'
                                     : 'text-slate-700 dark:text-slate-200 hover:bg-white/50 dark:hover:bg-slate-800/50'
                             }`}
                         >
@@ -119,7 +119,7 @@ const PublicHeader = ({ currentPath = '/', logo }) => {
                                     <a
                                         key={ind.to}
                                         href={ind.to}
-                                        className="block px-4 py-2.5 text-sm font-bold text-slate-600 dark:text-slate-300 hover:bg-blue-50 dark:hover:bg-blue-900/30 hover:text-[#2196F3] rounded-xl transition-colors"
+                                        className="block px-4 py-2.5 text-sm font-bold text-slate-600 dark:text-slate-300 hover:bg-blue-50 dark:hover:bg-blue-900/30 hover:text-[#1D82D2] rounded-xl transition-colors"
                                         onClick={() => setIsDesktopSolutionsOpen(false)}
                                     >
                                         {ind.label}
@@ -135,7 +135,7 @@ const PublicHeader = ({ currentPath = '/', logo }) => {
                             href={to}
                             className={`px-4 py-2 text-sm font-bold transition-all duration-200 rounded-lg ${
                                 isActive(to)
-                                    ? 'text-[#2196F3] bg-blue-50/50 dark:bg-blue-900/20'
+                                    ? 'text-[#1D82D2] bg-blue-50/50 dark:bg-blue-900/20'
                                     : 'text-slate-700 dark:text-slate-200 hover:bg-white/50 dark:hover:bg-slate-800/50'
                             }`}
                         >
@@ -147,7 +147,7 @@ const PublicHeader = ({ currentPath = '/', logo }) => {
                 {/* Right Side Buttons */}
                 <div className="flex items-center gap-2 sm:gap-4">
                     <div className="hidden md:flex items-center gap-3">
-                        <a href={LOGIN_URL} className="text-sm font-bold text-slate-700 dark:text-slate-200 hover:text-[#2196F3] transition-colors px-3">
+                        <a href={LOGIN_URL} className="text-sm font-bold text-slate-700 dark:text-slate-200 hover:text-[#1D82D2] transition-colors px-3">
                             Log in
                         </a>
                         <a href={REGISTER_URL}>
@@ -196,7 +196,7 @@ const PublicHeader = ({ currentPath = '/', logo }) => {
                                         <a
                                             key={ind.to}
                                             href={ind.to}
-                                            className="block px-4 py-2.5 text-base font-bold text-slate-600 dark:text-slate-400 hover:text-[#2196F3]"
+                                            className="block px-4 py-2.5 text-base font-bold text-slate-600 dark:text-slate-400 hover:text-[#1D82D2]"
                                             onClick={() => setIsMobileMenuOpen(false)}
                                         >
                                             {ind.label}
@@ -212,7 +212,7 @@ const PublicHeader = ({ currentPath = '/', logo }) => {
                                 href={to}
                                 className={`block px-4 py-3 rounded-xl text-lg font-bold transition-colors duration-200 ${
                                     isActive(to)
-                                        ? 'bg-blue-50 text-[#2196F3] dark:bg-blue-900/30'
+                                        ? 'bg-blue-50 text-[#1D82D2] dark:bg-blue-900/30'
                                         : 'text-slate-800 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800'
                                 }`}
                                 onClick={() => setIsMobileMenuOpen(false)}
