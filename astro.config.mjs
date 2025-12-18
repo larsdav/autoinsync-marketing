@@ -5,6 +5,8 @@ import react from '@astrojs/react';
 
 import tailwind from '@astrojs/tailwind';
 
+import preact from '@astrojs/preact';
+
 export default defineConfig({
     site: 'https://autoinsync.com',
     trailingSlash: 'always',
@@ -40,13 +42,8 @@ export default defineConfig({
         domains: [],
         format: ['webp', 'avif'],// Add remote domains here if using remote images
     },
-    integrations: [
-        mdx({
-            smartypants: false
-        }),
-        sitemap(),
-        react(),
-        tailwind()
-    ],
+    integrations: [mdx({
+        smartypants: false
+    }), sitemap(), tailwind(), preact({ compat: true })],
 
 });
