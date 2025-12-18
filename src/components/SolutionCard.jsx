@@ -19,7 +19,8 @@ const SolutionCard = ({ iconKey, title, painPoint, solution }) => {
 
                 <div className="space-y-4">
                     <div>
-                        <p className="text-[10px] font-bold uppercase tracking-widest text-red-500 dark:text-red-400 mb-1">
+                        {/* Changed text-red-500 to text-red-700 for contrast */}
+                        <p className="text-[10px] font-bold uppercase tracking-widest text-red-700 dark:text-red-300 mb-1">
                             The Challenge
                         </p>
                         <p className="text-sm text-gray-600 dark:text-gray-400 leading-relaxed">
@@ -28,7 +29,8 @@ const SolutionCard = ({ iconKey, title, painPoint, solution }) => {
                     </div>
 
                     <div>
-                        <p className="text-[10px] font-bold uppercase tracking-widest text-green-600 dark:text-green-400 mb-1">
+                        {/* Changed text-green-600 to text-green-700 for contrast */}
+                        <p className="text-[10px] font-bold uppercase tracking-widest text-green-700 dark:text-green-400 mb-1">
                             AutoInSync Solution
                         </p>
                         <p className="text-sm text-gray-700 dark:text-gray-300 font-medium leading-relaxed">
