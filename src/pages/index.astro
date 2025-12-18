@@ -46,16 +46,17 @@ const seoDescription = "The all-in-one compliance platform for tracking technici
             <div class="hidden lg:block relative">
                 <div class="absolute inset-0 bg-[#1A73BC]/20 blur-3xl rounded-full opacity-30 -z-10"></div>
                 <Image
-                        src={screenshot}
-                        alt="AutoInSync Dashboard"
-                        class="relative rounded-2xl shadow-2xl border border-white/10 transform rotate-1 hover:rotate-0 transition-transform duration-700"
-                        width={800}
-                        height={348}
-                        quality="high"
-                        loading="eager"
-                        fetchpriority="high"
-                        decoding="async"
-                        format="webp"
+                    src={screenshot}
+                    alt="AutoInSync Dashboard"
+                    class="relative rounded-2xl shadow-2xl border border-white/10 transform rotate-1 hover:rotate-0 transition-transform duration-700"
+                    widths={[400, 600, 800]}
+                    sizes="(max-width: 640px) 400px, (max-width: 1024px) 600px, 800px"
+                    width={800}
+                    height={348}
+                    quality="mid" loading="eager"
+                    fetchpriority="high"
+                    decoding="async"
+                    format="webp"
                 />
             </div>
         </div>
