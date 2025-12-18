@@ -49,6 +49,8 @@ const currentPath = Astro.url.pathname;
     <meta name="title" content={`${title} | AutoInSync`} />
     <meta name="description" content={description} />
     <link rel="canonical" href={canonicalURL} />
+    <link rel="modulepreload" href="/_astro/client.9unXo8s5.js" />
+    <link rel="modulepreload" href="/_astro/index.WFquGv8Z.js" />
     <link rel="modulepreload" href="/_astro/PublicHeader.DvxNIFYe.js" />
 
     {/* Open Graph / Social */}
@@ -75,5 +77,6 @@ const currentPath = Astro.url.pathname;
 
 <Footer />
 <CookieConsent client:idle />
+<script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "3572b0eb580949daa290c91905cbb0cc"}'></script>
 </body>
 </html>
