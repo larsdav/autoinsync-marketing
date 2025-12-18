@@ -17,7 +17,15 @@ export default defineConfig({
             cssCodeSplit: true,
             rollupOptions: {
                 output: {
-                    manualChunks: undefined,
+                    manualChunks(id) {
+                        if (id.includes('node_modules/react') ||
+                            id.includes('react-dom') ||
+                            id.includes('jsx-runtime') ||
+                            id.includes('PublicHeader') ||
+                            id.includes('Button')) {
+                            return 'ui-bundle';
+                        }
+                    },
                 },
             },
         }
