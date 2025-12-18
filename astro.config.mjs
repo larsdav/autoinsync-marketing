@@ -13,7 +13,7 @@ export default defineConfig({
     },
     vite: {
         build: {
-            assetsInlineLimit: 4096,
+            assetsInlineLimit: 6000,
             cssCodeSplit: true,
             rollupOptions: {
                 output: {
