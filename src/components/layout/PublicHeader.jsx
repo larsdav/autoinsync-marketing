@@ -1,8 +1,8 @@
-import React, { useEffect, useState, useRef } from 'react';
+import React, {useEffect, useRef, useState} from 'react';
 import Button from '../ui/Button.jsx';
-import { icons } from '../lib/icons.jsx';
+import {icons} from '../lib/icons.jsx';
 
-const PublicHeader = ({ currentPath = '/', logo }) => {
+const PublicHeader = ({currentPath = '/', logo}) => {
     const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
     const [isDesktopSolutionsOpen, setIsDesktopSolutionsOpen] = useState(false);
     const [isMobileSolutionsOpen, setIsMobileSolutionsOpen] = useState(false);
@@ -27,28 +27,28 @@ const PublicHeader = ({ currentPath = '/', logo }) => {
     }, [isDesktopSolutionsOpen]);
 
     const industries = [
-        { label: 'Electrical', to: '/solutions/electrical/' },
-        { label: 'HVAC', to: '/solutions/hvac/' },
-        { label: 'Plumbing', to: '/solutions/plumbing/' },
-        { label: 'General Contracting', to: '/solutions/general-contracting/' },
-        { label: 'Heavy Equipment', to: '/solutions/heavy-equipment/' },
-        { label: 'Welding', to: '/solutions/welding/' },
-        { label: 'Healthcare', to: '/solutions/healthcare/' },
-        { label: 'Pharmacy', to: '/solutions/pharmacy/' },
-        { label: 'IT Professionals', to: '/solutions/it-professionals/' },
-        { label: 'Low Voltage', to: '/solutions/low-voltage/' },
-        { label: 'Fire Safety', to: '/solutions/fire-safety/' },
-        { label: 'Construction Mgmt', to: '/solutions/construction-management/' },
-        { label: 'Landscaping', to: '/solutions/landscaping/'}
+        {label: 'Electrical', to: '/solutions/electrical/'},
+        {label: 'HVAC', to: '/solutions/hvac/'},
+        {label: 'Plumbing', to: '/solutions/plumbing/'},
+        {label: 'General Contracting', to: '/solutions/general-contracting/'},
+        {label: 'Heavy Equipment', to: '/solutions/heavy-equipment/'},
+        {label: 'Welding', to: '/solutions/welding/'},
+        {label: 'Healthcare', to: '/solutions/healthcare/'},
+        {label: 'Pharmacy', to: '/solutions/pharmacy/'},
+        {label: 'IT Professionals', to: '/solutions/it-professionals/'},
+        {label: 'Low Voltage', to: '/solutions/low-voltage/'},
+        {label: 'Fire Safety', to: '/solutions/fire-safety/'},
+        {label: 'Construction Mgmt', to: '/solutions/construction-management/'},
+        {label: 'Landscaping', to: '/solutions/landscaping/'}
     ];
 
     const navLinks = [
-        { label: 'Features', to: '/features/' },
-        { label: 'Pricing', to: '/pricing/' },
-        { label: 'Blog', to: '/blog/' },
-        { label: 'About', to: '/about/' },
-        { label: 'FAQ', to: '/faqs/' },
-        { label: 'Contact', to: '/contact/' }
+        {label: 'Features', to: '/features/'},
+        {label: 'Pricing', to: '/pricing/'},
+        {label: 'Blog', to: '/blog/'},
+        {label: 'About', to: '/about/'},
+        {label: 'FAQ', to: '/faqs/'},
+        {label: 'Contact', to: '/contact/'}
     ];
 
     const APP_URL = import.meta.env.PUBLIC_APP_URL || "https://app.autoinsync.com";
@@ -69,7 +69,7 @@ const PublicHeader = ({ currentPath = '/', logo }) => {
             <div className="max-w-7xl mx-auto px-4 sm:px-6 flex justify-between items-center">
                 {/* Logo */}
                 <a href="/" className="flex items-center space-x-2 sm:space-x-3" aria-label="AutoInSync Home">
-                    <img src={logo.src} alt="AutoInSync Logo" className="h-8 w-8 sm:h-10 sm:w-10 rounded-lg" />
+                    <img src={logo.src} alt="AutoInSync Logo" className="h-8 w-8 sm:h-10 sm:w-10 rounded-lg"/>
                     <span className="text-xl sm:text-2xl font-black tracking-tighter text-slate-900 dark:text-white">
                         AutoIn<span className="text-[#1A73BC]">Sync</span>
                     </span>
@@ -87,18 +87,23 @@ const PublicHeader = ({ currentPath = '/', logo }) => {
                             }`}
                         >
                             Solutions
-                            <svg className={`w-4 h-4 transition-transform duration-300 ${isDesktopSolutionsOpen ? 'rotate-180' : ''}`} fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path d="M19 9l-7 7-7-7" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"></path>
+                            <svg
+                                className={`w-4 h-4 transition-transform duration-300 ${isDesktopSolutionsOpen ? 'rotate-180' : ''}`}
+                                fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path d="M19 9l-7 7-7-7" strokeWidth="2.5" strokeLinecap="round"
+                                      strokeLinejoin="round"></path>
                             </svg>
                         </button>
 
                         {/* CSS-TRANSITION DROPDOWN */}
-                        <div className={`absolute top-full left-0 w-72 bg-white dark:bg-slate-800 border border-slate-100 dark:border-slate-700 rounded-2xl shadow-2xl transition-all duration-300 p-2 mt-2 origin-top transform ${
-                            isDesktopSolutionsOpen ? 'opacity-100 scale-100' : 'opacity-0 scale-95 pointer-events-none'
-                        }`}>
+                        <div
+                            className={`absolute top-full left-0 w-72 bg-white dark:bg-slate-800 border border-slate-100 dark:border-slate-700 rounded-2xl shadow-2xl transition-all duration-300 p-2 mt-2 origin-top transform ${
+                                isDesktopSolutionsOpen ? 'opacity-100 scale-100' : 'opacity-0 scale-95 pointer-events-none'
+                            }`}>
                             <div className="grid grid-cols-1 max-h-[400px] overflow-y-auto custom-scrollbar">
                                 {industries.map((ind) => (
-                                    <a key={ind.to} href={ind.to} className="block px-4 py-2.5 text-sm font-bold text-slate-600 dark:text-slate-300 hover:bg-blue-50 dark:hover:bg-blue-900/30 hover:text-[#1A73BC] rounded-xl transition-colors">
+                                    <a key={ind.to} href={ind.to}
+                                       className="block px-4 py-2.5 text-sm font-bold text-slate-600 dark:text-slate-300 hover:bg-blue-50 dark:hover:bg-blue-900/30 hover:text-[#1A73BC] rounded-xl transition-colors">
                                         {ind.label}
                                     </a>
                                 ))}
@@ -106,8 +111,9 @@ const PublicHeader = ({ currentPath = '/', logo }) => {
                         </div>
                     </div>
 
-                    {navLinks.map(({ label, to }) => (
-                        <a key={to} href={to} className={`px-4 py-2 text-sm font-bold transition-all duration-200 rounded-lg ${isActive(to) ? 'text-[#1A73BC] bg-blue-50/50 dark:bg-blue-900/20' : 'text-slate-700 dark:text-slate-200 hover:bg-white/50 dark:hover:bg-slate-800/50'}`}>
+                    {navLinks.map(({label, to}) => (
+                        <a key={to} href={to}
+                           className={`px-4 py-2 text-sm font-bold transition-all duration-200 rounded-lg ${isActive(to) ? 'text-[#1A73BC] bg-blue-50/50 dark:bg-blue-900/20' : 'text-slate-700 dark:text-slate-200 hover:bg-white/50 dark:hover:bg-slate-800/50'}`}>
                             {label}
                         </a>
                     ))}
@@ -115,11 +121,17 @@ const PublicHeader = ({ currentPath = '/', logo }) => {
 
                 <div className="flex items-center gap-2 sm:gap-4">
                     <div className="hidden md:flex items-center gap-3">
-                        <a href={LOGIN_URL} className="text-sm font-bold text-slate-700 dark:text-slate-200 hover:text-[#1A73BC] transition-colors px-3">Log in</a>
-                        <a href={REGISTER_URL}><Button variant="primary" size="sm" className="font-bold shadow-blue-500/20 shadow-lg">Get Started</Button></a>
+                        <a href={LOGIN_URL}
+                           className="text-sm font-bold text-slate-700 dark:text-slate-200 hover:text-[#1A73BC] transition-colors px-3">Log
+                            in</a>
+                        <a href={REGISTER_URL}><Button variant="primary" size="sm"
+                                                       className="font-bold shadow-blue-500/20 shadow-lg">Get
+                            Started</Button></a>
                     </div>
                     <div className="md:hidden">
-                        <Button variant="ghost" size="icon" onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)} className="text-slate-800 dark:text-slate-200 bg-white/50 dark:bg-slate-800/50">
+                        <Button variant="ghost" size="icon" onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+                                aria-label={isMobileMenuOpen ? "Close main menu" : "Open main menu"}
+                                className="text-slate-800 dark:text-slate-200 bg-white/50 dark:bg-slate-800/50">
                             <span className="w-6 h-6 block">{isMobileMenuOpen ? icons.close : icons.menu}</span>
                         </Button>
                     </div>
@@ -127,26 +139,36 @@ const PublicHeader = ({ currentPath = '/', logo }) => {
             </div>
 
             {/* CSS-DRIVEN MOBILE DRAWER */}
-            <div className={`md:hidden absolute top-full left-0 w-full bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 shadow-2xl transition-all duration-300 ease-in-out transform origin-top ${
-                isMobileMenuOpen ? 'opacity-100 scale-y-100 visible' : 'opacity-0 scale-y-0 invisible'
-            }`}>
+            <div
+                className={`md:hidden absolute top-full left-0 w-full bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 shadow-2xl transition-all duration-300 ease-in-out transform origin-top ${
+                    isMobileMenuOpen ? 'opacity-100 scale-y-100 visible' : 'opacity-0 scale-y-0 invisible'
+                }`}>
                 <nav className="flex flex-col space-y-1 px-4 py-6 max-h-[70vh] overflow-y-auto">
                     <div>
-                        <button onClick={() => setIsMobileSolutionsOpen(!isMobileSolutionsOpen)} className="flex items-center justify-between w-full px-4 py-3 text-lg font-bold text-slate-800 dark:text-slate-100">
+                        <button onClick={() => setIsMobileSolutionsOpen(!isMobileSolutionsOpen)}
+                                className="flex items-center justify-between w-full px-4 py-3 text-lg font-bold text-slate-800 dark:text-slate-100">
                             Solutions
-                            <svg className={`w-5 h-5 transition-transform duration-300 ${isMobileSolutionsOpen ? 'rotate-180' : ''}`} fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path d="M19 9l-7 7-7-7" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"></path>
+                            <svg
+                                className={`w-5 h-5 transition-transform duration-300 ${isMobileSolutionsOpen ? 'rotate-180' : ''}`}
+                                fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path d="M19 9l-7 7-7-7" strokeWidth="3" strokeLinecap="round"
+                                      strokeLinejoin="round"></path>
                             </svg>
                         </button>
-                        <div className={`pl-6 space-y-1 overflow-hidden transition-all duration-300 ${isMobileSolutionsOpen ? 'max-h-[500px] opacity-100 mt-2' : 'max-h-0 opacity-0'}`}>
+                        <div
+                            className={`pl-6 space-y-1 overflow-hidden transition-all duration-300 ${isMobileSolutionsOpen ? 'max-h-[500px] opacity-100 mt-2' : 'max-h-0 opacity-0'}`}>
                             {industries.map((ind) => (
-                                <a key={ind.to} href={ind.to} className="block px-4 py-2.5 text-base font-bold text-slate-600 dark:text-slate-400 hover:text-[#1A73BC]" onClick={() => setIsMobileMenuOpen(false)}>{ind.label}</a>
+                                <a key={ind.to} href={ind.to}
+                                   className="block px-4 py-2.5 text-base font-bold text-slate-600 dark:text-slate-400 hover:text-[#1A73BC]"
+                                   onClick={() => setIsMobileMenuOpen(false)}>{ind.label}</a>
                             ))}
                         </div>
                     </div>
                     {/* ... Rest of Nav Links ... */}
-                    {navLinks.map(({ label, to }) => (
-                        <a key={to} href={to} className={`block px-4 py-3 rounded-xl text-lg font-bold transition-colors duration-200 ${isActive(to) ? 'bg-blue-50 text-[#1A73BC] dark:bg-blue-900/30' : 'text-slate-800 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800'}`} onClick={() => setIsMobileMenuOpen(false)}>{label}</a>
+                    {navLinks.map(({label, to}) => (
+                        <a key={to} href={to}
+                           className={`block px-4 py-3 rounded-xl text-lg font-bold transition-colors duration-200 ${isActive(to) ? 'bg-blue-50 text-[#1A73BC] dark:bg-blue-900/30' : 'text-slate-800 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800'}`}
+                           onClick={() => setIsMobileMenuOpen(false)}>{label}</a>
                     ))}
                 </nav>
             </div>
