@@ -1,7 +1,6 @@
 import React, { useEffect, useState, useRef } from 'react';
 import Button from '../ui/Button.jsx';
 import { icons } from '../lib/icons.jsx';
-import AutoInSyncLogo from '../../assets/AutoInSync_Logo.jpg';
 
 const PublicHeader = ({ currentPath = '/', logo }) => {
     const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
@@ -74,7 +73,7 @@ const PublicHeader = ({ currentPath = '/', logo }) => {
             className={`fixed top-0 z-50 w-full transition-all duration-300 border-b ${
                 isScrolled
                     ? 'bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-slate-200 dark:border-slate-800 py-3 shadow-md'
-                    : 'bg-white/20 dark:bg-black/20 backdrop-blur-[2px] border-transparent py-5'
+                    : 'bg-white/70 dark:bg-black/70 backdrop-blur-lg border-white/10 py-5'
             }`}
         >
             <div className="max-w-7xl mx-auto px-4 sm:px-6 flex justify-between items-center">
@@ -84,7 +83,7 @@ const PublicHeader = ({ currentPath = '/', logo }) => {
                     <img
                         src={logo.src}
                         alt="AutoInSync Logo"
-                        className="h-8 w-8 sm:h-10 sm:w-10 rounded-xl shadow-lg border border-white/20"
+                        className="h-8 w-8 sm:h-10 sm:w-10"
                     />
                     <span className="text-xl sm:text-2xl font-black tracking-tighter text-slate-900 dark:text-white">
                         AutoIn<span className="text-[#2196F3]">Sync</span>
