@@ -7,7 +7,7 @@ export default {
             colors: {
                 // THIS IS THE FIX: New color palette for AutoInSync
                 'primary': {
-                    DEFAULT: '#1D82D2', // Primary Blue
+                    DEFAULT: '#1A73BC', // Primary Blue
                     'dark': '#1E88E5',
                 },
                 'charcoal': {
