@@ -69,6 +69,16 @@ export async function getStaticPaths() {
             }
         },
         {
+            params: { term: 'oig-exclusion' },
+            props: {
+                title: "OIG Exclusion List",
+                definition: "A list maintained by the Office of Inspector General (OIG) of individuals and entities excluded from participation in Medicare, Medicaid, and other Federal health care programs.",
+                details: "Healthcare employers are required to check this list regularly. Employing an excluded individual can lead to massive civil monetary penalties and loss of billing privileges.",
+                related: ["Healthcare Compliance", "HIPAA Compliance", "Audit Trail"],
+                category: "Healthcare"
+            }
+        },
+        {
             params: { term: 'baa' },
             props: {
                 title: "Business Associate Agreement (BAA)",
@@ -249,7 +259,133 @@ export async function getStaticPaths() {
                 related: ["Safety", "LOTO", "Fall Protection"],
                 category: "Safety"
             }
-        }
+        },
+        {
+            params: { term: 'soc-2-type-ii' },
+            props: {
+                title: "SOC 2 Type II",
+                definition: "An auditing procedure that ensures your service providers securely manage your data to protect the interests of your organization and the privacy of its clients.",
+                details: "Unlike Type I, Type II audits the operational effectiveness of systems over a period of time (usually 6-12 months). AutoInSync maintains SOC 2 readiness to ensure your workforce data is handled with enterprise-grade security.",
+                related: ["Audit Trail", "AES-256", "MFA"],
+                category: "Security"
+            }
+        },
+        {
+            params: { term: 'osha-300a' },
+            props: {
+                title: "OSHA 300A Summary",
+                definition: "The annual summary of work-related injuries and illnesses that must be posted in a workplace from February 1 to April 30.",
+                details: "Even if no injuries occurred, the form must be completed and certified by a company executive. Digitizing your incident logs makes generating this summary instant.",
+                related: ["OSHA 10", "Incident Reporting", "VPP"],
+                category: "Safety"
+            }
+        },
+        {
+            params: { term: 'coi-validation' },
+            props: {
+                title: "COI Validation",
+                definition: "The process of verifying that a Certificate of Insurance (COI) is authentic, active, and meets the specific coverage requirements of a contract.",
+                details: "Manual validation is prone to error. Automated tracking ensures that a subcontractor's general liability or workers' comp insurance hasn't lapsed before they step on-site.",
+                related: ["Liability", "Workers' Compensation", "Underwriter"],
+                category: "Liability"
+            }
+        },
+
+        // --- SAFETY & OSHA ---
+        {
+            params: { term: 'osha-10' },
+            props: {
+                title: "OSHA 10-Hour Construction",
+                definition: "An entry-level safety training program designed for construction workers to recognize and avoid common job site hazards.",
+                details: "Focuses on the 'Focus Four' hazards. Many states and general contractors mandate this for all workers on site.",
+                related: ["OSHA 30", "PPE", "Focus Four"],
+                category: "Safety"
+            }
+        },
+        {
+            params: { term: 'osha-30' },
+            props: {
+                title: "OSHA 30-Hour Construction",
+                definition: "A comprehensive safety training program designed for foremen, supervisors, and safety directors.",
+                details: "It provides a greater depth of variety regarding safety subjects and is often a requirement for site leads and project managers in the trades.",
+                related: ["OSHA 10", "Competent Person", "JHA"],
+                category: "Safety"
+            }
+        },
+        {
+            params: { term: 'focus-four' },
+            props: {
+                title: "Focus Four Hazards",
+                definition: "The four leading causes of fatalities in the construction industry: Falls, Struck-By, Caught-In/Between, and Electrocution.",
+                details: "OSHA targets these specifically because they account for the vast majority of site deaths. Training tracking should prioritize these specific certifications.",
+                related: ["OSHA 10", "Safety Culture", "PPE"],
+                category: "Safety"
+            }
+        },
+        {
+            params: { term: 'competent-person' },
+            props: {
+                title: "Competent Person",
+                definition: "An individual capable of identifying existing and predictable hazards who has authorization to take prompt corrective measures to eliminate them.",
+                details: "OSHA standards for excavations, scaffolding, and fall protection specifically require a designated 'Competent Person' to be present.",
+                related: ["OSHA 30", "Zone of Danger", "LOTO"],
+                category: "Safety"
+            }
+        },
+        {
+            params: { term: 'sds' },
+            props: {
+                title: "Safety Data Sheet (SDS)",
+                definition: "A document that provides detailed information about a hazardous chemical, including its properties, health hazards, and protective measures.",
+                details: "Formerly known as MSDS, these must be readily accessible to all employees. AutoInSync allows crews to access these digitally in the field.",
+                related: ["HAZCOM", "TSCA", "PPE"],
+                category: "Safety"
+            }
+        },
+
+        // --- HEALTHCARE ---
+        {
+            params: { term: 'hipaa-compliance' },
+            props: {
+                title: "HIPAA Compliance",
+                definition: "The process of following the Health Insurance Portability and Accountability Act standards to protect sensitive patient data.",
+                details: "For workforce management, this applies to how employee medical records, vaccination cards, and drug test results are stored and accessed.",
+                related: ["PHI", "BAA", "Encryption at Rest"],
+                category: "Healthcare"
+            }
+        },
+
+        // --- SECURITY & DATA ---
+        {
+            params: { term: 'encryption-at-rest' },
+            props: {
+                title: "Encryption at Rest",
+                definition: "The protection of data that is stored on a physical disk, such as a hard drive or cloud storage server.",
+                details: "We use AES-256 to ensure that even if physical storage were compromised, your certification data and PII remain unreadable.",
+                related: ["AES-256", "PII Protection", "Encryption in Transit"],
+                category: "Security"
+            }
+        },
+        {
+            params: { term: 'encryption-in-transit' },
+            props: {
+                title: "Encryption in Transit",
+                definition: "The protection of data as it moves across a network, such as from your browser to our servers.",
+                details: "This is achieved using TLS 1.3, preventing 'man-in-the-middle' attacks while you are uploading sensitive employee files.",
+                related: ["TLS 1.3", "Encryption at Rest", "AES-256"],
+                category: "Security"
+            }
+        },
+        {
+            params: { term: 'pii-protection' },
+            props: {
+                title: "PII Protection",
+                definition: "Security measures taken to safeguard Personally Identifiable Information (PII) from unauthorized access.",
+                details: "In the trades, PII includes SSNs on tax forms or home addresses on licenses. AutoInSync uses strict access controls to limit who can see this data.",
+                related: ["MFA", "Audit Trail", "HIPAA Compliance"],
+                category: "Security"
+            }
+        },
     ];
 
     return terms;
@@ -316,5 +452,4 @@ const { title, definition, details, related } = Astro.props;
         </div>
     </main>
 
-    <Footer />
 </Layout>
