@@ -72,7 +72,7 @@ const currentPath = Astro.url.pathname;
     <slot />
 </main>
 
-<Footer />
-<CookieConsent client:load />
+<Footer client:visible />
+<CookieConsent client:visible />
 </body>
 </html>
