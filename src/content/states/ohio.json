@@ -1,0 +1,28 @@
+{
+  "name": "Ohio",
+  "abbrev": "OH",
+  "regulator": "Ohio Construction Industry Licensing Board (OCILB)",
+  "regulatorUrl": "https://com.ohio.gov/divisions-and-programs/industrial-compliance/boards/ohio-construction-industry-licensing-board",
+  "codes": ["Ohio Building Code", "Ohio Mechanical Code", "Ohio Plumbing Code"],
+  "requirements": {
+    "electrical": [
+      "OCILB Commercial Electrical Contractor",
+      "Local Registration for Residential Work",
+      "Term: Annual or 3-Year Renewal"
+    ],
+    "plumbing": [
+      "OCILB Commercial Plumbing Contractor",
+      "State & Local Registration",
+      "Continuing Ed: 8-10 Hours/Year"
+    ],
+    "hvac": [
+      "OCILB HVAC Contractor License",
+      "EPA 608 (Federal Requirement)",
+      "Term: Annual Renewal"
+    ]
+  },
+  "monitor": {
+    "selector": "main",
+    "lastHash": ""
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "name": "Iowa",
+  "abbrev": "IA",
+  "regulator": "Iowa Plumbing & Mechanical Systems Board (PMSB)",
+  "regulatorUrl": "https://dial.iowa.gov/pms-licensure",
+  "codes": ["State Plumbing Code (UPC)", "State Mechanical Code (IMC)", "State Electrical Code (NEC 2020)"],
+  "requirements": {
+    "electrical": [
+      "State Electrical Examining Board License",
+      "Class A Master / Journeyman",
+      "Term: 3-Year Renewal"
+    ],
+    "plumbing": [
+      "PMSB Master/Journeyman License",
+      "Term: 3-Year Renewal (Due June 30)",
+      "Continuing Ed: 8 Hours Required"
+    ],
+    "hvac": [
+      "PMSB Master/Journeyman Mechanical License",
+      "Term: 3-Year Renewal",
+      "Service Tech Specialty License"
+    ]
+  },
+  "monitor": {
+    "selector": "main#main-content",
+    "lastHash": ""
+  }
+}

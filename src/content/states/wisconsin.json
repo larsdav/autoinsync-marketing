@@ -1,0 +1,29 @@
+{
+  "name": "Wisconsin",
+  "abbrev": "WI",
+  "regulator": "Wisconsin Department of Safety and Professional Services (DSPS)",
+  "regulatorUrl": "https://dsps.wi.gov/Pages/Home.aspx",
+  "codes": ["Wisconsin Administrative Code SPS 316", "SPS 305 Credentials", "Uniform Dwelling Code (UDC)"],
+  "requirements": {
+    "electrical": [
+      "SPS 316 (State Electrical Code)",
+      "Master Electrician Certification",
+      "Term: 4-Year Renewal (Due June 30)"
+    ],
+    "plumbing": [
+      "SPS 382 (State Plumbing Code)",
+      "Master Plumber License",
+      "Term: 4-Year Renewal (Due March 31)"
+    ],
+    "hvac": [
+      "HVAC Qualifier Certification",
+      "SPS 305.70 (HVAC Regs)",
+      "EPA 608 (Federal Requirement)"
+    ],
+    "construction": [
+      "Dwelling Contractor Qualifier",
+      "UDC Certification",
+      "Lead-Safe Renovation (DHS 163)"
+    ]
+  }
+}

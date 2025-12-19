@@ -1,0 +1,57 @@
+---
+import Layout from '../layouts/Layout.astro';
+import ROICalculator from '../components/ROICalculator';
+
+const seoTitle = "Compliance ROI Calculator | AutoInSync";
+const seoDesc = "Calculate how much money your trade business is losing to manual compliance paperwork and potential fine exposure.";
+---
+
+<Layout title={seoTitle} description={seoDesc}>
+
+    <main class="bg-gray-50 dark:bg-gray-900 min-h-screen pt-24 pb-20 lg:pt-40 lg:pb-32">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6">
+
+            {/* Header */}
+            <div class="text-center mb-16">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-100 dark:bg-blue-900/30 text-[#1A73BC] text-xs font-bold uppercase tracking-widest mb-6">
+                    Sales Enablement Tool
+                </div>
+                <h1 class="text-4xl sm:text-6xl font-extrabold text-gray-900 dark:text-white mb-6 tracking-tight">
+                    The Cost of <span class="text-red-500">Doing Nothing</span>
+                </h1>
+                <p class="text-xl text-gray-600 dark:text-gray-400 max-w-2xl mx-auto leading-relaxed">
+                    Compliance software isn't an expense; it's an insurance policy that pays for itself. Use this calculator to prove the value to your leadership team.
+                </p>
+            </div>
+
+            {/* The Calculator */}
+            <div class="mb-24">
+                <ROICalculator client:load />
+            </div>
+
+            {/* Explainer / SEO Content */}
+            <div class="grid md:grid-cols-3 gap-8 max-w-5xl mx-auto">
+                <div>
+                    <h3 class="font-bold text-gray-900 dark:text-white text-lg mb-2">The "Admin" Tax</h3>
+                    <p class="text-sm text-gray-500 leading-relaxed">
+                        Every hour your Safety Director spends filing PDFs is an hour they aren't on-site preventing accidents. At $72/hr, manual filing costs more than our software.
+                    </p>
+                </div>
+                <div>
+                    <h3 class="font-bold text-gray-900 dark:text-white text-lg mb-2">The 2025 Fine Hikes</h3>
+                    <p class="text-sm text-gray-500 leading-relaxed">
+                        OSHA penalties increased in 2025. A single "Serious" violation now starts at $16,550. Willful violations can exceed $165,000 per incident.
+                    </p>
+                </div>
+                <div>
+                    <h3 class="font-bold text-gray-900 dark:text-white text-lg mb-2">The Downtime Risk</h3>
+                    <p class="text-sm text-gray-500 leading-relaxed">
+                        If a GC locks you out of a site because a foreman's OSHA 30 is expired, your entire crew sits idle. That burns thousands of dollars per hour.
+                    </p>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+</Layout>

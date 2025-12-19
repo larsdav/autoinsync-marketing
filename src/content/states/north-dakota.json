@@ -1,0 +1,28 @@
+{
+  "name": "North Dakota",
+  "abbrev": "ND",
+  "regulator": "North Dakota State Electrical Board",
+  "regulatorUrl": "https://www.ndseb.com/",
+  "codes": ["ND Laws, Rules & Wiring Standards", "ND Plumbing Code"],
+  "requirements": {
+    "electrical": [
+      "NDSEB Master/Journeyman License",
+      "Term: Annual Renewal (Due March 31)",
+      "Continuing Ed: 8 Hours Required"
+    ],
+    "plumbing": [
+      "ND State Plumbing Board License",
+      "Master/Journeyman Plumber",
+      "Term: Annual Renewal (Due Dec 31)"
+    ],
+    "hvac": [
+      "No Statewide License (Registrar of Contractors)",
+      "Contractor License (Secretary of State) > $4k jobs",
+      "EPA 608 (Federal Requirement)"
+    ]
+  },
+  "monitor": {
+    "selector": "body",
+    "lastHash": ""
+  }
+}

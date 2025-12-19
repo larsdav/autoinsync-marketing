@@ -128,7 +128,18 @@ const PublicHeader = ({currentPath = '/', logo}) => {
                     ))}
                 </nav>
 
+
                 <div className="flex items-center gap-2 sm:gap-4">
+                    <button
+                        onClick={() => window.dispatchEvent(new Event('open-search'))}
+                        className="p-2 text-gray-500 hover:text-blue-600 hover:bg-blue-50 rounded-full transition-all group"
+                        aria-label="Search"
+                    >
+                        <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                        </svg>
+                        <span className="sr-only">Search</span>
+                    </button>
                     <div className="hidden md:flex items-center gap-3">
                         <a href={LOGIN_URL}
                            className="text-sm font-bold text-slate-700 dark:text-slate-200 hover:text-[#1A73BC] transition-colors px-3">Log

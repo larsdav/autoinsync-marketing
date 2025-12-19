@@ -81,4 +81,16 @@ const comparisons = defineCollection({
     }),
 });
 
-export const collections = { blog, solutions, terms, comparisons };
+const states = defineCollection({
+    loader: glob({ pattern: "**/*.json", base: "./src/content/states" }),
+    schema: z.object({
+        name: z.string(),          // e.g., "Minnesota"
+        abbrev: z.string(),        // e.g., "MN"
+        regulator: z.string(),     // e.g., "MN Dept of Labor & Industry"
+        regulatorUrl: z.string(),  // e.g., "https://dli.mn.gov..."
+        codes: z.array(z.string()).optional(), // e.g., ["2023 MN Electrical Act"]
+        requirements: z.record(z.string(), z.array(z.string())).optional(),
+    }),
+});
+
+export const collections = { blog, solutions, terms, comparisons, states };

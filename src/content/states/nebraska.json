@@ -1,0 +1,28 @@
+{
+  "name": "Nebraska",
+  "abbrev": "NE",
+  "regulator": "Nebraska State Electrical Division",
+  "regulatorUrl": "https://electrical.nebraska.gov/",
+  "codes": ["Nebraska State Electrical Act", "NEC 2023"],
+  "requirements": {
+    "electrical": [
+      "State Electrical Contractor License",
+      "Journeyman Electrician License",
+      "Term: 2-Year Renewal (Due Dec 31 even years)"
+    ],
+    "plumbing": [
+      "No Statewide License (Local Only)",
+      "Omaha/Lincoln City Licenses",
+      "Continuing Ed: Varies by City"
+    ],
+    "hvac": [
+      "No Statewide License (Local Only)",
+      "Local Mechanical License",
+      "EPA 608 (Federal Requirement)"
+    ]
+  },
+  "monitor": {
+    "selector": "#main-content",
+    "lastHash": ""
+  }
+}

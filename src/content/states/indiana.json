@@ -1,0 +1,28 @@
+{
+  "name": "Indiana",
+  "abbrev": "IN",
+  "regulator": "Indiana Professional Licensing Agency (IPLA)",
+  "regulatorUrl": "https://www.in.gov/pla/professions/plumbing-home/",
+  "codes": ["Indiana Plumbing Commission Rules", "Indiana Electrical Code (675 IAC 17)"],
+  "requirements": {
+    "electrical": [
+      "No Statewide License (Municipal Only)",
+      "Local License (e.g., Indianapolis/Marion County)",
+      "Code: 2008 NEC (with IN Amendments)"
+    ],
+    "plumbing": [
+      "IPLA Plumbing Contractor License",
+      "Journeyman Plumber License",
+      "Term: 2-Year Renewal (Due Dec 31)"
+    ],
+    "hvac": [
+      "No Statewide License (Municipal Only)",
+      "Local Mechanical License",
+      "EPA 608 (Federal Requirement)"
+    ]
+  },
+  "monitor": {
+    "selector": ".mw-body-content",
+    "lastHash": ""
+  }
+}

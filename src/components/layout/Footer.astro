@@ -12,9 +12,11 @@ const resourceLinks = [
     { label: 'Compliance Blog', href: '/blog/' },
     { label: 'Safety Glossary', href: '/glossary/' },
     { label: 'Help Center', href: '/help/' },
+    { label: 'ROI Calculator', href: '/roi-calculator/' }, // Added Link
 ];
 
 const legalLinks = [
+    { label: 'Trust Center', href: '/trust/' }, // Added Link
     { label: 'Privacy Policy', href: '/privacy/' },
     { label: 'Terms of Service', href: '/terms/' },
     { label: 'Sub-processors', href: '/sub-processors/' },
@@ -113,31 +115,31 @@ const compareLinks = [
                     text.innerText = 'Systems Operational';
                     text.className = 'text-green-700 dark:text-green-400';
                     dot.className = 'h-2 w-2 rounded-full bg-green-500';
-                } else if (data.page.status === 'HASISSUES') {
+                    } else if (data.page.status === 'HASISSUES') {
                     text.innerText = 'Partial Outage';
                     text.className = 'text-yellow-700 dark:text-yellow-400';
                     dot.className = 'h-2 w-2 rounded-full bg-yellow-500 animate-pulse';
-                } else if (data.page.status === 'UNDERMAINTENANCE') {
+                    } else if (data.page.status === 'UNDERMAINTENANCE') {
                     text.innerText = 'Scheduled Maintenance';
                     text.className = 'text-blue-700 dark:text-blue-400';
                     dot.className = 'h-2 w-2 rounded-full bg-blue-500';
-                }
-            });
-        } catch (e) {
+                    }
+                });
+            } catch (e) {
             const text = document.getElementById('status-text');
             if (text) text.innerText = 'Status Page';
-        }
-    }
-
-    // Delay the execution until the window is fully loaded AND the browser is idle
-    window.addEventListener('load', () => {
-        // A 2-second buffer ensures Lighthouse has finished its primary audit
-        setTimeout(() => {
-            if (window.requestIdleCallback) {
-                requestIdleCallback(() => updateStatus());
-            } else {
-                updateStatus();
             }
-        }, 4000);
-    });
+        }
+
+        // Delay the execution until the window is fully loaded AND the browser is idle
+        window.addEventListener('load', () => {
+            // A 2-second buffer ensures Lighthouse has finished its primary audit
+            setTimeout(() => {
+                if (window.requestIdleCallback) {
+                    requestIdleCallback(() => updateStatus());
+                    } else {
+                    updateStatus();
+                    }
+                }, 4000);
+            });
 </script>

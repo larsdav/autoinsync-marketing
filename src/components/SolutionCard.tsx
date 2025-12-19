@@ -1,8 +1,21 @@
-import { icons } from './lib/icons.jsx';
+import type { CollectionEntry } from 'astro:content';
+import { icons } from './lib/icons'; // Ensure icons.jsx is also renamed to .tsx or .ts if possible, otherwise this import is fine.
 
-const SolutionCard = ({ iconKey, title, painPoint, solution }) => {
-    // Helper to get industry icons - ensure these exist in your icons.jsx
-    const Icon = icons[iconKey] || icons.default;
+// 1. Extract the 'data' shape directly from your 'solutions' collection schema
+type SolutionEntry = CollectionEntry<'solutions'>['data'];
+
+// 2. Define the Props interface using those exact types
+interface Props {
+    iconKey: SolutionEntry['icon'];      // Ensures this matches the 'icon' string in your JSON
+    title: SolutionEntry['title'];
+    painPoint: SolutionEntry['painPoint'];
+    solution: SolutionEntry['solution'];
+}
+
+const SolutionCard = ({ iconKey, title, painPoint, solution }: Props) => {
+    // Helper to get industry icons
+    // We cast icons as 'any' here if icons.jsx isn't typed, or strict type it if you migrate that too
+    const Icon = (icons as any)[iconKey] || (icons as any).default;
 
     return (
         <div className="h-full flex flex-col bg-white dark:bg-gray-800 rounded-[2rem] border border-gray-100 dark:border-gray-700 shadow-sm group-hover:shadow-2xl group-hover:border-blue-500/30 transition-all duration-500 overflow-hidden">
@@ -19,7 +32,6 @@ const SolutionCard = ({ iconKey, title, painPoint, solution }) => {
 
                 <div className="space-y-4">
                     <div>
-                        {/* Changed text-red-500 to text-red-700 for contrast */}
                         <p className="text-[10px] font-bold uppercase tracking-widest text-red-700 dark:text-red-300 mb-1">
                             The Challenge
                         </p>
@@ -29,7 +41,6 @@ const SolutionCard = ({ iconKey, title, painPoint, solution }) => {
                     </div>
 
                     <div>
-                        {/* Changed text-green-600 to text-green-700 for contrast */}
                         <p className="text-[10px] font-bold uppercase tracking-widest text-green-700 dark:text-green-400 mb-1">
                             AutoInSync Solution
                         </p>

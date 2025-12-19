@@ -1,0 +1,28 @@
+{
+  "name": "Michigan",
+  "abbrev": "MI",
+  "regulator": "MI Dept of Licensing & Regulatory Affairs (LARA)",
+  "regulatorUrl": "https://www.michigan.gov/lara/bureau-list/bcc",
+  "codes": ["Michigan Electrical Code (Part 8)", "Michigan Plumbing Code (Part 7)", "Michigan Mechanical Code"],
+  "requirements": {
+    "electrical": [
+      "LARA Electrical Administrative Board",
+      "Master/Journeyman License",
+      "Term: Annual or 3-Year Renewal"
+    ],
+    "plumbing": [
+      "LARA State Plumbing Board",
+      "Master Plumber License",
+      "Term: 3-Year Renewal (Due April 30)"
+    ],
+    "hvac": [
+      "LARA Mechanical Contractor License",
+      "Classifications (1-10) for specific equipment",
+      "Term: 3-Year Renewal"
+    ]
+  },
+  "monitor": {
+    "selector": ".body-content",
+    "lastHash": ""
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "name": "South Dakota",
+  "abbrev": "SD",
+  "regulator": "South Dakota Electrical Commission",
+  "regulatorUrl": "https://dlr.sd.gov/electrical/",
+  "codes": ["SD Electrical Laws and Rules", "SD Plumbing Code"],
+  "requirements": {
+    "electrical": [
+      "State Electrical Commission License",
+      "Electrical Contractor / Class B Electrician",
+      "Term: 2-Year Renewal"
+    ],
+    "plumbing": [
+      "SD Plumbing Commission License",
+      "Plumbing Contractor / Journey Plumber",
+      "Term: Annual Renewal"
+    ],
+    "hvac": [
+      "No Statewide License (Local Only)",
+      "Local Mechanical License",
+      "EPA 608 (Federal Requirement)"
+    ]
+  },
+  "monitor": {
+    "selector": ".content",
+    "lastHash": ""
+  }
+}

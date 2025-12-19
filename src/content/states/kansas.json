@@ -1,0 +1,24 @@
+{
+  "name": "Kansas",
+  "abbrev": "KS",
+  "regulator": "Kansas Statutes (Local Enforcement)",
+  "regulatorUrl": "https://kslegislature.org",
+  "codes": ["International Building Code (Adopted Locally)"],
+  "requirements": {
+    "electrical": [
+      "No Statewide License (Block & Associates Exam)",
+      "Required: Continuing Ed (12 Hours/Year for local renewal)",
+      "Local Muni Registrations (Wichita/Topeka/KC)"
+    ],
+    "plumbing": [
+      "No Statewide License (Local Only)",
+      "Local Master/Journeyman Registration",
+      "Continuing Ed: 12 Hours/Year typically"
+    ],
+    "hvac": [
+      "No Statewide License (Local Only)",
+      "EPA 608 (Federal Requirement)",
+      "Local Mechanical License"
+    ]
+  }
+}

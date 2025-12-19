@@ -1,0 +1,47 @@
+---
+const features = [
+    {
+        title: "Encryption at Rest",
+        desc: "All customer data is encrypted using AES-256 before it ever touches our disk.",
+        icon: "lock"
+    },
+    {
+        title: "Encryption in Transit",
+        desc: "We enforce TLS 1.3 for all web traffic. We score an 'A+' on Qualys SSL Labs.",
+        icon: "shield"
+    },
+    {
+        title: "Role-Based Access",
+        desc: "Strict internal access controls ensure only authorized engineers can access production data.",
+        icon: "key"
+    },
+    {
+        title: "Daily Backups",
+        desc: "Point-in-time recovery allows us to restore your workforce data to any second in the last 30 days.",
+        icon: "database"
+    },
+    {
+        title: "Vulnerability Scanning",
+        desc: "Automated scanners check our code and dependencies for security flaws on every deploy.",
+        icon: "scan"
+    },
+    {
+        title: "SOC 2 Type II Ready",
+        desc: "Our controls are mapped to AICPA trust principles. Audit report available upon request.",
+        icon: "file"
+    }
+];
+---
+
+<div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+    {features.map(item => (
+            <div class="bg-white dark:bg-gray-800 p-8 rounded-3xl border border-gray-100 dark:border-gray-700 hover:border-[#1A73BC] transition-colors">
+                <div class="w-12 h-12 bg-blue-50 dark:bg-blue-900/20 text-[#1A73BC] rounded-xl flex items-center justify-center mb-6">
+                    {/* Simple SVG Icons mapping based on item.icon - heavily simplified for brevity */}
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                </div>
+                <h3 class="text-lg font-bold text-gray-900 dark:text-white mb-3">{item.title}</h3>
+                <p class="text-sm text-gray-500 dark:text-gray-400 leading-relaxed">{item.desc}</p>
+            </div>
+    ))}
+</div>

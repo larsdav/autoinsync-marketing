@@ -6,14 +6,17 @@ import Breadcrumbs from "../../components/lib/Breadcrumbs.astro";
 
 export async function getStaticPaths() {
     const solutions = await getCollection('solutions');
+    const states = await getCollection('states');
     return solutions.map(entry => ({
         params: { industry: entry.id },
-        props: { entry },
+        props: { entry, states },
     }));
 }
 
-const { entry } = Astro.props;
+const { entry, states } = Astro.props;
 const { title, description, certs, accent } = entry.data;
+
+const sortedStates = states.sort((a, b) => a.data.name.localeCompare(b.data.name));
 ---
 
 <Layout title={`${title} Compliance | AutoInSync`} description={description}>
@@ -96,5 +99,26 @@ const { title, description, certs, accent } = entry.data;
                 </div>
             </div>
         </div>
+
+        {sortedStates.length > 0 && (
+                <div class="pt-16 border-t border-gray-100 dark:border-gray-800">
+                    <h2 class="text-2xl font-bold mb-8">State-Specific Requirements</h2>
+                    <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+                        {sortedStates.map(state => (
+                                <a
+                                        href={`/solutions/${entry.id}/${state.id}/`}
+                                        class="group p-4 rounded-xl border border-gray-100 dark:border-gray-800 hover:border-gray-300 dark:hover:border-gray-600 hover:shadow-md transition-all flex items-center justify-between"
+                                >
+                            <span class="font-medium text-gray-700 dark:text-gray-300 group-hover:text-[#1A73BC] transition-colors">
+                                {state.data.name}
+                            </span>
+                                    <span class={`text-xs font-bold px-2 py-1 rounded bg-gray-50 dark:bg-gray-800 ${accent.replace('text-', 'text-opacity-80 text-')}`}>
+                                {state.data.abbrev}
+                            </span>
+                                </a>
+                        ))}
+                    </div>
+                </div>
+        )}
     </main>
 </Layout>

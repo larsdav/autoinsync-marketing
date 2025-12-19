@@ -1,0 +1,24 @@
+{
+  "name": "Missouri",
+  "abbrev": "MO",
+  "regulator": "Missouri Division of Professional Registration",
+  "regulatorUrl": "https://pr.mo.gov/",
+  "codes": ["Local Ordinances (St. Louis / Kansas City)"],
+  "requirements": {
+    "electrical": [
+      "Statewide Electrical Contractor (Voluntary)",
+      "Local Licenses Mandatory (St. Louis/KC/Springfield)",
+      "Code: NEC 2017/2020 (Varies by City)"
+    ],
+    "plumbing": [
+      "No Statewide License (Local Only)",
+      "St. Louis County / Kansas City Licenses",
+      "Term: Varies by Municipality"
+    ],
+    "hvac": [
+      "No Statewide License",
+      "Local Mechanical License",
+      "EPA 608 (Federal Requirement)"
+    ]
+  }
+}

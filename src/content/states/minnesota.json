@@ -1,0 +1,23 @@
+{
+  "name": "Minnesota",
+  "abbrev": "MN",
+  "regulator": "Minnesota Department of Labor and Industry (DLI)",
+  "regulatorUrl": "https://dli.mn.gov/business",
+  "codes": ["2023 Minnesota Electrical Act", "MN OSHA State Plan"],
+  "requirements": {
+    "electrical": [
+      "2023 Minnesota Electrical Act",
+      "Term: 2-Year Renewal (Due Aug 1)",
+      "Continuing Ed: 16 Hours Required"
+    ],
+    "plumbing": [
+      "Minnesota Plumbing Code (Chapter 4714)",
+      "Term: 2-Year Renewal (Due Dec 31)",
+      "Continuing Ed: 12 Hours Required"
+    ],
+    "hvac": [
+      "MN Mechanical Bond Filing",
+      "EPA 608 (Federal Requirement)"
+    ]
+  }
+}

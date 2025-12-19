@@ -20,6 +20,7 @@ interface Props {
 import '../styles/global.css';
 import PublicHeader from '../components/layout/PublicHeader.jsx';
 import Footer from '../components/layout/Footer.astro';
+import SearchModal from '../components/SearchModal.astro'; // <--- Import this
 import CookieConsent from '../components/ui/CookieConsent.jsx';
 import { ClientRouter } from 'astro:transitions';
 
@@ -77,6 +78,7 @@ const currentPath = Astro.url.pathname;
 </main>
 
 <Footer />
+<SearchModal />
 <CookieConsent client:visible />
 <script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "3572b0eb580949daa290c91905cbb0cc"}'></script>
 </body>

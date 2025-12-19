@@ -1,0 +1,24 @@
+{
+  "name": "Illinois",
+  "abbrev": "IL",
+  "regulator": "Illinois Department of Public Health (IDPH)",
+  "regulatorUrl": "https://dph.illinois.gov/topics-services/environmental-health-protection/plumbing.html",
+  "codes": ["Illinois Plumbing License Law", "National Electrical Code (Adopted Locally)"],
+  "requirements": {
+    "electrical": [
+      "No Statewide License (Municipal Only)",
+      "NEC 2020 (Chicago & Major Cities)",
+      "Local Registration Required per City"
+    ],
+    "plumbing": [
+      "IDPH State Plumbing License",
+      "050 Plumbing Contractor Registration",
+      "Term: Annual Renewal (Due April 30)"
+    ],
+    "hvac": [
+      "No Statewide License (Municipal Only)",
+      "EPA 608 (Federal Requirement)",
+      "Local Mechanical License per City"
+    ]
+  }
+}
