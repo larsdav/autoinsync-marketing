@@ -1,6 +1,6 @@
 {
-  "title": "Electrical Contractors",
-  "icon": "electrician",
+  "title": "Electricians",
+  "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\"\n                      stroke=\"currentColor\" strokeWidth=\"2\" strokeLinecap=\"round\" strokeLinejoin=\"round\">\n        <path d=\"M12 2L12 6\"/>\n        <path d=\"M12 18L12 22\"/>\n        <path d=\"M5 12H2\"/>\n        <path d=\"M10 12H7\"/>\n        <path d=\"M17 12h-3\"/>\n        <path d=\"M22 12H19\"/>\n        <path d=\"M19 19l-3-3\"/>\n        <path d=\"M5 19l3-3\"/>\n        <path d=\"M19 5l-3 3\"/>\n        <path d=\"M5 5l3 3\"/>\n        <circle cx=\"12\" cy=\"12\" r=\"2\"/>\n    </svg>",
   "accent": "text-yellow-700",
   "description": "Stop chasing sparkies for NFPA 70E certs. Automate your safety documentation and master electrician license tracking.",
   "painPoint": "Manual license tracking for Master/Journeyman electricians and keeping up with OSHA/NFPA 70E safety mandates.",

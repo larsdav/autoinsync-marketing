@@ -2,7 +2,7 @@
 import { getCollection } from 'astro:content';
 import Layout from '../../../layouts/Layout.astro';
 import Breadcrumbs from '../../../components/lib/Breadcrumbs.astro';
-
+const ogImagePath = `../og.png`;
 // 1. Generate paths for Every Industry + Every State
 export async function getStaticPaths() {
     const solutions = await getCollection('solutions');
@@ -42,7 +42,7 @@ const seoTitle = `${industryTitle} License Tracking Software for ${stateName}`;
 const seoDesc = `Centralize ${stateName} ${industryTitle} license tracking. Monitor ${regulator} requirements, OSHA cards, and insurance expirations in one dashboard.`;
 ---
 
-<Layout title={seoTitle} description={seoDesc}>
+<Layout title={seoTitle} description={seoDesc} ogImage={ogImagePath}>
 
     <main class="bg-gray-50 dark:bg-gray-900 min-h-screen pt-24 pb-20 lg:pt-40 lg:pb-32">
 

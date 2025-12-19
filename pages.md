@@ -26,14 +26,6 @@ Strategy: Create a new Content Collection for templates.
 Content: Offer free, unbranded PDFs or Excel sheets for common tasks (Daily Inspection Log, Incident Report Form).
 The Hook: "Download the PDF for free... OR use AutoInSync to fill this out on mobile and save it automatically."
 
-4. Generate Dynamic Open Graph (Social) Images
-Priority: Medium (Brand Polish) When you share a link to "Electrical Compliance" on LinkedIn/Slack, it likely shows a generic site banner.
-The Fix: Use a library like @astrojs/og or satori.
-Result: You can automatically generate a unique image for every single solution page that includes:
-The specific Industry Title (e.g., "For Electricians").
-The specific Icon.
-The specific Accent Color. This makes your links look incredibly professional and tailored when shared.
-
 5. Add a "Changelog" Page
 Priority: Low (User Confidence) Show that the software is alive and evolving.
 URL: /changelog or /product-updates

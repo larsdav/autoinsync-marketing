@@ -2,7 +2,7 @@
   "title": "IT Professionals",
   "description": "Track vendor-specific certs like CompTIA, Cisco, and AWS required for cloud projects. Ensure engineers are compliant before deployment.",
   "accent": "text-blue-700",
-  "icon": "it",
+  "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\"\n             stroke=\"currentColor\" strokeWidth=\"2\" strokeLinecap=\"round\" strokeLinejoin=\"round\">\n        <rect x=\"2\" y=\"16\" width=\"20\" height=\"4\" rx=\"1\"/>\n        <rect x=\"2\" y=\"4\" width=\"20\" height=\"4\" rx=\"1\"/>\n        <path d=\"M12 16v-4\"/>\n        <path d=\"M12 8V4\"/>\n        <path d=\"M20 12h2\"/>\n        <path d=\"M2 12h2\"/>\n        <path d=\"M7 12h3\"/>\n        <path d=\"M14 12h3\"/>\n    </svg>",
   "painPoint": "Managing vendor-specific certs like CompTIA, Cisco, and AWS that are required for network and cloud projects.",
   "solution": "Track all your team's CompTIA, CCNA, and AWS certifications in one place. Ensure your network engineers are compliant before deployment.",
   "certs": ["CompTIA A+/Security+", "Cisco CCNA", "AWS Cloud Practitioner", "Azure Solutions Architect", "CISSP"]

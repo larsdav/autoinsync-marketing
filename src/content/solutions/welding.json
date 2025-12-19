@@ -1,8 +1,8 @@
 {
-  "title": "Welding Supervisors",
+  "title": "Welding",
   "description": "Track individual welder continuity logs and manage multiple AWS/ASME qualifications like D1.1 and 6G from one dashboard.",
   "accent": "text-red-700",
-  "icon": "welding",
+  "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\"\n                  stroke=\"currentColor\" strokeWidth=\"2\" strokeLinecap=\"round\" strokeLinejoin=\"round\">\n        <path d=\"M2 12h2\"/>\n        <path d=\"M6 12h2\"/>\n        <path d=\"M10 12h2\"/>\n        <path d=\"M14 12h2\"/>\n        <path d=\"M18 12h2\"/>\n        <path d=\"M4 16h16\"/>\n        <path d=\"M4 8h16\"/>\n        <path d=\"M12 4v16\"/>\n    </svg>",
   "painPoint": "Tracking individual welder continuity logs and managing multiple AWS/ASME qualifications (e.g., D1.1, 6G).",
   "solution": "Log continuity and get alerts before a welder's specific AWS qualification expires. Ensure every weld is performed by a certified technician.",
   "certs": ["AWS D1.1", "ASME 6G", "Continuity Logs", "CWI Credentials", "WPS Documentation"]

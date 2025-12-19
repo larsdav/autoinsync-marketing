@@ -13,13 +13,19 @@ export async function getStaticPaths() {
     }));
 }
 
+export async function GET() {
+    return new Response("TEST SUCCESS: Route is working!", {
+        headers: { "Content-Type": "text/plain" },
+    });
+}
+
 const { entry, states } = Astro.props;
 const { title, description, certs, accent } = entry.data;
-
+const ogImagePath = `./og.png`
 const sortedStates = states.sort((a, b) => a.data.name.localeCompare(b.data.name));
 ---
 
-<Layout title={`${title} Compliance | AutoInSync`} description={description}>
+<Layout title={`${title} Compliance | AutoInSync`} description={description} ogImage={ogImagePath}>
     <SolutionsHero
             title={title}
             description={description}

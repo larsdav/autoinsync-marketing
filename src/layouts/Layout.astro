@@ -33,7 +33,7 @@ const {
 
 // Get the full URL for canonical tags (prevents duplicate content penalties)
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
-const socialImageURL = new URL(image, Astro.site);
+const socialImageURL = new URL(image, Astro.url);
 const currentPath = Astro.url.pathname;
 
 
