@@ -1,0 +1,24 @@
+---
+import { getCollection } from 'astro:content';
+
+let solutions = [];
+let terms = [];
+let comparisons = [];
+let error = "";
+
+try {
+    solutions = await getCollection('solutions');
+    terms = await getCollection('terms');
+    comparisons = await getCollection('comparisons');
+} catch (e) {
+    error = e.message;
+}
+---
+
+<h1>Debug Content Collections</h1>
+<pre>
+Error: {error}
+    Solutions Found: {solutions.length}
+    Terms Found: {terms.length}
+    Comparisons Found: {comparisons.length}
+</pre>

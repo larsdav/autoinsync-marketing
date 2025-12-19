@@ -1,0 +1,7 @@
+{
+  "title": "AES-256 Encryption",
+  "category": "Security",
+  "definition": "The Advanced Encryption Standard with a 256-bit key length, widely considered the gold standard for data security.",
+  "details": "It is used by the U.S. government to protect classified information. AutoInSync uses AES-256 to encrypt your certification data at rest.",
+  "related": ["Encryption at Rest", "SOC 2", "Data Vault"]
+}

@@ -1,0 +1,7 @@
+{
+  "title": "Competent Person",
+  "category": "Safety",
+  "definition": "An individual capable of identifying existing and predictable hazards who has authorization to take prompt corrective measures to eliminate them.",
+  "details": "OSHA standards for excavations, scaffolding, and fall protection specifically require a designated 'Competent Person' to be present.",
+  "related": ["OSHA 30", "Zone of Danger", "LOTO"]
+}

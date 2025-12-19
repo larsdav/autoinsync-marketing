@@ -1,0 +1,9 @@
+{
+  "title": "General Contracting",
+  "description": "Manage subcontractor compliance and liability without the spreadsheet headache. Get audit-ready in minutes.",
+  "accent": "text-orange-700",
+  "icon": "gc",
+  "painPoint": "High liability risk and project delays caused by non-compliant subcontractors or missing third-party documentation.",
+  "solution": "Manage all your subcontractors from one dashboard. Request, verify, and track third-party compliance without relying on spreadsheets.",
+  "certs": ["Subcontractor COIs", "Safety Orientation", "W9 Tracking", "Site-Specific Safety Plans"]
+}

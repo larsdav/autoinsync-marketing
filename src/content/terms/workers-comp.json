@@ -1,0 +1,7 @@
+{
+  "title": "Workers' Compensation",
+  "category": "Liability",
+  "definition": "A form of insurance providing wage replacement and medical benefits to employees injured in the course of employment.",
+  "details": "Contractors must ensure every technician on site is covered. AutoInSync tracks policy expiration dates and coverage limits in real-time.",
+  "related": ["Liability", "COI Validation", "Underwriter"]
+}

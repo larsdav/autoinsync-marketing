@@ -1,0 +1,9 @@
+{
+  "title": "Construction Managers",
+  "description": "Track high-level credentials like CCM and ICC inspector certs, plus software-specific training like Procore for your management team.",
+  "accent": "text-stone-700",
+  "icon": "construction",
+  "painPoint": "Tracking high-level credentials like CCM and ICC inspector certs, plus software-specific training like Procore.",
+  "solution": "Manage credentials for your whole management team. Track CCM, ICC, and Procore certifications to ensure your project managers are qualified.",
+  "certs": ["CCM Credential", "ICC Inspector", "Procore Certification", "PMP License", "Safety Director Training"]
+}

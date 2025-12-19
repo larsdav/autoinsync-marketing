@@ -1,0 +1,9 @@
+{
+  "title": "Landscaping & Arboriculture",
+  "description": "Juggling ISA Arborist certifications and state-specific Pesticide Applicator licenses is a liability trap. Automate your renewals and keep your crews field-ready.",
+  "accent": "text-green-700",
+  "icon": "landscape",
+  "painPoint": "Juggling ISA Arborist certifications and state-specific Pesticide Applicator licenses that are required for different jobs.",
+  "solution": "Keep your crews field-ready. Track all ISA Certified Arborist and Pesticide Applicator licenses to ensure safety and compliance.",
+  "certs": ["ISA Certified Arborist", "Pesticide Applicator", "Commercial Driver (CDL)", "OSHA 10", "First Aid/CPR"]
+}

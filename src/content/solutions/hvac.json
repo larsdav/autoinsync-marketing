@@ -1,0 +1,9 @@
+{
+  "title": "HVAC & Mechanical",
+  "description": "Automate EPA 608 tracking and A2L safety endorsements across your entire fleet. Ensure every tech is current for every call.",
+  "accent": "text-blue-700",
+  "icon": "hvac",
+  "painPoint": "Mandatory certifications like EPA 608 and specialized plumbing licenses must be current for every service call.",
+  "solution": "Ensure every technician has their critical certification (like EPA 608) before they touch a unit. Pull audit-ready reports in seconds.",
+  "certs": ["EPA 608", "A2L Refrigerants", "NATE Certification", "OSHA 30", "Journeyman Card"]
+}

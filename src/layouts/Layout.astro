@@ -21,6 +21,7 @@ import '../styles/global.css';
 import PublicHeader from '../components/layout/PublicHeader.jsx';
 import Footer from '../components/layout/Footer.astro';
 import CookieConsent from '../components/ui/CookieConsent.jsx';
+import { ClientRouter } from 'astro:transitions';
 
 const {
     title,
@@ -44,7 +45,7 @@ const currentPath = Astro.url.pathname;
     <meta name="viewport" content="width=device-width" />
     <link href="/favicon.ico" rel="icon" type="image/x-icon"/>
     <meta name="generator" content={Astro.generator} />
-
+    <ClientRouter />
     <title>{title} | AutoInSync</title>
     <meta name="title" content={`${title} | AutoInSync`} />
     <meta name="description" content={description} />

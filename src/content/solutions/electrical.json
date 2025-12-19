@@ -1,0 +1,9 @@
+{
+  "title": "Electrical Contractors",
+  "icon": "electrician",
+  "accent": "text-yellow-700",
+  "description": "Stop chasing sparkies for NFPA 70E certs. Automate your safety documentation and master electrician license tracking.",
+  "painPoint": "Manual license tracking for Master/Journeyman electricians and keeping up with OSHA/NFPA 70E safety mandates.",
+  "solution": "Automate NFPA 70E compliance. Get instant alerts before your team's licenses or specific certs (like NABCEP) expire.",
+  "certs": ["NFPA 70E", "Master Electrician License", "OSHA 10/30", "LOTO Training", "State Licenses"]
+}

@@ -1,0 +1,7 @@
+{
+  "title": "Encryption in Transit",
+  "category": "Security",
+  "definition": "The protection of data as it moves across a network, such as from your browser to our servers.",
+  "details": "This is achieved using TLS 1.3, preventing 'man-in-the-middle' attacks while you are uploading sensitive employee files.",
+  "related": ["TLS 1.3", "Encryption at Rest", "AES-256"]
+}

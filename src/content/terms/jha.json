@@ -1,0 +1,7 @@
+{
+  "title": "Job Hazard Analysis (JHA)",
+  "category": "Safety",
+  "definition": "A technique that focuses on job tasks as a way to identify hazards before they occur.",
+  "details": "Also known as a JSA (Job Safety Analysis), it examines the relationship between the worker, the task, the tools, and the environment to eliminate risks.",
+  "related": ["Risk Assessment", "Safety Culture", "Administrative Controls"]
+}

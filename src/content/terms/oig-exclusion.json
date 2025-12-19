@@ -1,0 +1,7 @@
+{
+  "title": "OIG Exclusion List",
+  "category": "Healthcare",
+  "definition": "A list maintained by the Office of Inspector General (OIG) of individuals and entities excluded from participation in Medicare, Medicaid, and other Federal health care programs.",
+  "details": "Healthcare employers are required to check this list regularly. Employing an excluded individual can lead to massive civil monetary penalties and loss of billing privileges.",
+  "related": ["Healthcare Compliance", "HIPAA Compliance", "Audit Trail"]
+}

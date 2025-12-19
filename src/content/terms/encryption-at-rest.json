@@ -1,0 +1,7 @@
+{
+  "title": "Encryption at Rest",
+  "category": "Security",
+  "definition": "The protection of data that is stored on a physical disk, such as a hard drive or cloud storage server.",
+  "details": "We use AES-256 to ensure that even if physical storage were compromised, your certification data and PII remain unreadable.",
+  "related": ["AES-256", "PII Protection", "Encryption in Transit"]
+}

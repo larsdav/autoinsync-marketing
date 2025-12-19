@@ -1,0 +1,25 @@
+{
+  "name": "Vanta",
+  "accentColor": "text-[#6d4aff]",
+  "theme": "purple",
+  "seoTitle": "AutoInSync vs Vanta | Compliance for Workforce vs. SaaS",
+  "seoDesc": "Comparing AutoInSync and Vanta? If you manage a physical workforce or specialized trade team, discover why AutoInSync is the faster, more relevant choice.",
+  "heroTitle": "AutoIn<span class='text-[#1A73BC]'>Sync</span> vs <span class='text-[#6d4aff]'>Vanta</span>",
+  "heroDesc": "Vanta revolutionized compliance for <strong>SaaS startups</strong>. We built AutoIn<span class='text-[#1A73BC]'>Sync</span> for the <strong>physical workforce</strong>. If your compliance depends on people, not just code, here is how we compare.",
+  "layoutType": "standard",
+  "tags": { "left": "THE TECH STACK FOCUS", "right": "THE WORKFORCE FOCUS" },
+  "leftContent": {
+    "title": "Vanta is built for your AWS/GitHub logs",
+    "desc": "Vanta excels at connecting to your cloud infrastructure. It checks if your S3 buckets are public and if your employees have 2FA enabled on Slack. It is the gold standard for a remote software company getting their first SOC 2.",
+    "quote": "If your biggest compliance risk is a server configuration error, Vanta is an excellent choice."
+  },
+  "rightContent": {
+    "title": "AutoInSync is built for your field crews",
+    "desc": "A server monitor won't tell you if an electrician's **NFPA 70E** training expired yesterday or if an HVAC tech lacks an **A2L safety endorsement**. AutoIn<span class='text-[#1A73BC]'>Sync</span> fills the 'Human Gap' that generic IT compliance tools miss.",
+    "numberedPoints": [
+      { "title": "Field Evidence", "text": "Technicians upload photo proof of certs directly from their mobile device." },
+      { "title": "Trade Specifics", "text": "Pre-built tracking for OSHA, EPA, NCCCO, and more." },
+      { "title": "GC Readiness", "text": "Instantly share a 'Compliance Passport' with General Contractors." }
+    ]
+  }
+}

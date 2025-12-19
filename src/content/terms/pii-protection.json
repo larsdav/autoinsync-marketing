@@ -1,0 +1,7 @@
+{
+  "title": "PII Protection",
+  "category": "Security",
+  "definition": "Security measures taken to safeguard Personally Identifiable Information (PII) from unauthorized access.",
+  "details": "In the trades, PII includes SSNs on tax forms or home addresses on licenses. AutoInSync uses strict access controls to limit who can see this data.",
+  "related": ["MFA", "Audit Trail", "HIPAA Compliance"]
+}

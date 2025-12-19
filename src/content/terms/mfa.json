@@ -1,0 +1,7 @@
+{
+  "title": "Multi-Factor Authentication (MFA)",
+  "category": "Security",
+  "definition": "A security system that requires more than one method of authentication from independent categories of credentials to verify the user's identity.",
+  "details": "Critical for preventing unauthorized access. SOC 2 Type II requires MFA for all administrative access to production systems.",
+  "related": ["Auth0", "Identity Management", "Access Control"]
+}

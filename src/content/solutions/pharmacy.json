@@ -1,0 +1,9 @@
+{
+  "title": "Pharmacy Compliance",
+  "description": "Manage CPhT licenses, state registrations, and specialized certs like CSPT or USP 800 for your entire technician staff.",
+  "accent": "text-indigo-700",
+  "icon": "pharmacy",
+  "painPoint": "Managing CPhT licenses, state registrations, and specialized certs like CSPT or USP 800 for all technicians.",
+  "solution": "Ensure your entire pharmacy staff is compliant. Get automatic reminders for CPhT renewals and track specialized compounding certs.",
+  "certs": ["CPhT License", "CSPT Certification", "USP 800", "State Registration", "Board Pharmacy Credits"]
+}

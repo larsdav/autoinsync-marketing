@@ -1,0 +1,19 @@
+{
+  "name": "Spreadsheets",
+  "accentColor": "text-red-500",
+  "theme": "red",
+  "seoTitle": "Why Compliance Spreadsheets Fail | AutoInSync",
+  "seoDesc": "Stop tracking safety certs in Excel. Discover the hidden risks of manual compliance and how AutoInSync automates your audit readiness.",
+  "heroTitle": "The \"Silent Killer\" of <span class='text-red-500'>Compliance</span>: The Spreadsheet",
+  "heroDesc": "Spreadsheets aren't built for 2026 mandates. They are reactive, static, and prone to human error. If you are tracking 50+ technicians in a grid, you are one typo away from a willful violation.",
+  "layoutType": "prose",
+  "statsGrid": true,
+  "deepDiveProse": true,
+  "leftContent": {
+    "title": "The Cost of \"Free\"",
+    "desc": ""
+  },
+  "rightContent": {
+    "desc": ""
+  }
+}

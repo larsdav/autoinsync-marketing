@@ -16,4 +16,69 @@ const blog = defineCollection({
     }),
 });
 
-export const collections = { blog };
+const solutions = defineCollection({
+    // Explicitly tell Astro to look for JSON files in this folder
+    loader: glob({ pattern: "**/*.json", base: "./src/content/solutions" }),
+    schema: z.object({
+        title: z.string(),
+        description: z.string(),
+        accent: z.string(),
+        icon: z.string(),
+        painPoint: z.string(),
+        solution: z.string(),
+        certs: z.array(z.string()),
+    }),
+});
+
+// 2. Terms Collection
+const terms = defineCollection({
+    loader: glob({ pattern: "**/*.json", base: "./src/content/terms" }),
+    schema: z.object({
+        title: z.string(),
+        category: z.string(),
+        definition: z.string(),
+        details: z.string(),
+        related: z.array(z.string()),
+    }),
+});
+
+// 3. Comparisons Collection
+const comparisons = defineCollection({
+    loader: glob({ pattern: "**/*.json", base: "./src/content/comparisons" }),
+    schema: z.object({
+        name: z.string(),
+        accentColor: z.string(),
+        theme: z.string(),
+        seoTitle: z.string(),
+        seoDesc: z.string(),
+        heroTitle: z.string(),
+        heroDesc: z.string(),
+        layoutType: z.enum(['standard', 'simple', 'testimonial', 'prose']),
+
+        statsGrid: z.boolean().optional(),
+        deepDiveProse: z.boolean().optional(),
+
+        tags: z.object({ left: z.string(), right: z.string() }).optional(),
+
+        leftContent: z.object({
+            title: z.string().optional(),
+            desc: z.string().optional(),
+            points: z.array(z.string()).optional(),
+            quote: z.string().optional(),
+        }).optional(),
+
+        rightContent: z.object({
+            title: z.string().optional(),
+            desc: z.string().optional(),
+            points: z.array(z.string()).optional(),
+            quote: z.string().optional(),
+            author: z.string().optional(),
+            numberedPoints: z.array(z.object({
+                title: z.string(),
+                text: z.string(),
+            })).optional(),
+        }).optional(),
+    }),
+});
+
+export const collections = { blog, solutions, terms, comparisons };

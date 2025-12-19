@@ -1,0 +1,7 @@
+{
+  "title": "Bloodborne Pathogens (BBP)",
+  "category": "Healthcare",
+  "definition": "Infectious microorganisms in human blood that can cause disease in humans, including HBV, HCV, and HIV.",
+  "details": "Healthcare workers must receive annual BBP training. Tracking these annual renewals is a primary use case for AutoInSync in medical environments.",
+  "related": ["OSHA Recordable", "Medical Surveillance", "Sharps Safety"]
+}

@@ -1,0 +1,7 @@
+{
+  "title": "Business Associate Agreement (BAA)",
+  "category": "Healthcare",
+  "definition": "A contract between a HIPAA covered entity and a business associate that outlines the responsibilities of each party regarding PHI.",
+  "details": "If you store medical certs for nurses, you are likely a Business Associate. You must have a BAA in place to be HIPAA compliant.",
+  "related": ["HIPAA", "PHI", "Sub-processor"]
+}

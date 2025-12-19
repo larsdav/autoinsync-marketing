@@ -1,0 +1,9 @@
+{
+  "title": "Plumbing & Piping",
+  "description": "Keep your pipefitters on-site with automated medical gas and backflow prevention tracking. No more human error in manual logs.",
+  "accent": "text-cyan-700",
+  "icon": "safety",
+  "painPoint": "Tracking medical gas and backflow prevention certs across a large field workforce is prone to human error.",
+  "solution": "Automate your entire safety training matrix. Get dashboard views of who is compliant and who needs retraining on OSHA 10 or CPR.",
+  "certs": ["Backflow Prevention", "Medical Gas Cert", "Plumbing License", "OSHA 10", "Safety Manuals"]
+}

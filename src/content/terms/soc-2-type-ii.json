@@ -1,0 +1,7 @@
+{
+  "title": "SOC 2 Type II",
+  "category": "Security",
+  "definition": "An auditing procedure that ensures your service providers securely manage your data to protect the interests of your organization and the privacy of its clients.",
+  "details": "Unlike Type I, Type II audits the operational effectiveness of systems over a period of time (usually 6-12 months). AutoInSync maintains SOC 2 readiness to ensure your workforce data is handled with enterprise-grade security.",
+  "related": ["Audit Trail", "AES-256", "MFA"]
+}

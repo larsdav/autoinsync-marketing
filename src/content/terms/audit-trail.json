@@ -1,0 +1,7 @@
+{
+  "title": "Audit Trail",
+  "category": "Security",
+  "definition": "A chronological record that provides documentary evidence of the sequence of activities that have affected at any time a specific operation, procedure, or event.",
+  "details": "In compliance software, an audit trail shows who added a certificate, who approved it, and when it was edited. This is vital for legal defense during an OSHA inspection.",
+  "related": ["SOC 2 Type II", "Processing Integrity", "Compliance Documentation"]
+}

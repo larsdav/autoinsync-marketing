@@ -1,0 +1,9 @@
+{
+  "title": "Low Voltage Technicians",
+  "description": "Track BICSI cabling, fire alarm (NICET), and security alarm (ESA) certifications needed for specialized installations.",
+  "accent": "text-teal-700",
+  "icon": "lowVoltage",
+  "painPoint": "Tracking BICSI cabling, fire alarm (NICET), and security alarm (ESA) certifications needed for specialized installations.",
+  "solution": "Store all your team's BICSI, NICET, and ESA certs in one wallet. Prove your technicians are qualified for specialized jobs.",
+  "certs": ["BICSI Cabling", "NICET Fire Alarm", "ESA Security", "Fiber Optic Cert", "Low Voltage License"]
+}

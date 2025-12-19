@@ -1,0 +1,26 @@
+---
+import fs from 'node:fs';
+import path from 'node:path';
+
+const contentDir = 'src/content';
+let files = [];
+
+try {
+    const dirs = ['solutions', 'terms', 'comparisons'];
+
+    dirs.forEach(dir => {
+        const fullPath = path.join(process.cwd(), contentDir, dir);
+        if (fs.existsSync(fullPath)) {
+            const dirFiles = fs.readdirSync(fullPath);
+            files.push({ dir, count: dirFiles.length, files: dirFiles });
+        } else {
+            files.push({ dir, error: "Directory not found" });
+        }
+    });
+} catch (e) {
+    files.push({ error: e.message });
+}
+---
+
+<h1>File System Check</h1>
+<pre>{JSON.stringify(files, null, 2)}</pre>

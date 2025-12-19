@@ -1,0 +1,7 @@
+{
+  "title": "Medical Surveillance",
+  "category": "Healthcare",
+  "definition": "The analysis of health information to identify problems occurring in the workplace that require targeted prevention.",
+  "details": "Often required for employees exposed to lead, asbestos, or high noise levels. It involves periodic physical exams and biological monitoring.",
+  "related": ["Hearing Conservation", "Lead Standards", "Occupational Health"]
+}

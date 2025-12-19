@@ -1,0 +1,9 @@
+{
+  "title": "Fire Safety Services",
+  "description": "Manage NICET certs for water-based systems and state licenses for fire extinguisher technicians to ensure legal inspections.",
+  "accent": "text-rose-700",
+  "icon": "fire",
+  "painPoint": "Managing NICET certs for water-based systems and state licenses for fire extinguisher technicians.",
+  "solution": "Ensure every inspection is done by a certified tech. Track NICET, fire extinguisher, and fire alarm licenses in one place.",
+  "certs": ["NICET Water-Based", "Extinguisher License", "Fire Alarm Inspector", "Backflow Testing", "State Fire Marshal Cert"]
+}

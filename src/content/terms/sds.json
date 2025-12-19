@@ -1,0 +1,7 @@
+{
+  "title": "Safety Data Sheet (SDS)",
+  "category": "Safety",
+  "definition": "A document that provides detailed information about a hazardous chemical, including its properties, health hazards, and protective measures.",
+  "details": "Formerly known as MSDS, these must be readily accessible to all employees. AutoInSync allows crews to access these digitally in the field.",
+  "related": ["HAZCOM", "TSCA", "PPE"]
+}

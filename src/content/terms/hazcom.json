@@ -1,0 +1,7 @@
+{
+  "title": "Hazard Communication (HAZCOM)",
+  "category": "Safety",
+  "definition": "The OSHA standard (29 CFR 1910.1200) ensuring that the hazards of all chemicals produced or imported are evaluated and details transmitted to employers and employees.",
+  "details": "Often referred to as the 'Right to Know' law. It requires container labeling, Safety Data Sheets (SDS), and employee training.",
+  "related": ["SDS", "GHS", "Chemical Safety"]
+}

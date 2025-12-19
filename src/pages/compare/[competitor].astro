@@ -1,0 +1,219 @@
+---
+import { getCollection } from 'astro:content';
+import Layout from "../../layouts/Layout.astro";
+import ComparisonTable from "../../components/ComparisonTable.astro";
+import Breadcrumbs from "../../components/lib/Breadcrumbs.astro";
+
+export async function getStaticPaths() {
+    const comparisons = await getCollection('comparisons');
+    return comparisons.map(entry => ({
+        params: { competitor: entry.id },
+        props: { entry },
+    }));
+}
+
+const { entry } = Astro.props;
+const {
+    name,
+    seoTitle,
+    seoDesc,
+    heroTitle,
+    heroDesc,
+    tags,
+    leftContent,
+    rightContent,
+    layoutType,
+    statsGrid,
+    deepDiveProse,
+    accentColor
+} = entry.data;
+---
+
+<Layout title={seoTitle} description={seoDesc}>
+    <main class="max-w-6xl mx-auto px-4 pt-24 pb-12 lg:pt-40 lg:pb-24">
+
+        <Breadcrumbs paths={[
+            { label: "Comparisons", href: "/compare/" },
+            { label: `vs ${name}`, href: null, accentClass: "text-gray-500 dark:text-gray-400" }
+        ]} />
+
+        {/* Hero Section */}
+        <div class="text-center mb-16">
+            <h1 class="text-4xl md:text-6xl font-extrabold mb-6 tracking-tight" set:html={heroTitle} />
+            <p class="text-xl text-gray-600 dark:text-gray-400 max-w-3xl mx-auto leading-relaxed" set:html={heroDesc} />
+        </div>
+
+        {/* SPECIAL CASE: Spreadsheet Stats Grid */}
+        {statsGrid && (
+                <div class="grid md:grid-cols-3 gap-8 mb-20">
+                    <div class="p-8 bg-red-50 dark:bg-red-900/10 rounded-2xl border border-red-100 dark:border-red-900/30 text-center">
+                        <div class="text-3xl mb-4 text-red-500 font-bold">88%</div>
+                        <p class="text-sm font-semibold mb-2">Error Rate</p>
+                        <p class="text-xs text-gray-600 dark:text-gray-400">Academic studies show 88% of all spreadsheets contain at least one error.</p>
+                    </div>
+                    <div class="p-8 bg-orange-50 dark:bg-orange-900/10 rounded-2xl border border-orange-100 dark:border-orange-900/30 text-center">
+                        <div class="text-3xl mb-4 text-orange-500 font-bold">0</div>
+                        <p class="text-sm font-semibold mb-2">Live Alerts</p>
+                        <p class="text-xs text-gray-600 dark:text-gray-400">Spreadsheets don't email you when a tech's NFPA 70E cert expires tomorrow.</p>
+                    </div>
+                    <div class="p-8 bg-blue-50 dark:bg-blue-900/10 rounded-2xl border border-blue-100 dark:border-blue-900/30 text-center">
+                        <div class="text-3xl mb-4 text-blue-500 font-bold">40+</div>
+                        <p class="text-sm font-semibold mb-2">Hours Lost</p>
+                        <p class="text-xs text-gray-600 dark:text-gray-400">Average time safety managers spend per month manually updating records.</p>
+                    </div>
+                </div>
+        )}
+
+        {/* The Comparison Matrix */}
+        <div class="mb-24">
+            {layoutType !== 'prose' && <h2 class="text-2xl font-bold mb-8 text-center uppercase tracking-widest text-gray-500">The Competitive Matrix</h2>}
+            {layoutType === 'prose' && <h2 class="text-3xl font-bold text-center mb-8">How we compare</h2>}
+            <ComparisonTable compareWith={entry.slug} />
+        </div>
+
+        {/* Deep Dive Section - Variations */}
+
+        {/* VARIATION 1: Standard Side-by-Side (Drata / Vanta) */}
+        {layoutType === 'standard' && tags && (
+                <section class="grid md:grid-cols-2 gap-12 lg:gap-20 items-start">
+                    <div class="space-y-6">
+                        <div class={`inline-flex items-center px-3 py-1 rounded-full bg-gray-100 dark:bg-gray-800 text-gray-500 text-sm font-bold`}>
+                            {tags.left}
+                        </div>
+                        <h3 class="text-3xl font-bold text-gray-900 dark:text-white">{leftContent.title}</h3>
+                        <p class="text-gray-600 dark:text-gray-400 leading-relaxed">{leftContent.desc}</p>
+
+                        {leftContent.points && (
+                                <ul class="space-y-3 text-gray-600 dark:text-gray-400">
+                                    {leftContent.points.map(point => (
+                                            <li class="flex items-start gap-2 italic">• {point}</li>
+                                    ))}
+                                </ul>
+                        )}
+                        {leftContent.quote && (
+                                <div class="p-4 border-l-4 border-purple-200 bg-purple-50/50 dark:bg-purple-900/10 italic text-sm text-gray-600 dark:text-gray-400">
+                                    "{leftContent.quote}"
+                                </div>
+                        )}
+                    </div>
+
+                    <div class="space-y-6 p-8 rounded-3xl bg-blue-50 dark:bg-blue-900/10 border border-blue-100 dark:border-blue-900/30">
+                        <div class="inline-flex items-center px-3 py-1 rounded-full bg-blue-100 dark:bg-blue-900 text-[#1A73BC] text-sm font-bold">
+                            {tags.right}
+                        </div>
+                        <h3 class="text-3xl font-bold text-gray-900 dark:text-white">{rightContent.title}</h3>
+                        <p class="text-gray-600 dark:text-gray-400 leading-relaxed" set:html={rightContent.desc} />
+
+                        {rightContent.points && (
+                                <ul class="space-y-3 text-gray-700 dark:text-gray-300">
+                                    {rightContent.points.map(point => (
+                                            <li class="flex items-center gap-2 font-bold">✅ {point}</li>
+                                    ))}
+                                </ul>
+                        )}
+
+                        {rightContent.numberedPoints && (
+                                <ul class="space-y-4">
+                                    {rightContent.numberedPoints.map((item, index) => (
+                                            <li class="flex gap-3">
+                                                <span class="text-blue-500 font-bold">0{index + 1}.</span>
+                                                <span class="text-gray-700 dark:text-gray-300"><strong>{item.title}:</strong> {item.text}</span>
+                                            </li>
+                                    ))}
+                                </ul>
+                        )}
+                    </div>
+                </section>
+        )}
+
+        {/* VARIATION 2: Simple Layout (Procore) */}
+        {layoutType === 'simple' && (
+                <section class="grid md:grid-cols-2 gap-12 mt-20">
+                    <div class="p-8 bg-white dark:bg-gray-800 rounded-3xl border border-gray-100 dark:border-gray-700">
+                        <h3 class="text-2xl font-bold mb-4">{leftContent.title}</h3>
+                        <p class="text-gray-600 dark:text-gray-400">{leftContent.desc}</p>
+                    </div>
+                    <div class="p-8 bg-blue-50 dark:bg-blue-900/10 rounded-3xl border border-blue-100 dark:border-blue-900/30">
+                        <h3 class="text-2xl font-bold text-[#1A73BC] mb-4">{rightContent.title}</h3>
+                        <p class="text-gray-600 dark:text-gray-400" set:html={rightContent.desc} />
+                    </div>
+                </section>
+        )}
+
+        {/* VARIATION 3: Testimonial Layout (SafetyCulture) */}
+        {layoutType === 'testimonial' && (
+                <div class="mt-20 space-y-12">
+                    <div class="flex flex-col md:flex-row gap-8 items-center">
+                        <div class="flex-1">
+                            <h3 class="text-2xl font-bold mb-4">{leftContent.title}</h3>
+                            <p class="text-gray-600 dark:text-gray-400" set:html={leftContent.desc} />
+                        </div>
+                        <div class="flex-1 p-6 bg-gray-50 dark:bg-gray-800 rounded-2xl border border-dashed border-gray-300">
+                            <p class="text-sm italic text-gray-500">
+                                "<span set:html={rightContent.quote} />"
+                                <br/><span class="font-bold not-italic block mt-2 text-gray-900 dark:text-white">— {rightContent.author}</span>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+        )}
+
+        {/* VARIATION 4: Prose Layout (Spreadsheets) */}
+        {deepDiveProse && (
+                <section class="mt-20 prose prose-lg dark:prose-invert max-w-none">
+                    <div class="grid md:grid-cols-2 gap-16">
+                        <div>
+                            <h3>The Cost of "Free"</h3>
+                            <p>Excel comes with your computer, so it feels free. But calculate the <strong>hourly rate</strong> of your most experienced safety manager manually checking folders. AutoIn<span class="text-[#1A73BC]">Sync</span> usually pays for itself in the first 48 hours of use.</p>
+                        </div>
+                        <div>
+                            <h3>Audit-Ready in Seconds</h3>
+                            <p>When a GC asks for proof of training, spreadsheet users scramble for hours. AutoIn<span class="text-[#1A73BC]">Sync</span> users send a <strong>Public Audit Link</strong> in five seconds. Which company looks more professional?</p>
+                        </div>
+                    </div>
+                </section>
+        )}
+
+        {/* CTA Section */}
+        {layoutType === 'prose' ? (
+                <div class="mt-24 text-center p-12 bg-[#1A73BC] rounded-3xl text-white">
+                    <h2 class="text-3xl font-bold mb-4 text-white">Ditch the grid today.</h2>
+                    <p class="mb-8 text-blue-100 text-lg">Join 100+ trade contractors who moved from Excel to AutoInSync.</p>
+                    <a href="/pricing/" class="inline-block px-8 py-4 bg-white text-[#1A73BC] rounded-xl font-bold text-lg hover:bg-gray-100 transition-all shadow-lg">
+                        View Pricing & Get Started
+                    </a>
+                </div>
+        ) : (
+                <div class={`mt-24 text-center p-10 lg:p-20 rounded-[3rem] text-white overflow-hidden relative ${name === 'Vanta' ? 'bg-gray-900 dark:bg-black' : 'border-t border-gray-100 dark:border-gray-800 pt-16 text-black dark:text-white'}`}>
+                    {name === 'Vanta' ? (
+                            <div class="relative z-10">
+                                <h2 class="text-3xl md:text-5xl font-bold mb-6">Stop forcing "SaaS" tools <br/>onto your trade business.</h2>
+                                <p class="text-gray-400 mb-10 text-lg max-w-xl mx-auto">Get the compliance automation tool actually built for the work you do every day.</p>
+                                <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                                    <a href="/pricing/" class="px-8 py-4 bg-[#1A73BC] text-white rounded-xl font-bold text-lg hover:bg-blue-600 transition-all">
+                                        View Trade Pricing
+                                    </a>
+                                    <a href="/contact/" class="px-8 py-4 bg-transparent border border-white/20 text-white rounded-xl font-bold text-lg hover:bg-white/10 transition-all">
+                                        Talk to an Expert
+                                    </a>
+                                </div>
+                                {/* Subtle background decoration for Vanta */}
+                                <div class="absolute top-0 right-0 -translate-y-1/2 translate-x-1/2 w-96 h-96 bg-blue-500/20 blur-[120px] rounded-full"></div>
+                            </div>
+                    ) : (
+                            <>
+                                <h2 class="text-3xl font-bold mb-6">Ready to simplify your compliance?</h2>
+                                <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                                    <a href="/pricing/" class="px-8 py-4 bg-[#1A73BC] text-white rounded-xl font-bold text-lg hover:bg-blue-600 transition-all shadow-lg shadow-blue-500/20">
+                                        View Transparent Pricing
+                                    </a>
+                                    <a href="/contact/" class="px-8 py-4 bg-white dark:bg-gray-800 text-gray-900 dark:text-white border border-gray-200 dark:border-gray-700 rounded-xl font-bold text-lg hover:bg-gray-50 dark:hover:bg-gray-700 transition-all">
+                                        Book a Quick Demo
+                                    </a>
+                                </div>
+                            </>
+                    )}
+                </div>
+        )}
+    </main>
+</Layout>

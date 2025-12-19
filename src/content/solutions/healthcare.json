@@ -1,0 +1,9 @@
+{
+  "title": "Healthcare & Medical Teams",
+  "description": "Manage a mix of state-level licenses and critical certifications (BLS, PALS, ACLS) across rotating shifts and departments.",
+  "accent": "text-emerald-700",
+  "icon": "medical",
+  "painPoint": "Managing a mix of state-level licenses (RN, LPN) and critical certifications (BLS, PALS, ACLS) across rotating shifts.",
+  "solution": "Centralize all credentials. Receive advanced warnings on expiring RN licenses or BLS certs, and pull compliance reports by department.",
+  "certs": ["RN/LPN Licenses", "BLS Certification", "PALS/ACLS", "HIPAA Compliance", "CEU Credits"]
+}

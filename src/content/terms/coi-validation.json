@@ -1,0 +1,7 @@
+{
+"title": "COI Validation",
+"category": "Liability",
+"definition": "The process of verifying that a Certificate of Insurance (COI) is authentic, active, and meets the specific coverage requirements of a contract.",
+"details": "Manual validation is prone to error. Automated tracking ensures that a subcontractor's general liability or workers' comp insurance hasn't lapsed before they step on-site.",
+"related": ["Liability", "Workers' Compensation", "Underwriter"]
+}

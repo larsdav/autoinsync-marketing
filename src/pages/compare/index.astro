@@ -1,8 +1,7 @@
 ---
 import Layout from "../../layouts/Layout.astro";
-import PublicHeader from "../../components/layout/PublicHeader.jsx";
-import Footer from "../../components/layout/Footer.astro";
 import ComparisonTable from "../../components/ComparisonTable.astro";
+import Breadcrumbs from "../../components/lib/Breadcrumbs.astro";
 
 const competitors = [
     {
@@ -43,6 +42,12 @@ const competitors = [
         description="See how AutoInSync stacks up against Vanta, Drata, Procore, SafetyCulture, and manual spreadsheets for workforce compliance.">
 
     <main class="max-w-6xl mx-auto px-4 pt-24 pb-12 lg:pt-40 lg:pb-24">
+
+        {/* Standardized Breadcrumbs */}
+        <Breadcrumbs paths={[
+            { label: "Comparisons", href: null, accentClass: "text-gray-500 dark:text-gray-400" }
+        ]} />
+
         {/* Header Section */}
         <div class="text-center mb-16">
             <h1 class="text-4xl md:text-6xl font-extrabold mb-6 tracking-tight">

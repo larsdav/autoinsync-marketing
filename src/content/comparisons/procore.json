@@ -1,0 +1,18 @@
+{
+  "name": "Procore",
+  "accentColor": "text-[#f60]",
+  "theme": "orange",
+  "seoTitle": "AutoInSync vs Procore | Specialized Compliance for Subcontractors",
+  "seoDesc": "Procore is built for project owners and GCs. AutoInSync is built for the specialty trades. See why HVAC, electrical, and roofing teams choose us for workforce tracking.",
+  "heroTitle": "AutoIn<span class='text-[#1A73BC]'>Sync</span> vs <span class='text-[#f60]'>Procore</span>",
+  "heroDesc": "Procore is a great 'Project' tool, but a complex 'Compliance' tool. We focus on the one thing they don't: The Technician.",
+  "layoutType": "simple",
+  "leftContent": {
+    "title": "The 'GC Tax'",
+    "desc": "Procore is designed for General Contractors to manage blueprints and RFIs. Subcontractors often find its compliance modules 'clunky' because they are designed for the office, not the field crew."
+  },
+  "rightContent": {
+    "title": "The Trade Advantage",
+    "desc": "AutoIn<span class='text-[#1A73BC]'>Sync</span> doesn't care about your blueprints. We care that your HVAC lead has a valid EPA 608 card and your foreman's OSHA 30 hasn't expired. We do one thing—**workforce validation**—better than anyone else."
+  }
+}

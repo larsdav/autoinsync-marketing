@@ -1,0 +1,7 @@
+{
+  "title": "Protected Health Information (PHI)",
+  "category": "Healthcare",
+  "definition": "Any information in a medical record that can be used to identify an individual and that was created, used, or disclosed in the course of providing a health care service.",
+  "details": "Under HIPAA, PHI includes names, addresses, SSNs, and even full-face photos. Protecting PHI is the core requirement of medical compliance software.",
+  "related": ["HIPAA", "BAA", "Data Privacy"]
+}

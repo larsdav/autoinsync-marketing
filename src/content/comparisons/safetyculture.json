@@ -1,0 +1,18 @@
+{
+  "name": "SafetyCulture",
+  "accentColor": "text-black dark:text-white",
+  "theme": "blue",
+  "seoTitle": "AutoInSync vs SafetyCulture (iAuditor) | Compliance vs. Inspections",
+  "seoDesc": "SafetyCulture is great for daily checklists. AutoInSync is built for long-term certification tracking and automated audit readiness. Compare now.",
+  "heroTitle": "AutoIn<span class='text-[#1A73BC]'>Sync</span> vs <span class='text-gray-900 dark:text-white'>SafetyCulture</span>",
+  "heroDesc": "SafetyCulture (iAuditor) is a world-class checklist tool. But checklists aren't a compliance strategy. AutoIn<span class='text-[#1A73BC]'>Sync</span> automates the credentials that make those checklists legal.",
+  "layoutType": "testimonial",
+  "leftContent": {
+    "title": "Beyond the 'Daily Check'",
+    "desc": "SafetyCulture is reactive—you fill out a form *after* you get to the site. AutoIn<span class='text-[#1A73BC]'>Sync</span> is proactive—we alert you 90 days before a technician becomes a liability, ensuring they never step on-site without valid credentials."
+  },
+  "rightContent": {
+    "quote": "We loved SafetyCulture for inspections, but tracking 200+ expiration dates in a checklist app was a nightmare. AutoIn<span class='text-[#1A73BC]'>Sync</span> automated the part that was actually keeping me up at night.",
+    "author": "Safety Director, Electrical Services"
+  }
+}

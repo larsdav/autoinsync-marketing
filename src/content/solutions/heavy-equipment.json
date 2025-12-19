@@ -1,0 +1,9 @@
+{
+  "title": "Heavy Equipment Operators",
+  "description": "Track complex operator licenses and ensure daily inspection logs are tied to the right-certified individual automatically.",
+  "accent": "text-amber-800",
+  "icon": "equipment",
+  "painPoint": "Tracking complex operator licenses (like NCCCO) and ensuring daily inspection logs are tied to the right-certified individual.",
+  "solution": "Link operator-specific certifications to your equipment and personnel. Get alerts before a crane operator's license expires.",
+  "certs": ["NCCCO License", "Crane Operator Cert", "Daily Inspection Logs", "Rigging/Signaling", "Heavy Haul Permits"]
+}

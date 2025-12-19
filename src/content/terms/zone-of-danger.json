@@ -1,0 +1,7 @@
+{
+  "title": "Zone of Danger",
+  "category": "Safety",
+  "definition": "The area around a hazard where a technician could be seriously injured or killed if an incident occurs.",
+  "details": "OSHA requires specific training and signage for workers entering these zones (e.g., around cranes or electrical high-voltage areas).",
+  "related": ["Safety", "LOTO", "Fall Protection"]
+}

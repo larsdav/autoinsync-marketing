@@ -1,0 +1,7 @@
+{
+  "title": "Third-Party Risk Management",
+  "category": "Security",
+  "definition": "A form of risk management that focuses on identifying and reducing risks relating to the use of third parties (vendors, partners, etc.).",
+  "details": "AutoInSync helps organizations maintain a centralized sub-processor and vendor list to fulfill TPRM requirements for SOC 2 and GDPR.",
+  "related": ["Sub-processor", "Security Overview", "Audit Trail"]
+}

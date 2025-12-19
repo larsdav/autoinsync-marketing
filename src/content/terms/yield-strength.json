@@ -1,0 +1,7 @@
+{
+  "title": "Yield Strength (Materials)",
+  "category": "Trades",
+  "definition": "The maximum stress that a material can withstand without permanent deformation.",
+  "details": "In structural trades and heavy equipment operation, understanding material yield strength is critical for load calculations and safety compliance.",
+  "related": ["Trades", "OSHA 10", "Safety Culture"]
+}
