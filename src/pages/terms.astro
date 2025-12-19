@@ -1,228 +1,161 @@
 ---
-import Layout from '../layouts/Layout.astro';
+import LegalLayout from '../layouts/LegalLayout.astro';
 
-const lastUpdated = "October 23, 2025";
+const frontmatter = {
+    title: "Terms of Service",
+    description: "Read the AutoInSync Terms of Service to understand the rules and regulations for using our platform.",
+    updatedDate: "October 23, 2025"
+};
+
+// We define these manually so the Layout can generate the TOC
+const headings = [
+    { depth: 2, slug: "1-use-of-services", text: "1. Use of Services" },
+    { depth: 2, slug: "2-subscription-billing", text: "2. Subscription & Billing" },
+    { depth: 2, slug: "3-user-content-data", text: "3. User Content & Data" },
+    { depth: 2, slug: "4-confidentiality-security", text: "4. Confidentiality & Security" },
+    { depth: 2, slug: "5-intellectual-property", text: "5. Intellectual Property" },
+    { depth: 2, slug: "6-limitations-of-liability", text: "6. Limitations of Liability" },
+    { depth: 2, slug: "7-indemnification", text: "7. Indemnification" },
+    { depth: 2, slug: "8-termination", text: "8. Termination" },
+    { depth: 2, slug: "9-governing-law", text: "9. Governing Law" },
+    { depth: 2, slug: "10-changes-to-terms", text: "10. Changes to Terms" },
+    { depth: 2, slug: "11-contact-us", text: "11. Contact Us" },
+];
 ---
 
-<Layout
-        title="Terms of Service"
-        description="Read the AutoInSync Terms of Service to understand the rules and regulations for using our platform."
->
+<LegalLayout frontmatter={frontmatter} headings={headings}>
 
-    <div class="bg-gray-50 dark:bg-gray-900 min-h-screen pt-24 pb-12 sm:pt-32 sm:pb-16">
-        <div class="max-w-4xl mx-auto px-4 sm:px-6">
+    {/* Intro Section */}
+    <section class="mb-8 text-gray-700 dark:text-gray-300 leading-relaxed">
+        <p>
+            Welcome to AutoInSync (“we,” “our,” or “us”). These Terms of Service (“Terms”) govern
+            your access to and use of our software-as-a-service platform, website, and related
+            services (collectively, the “Services”). By accessing or using our Services, you agree
+            to be bound by these Terms and our Privacy Policy.
+        </p>
+    </section>
 
-            <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-xl border border-gray-200 dark:border-gray-700 p-6 sm:p-8 md:p-10">
+    <hr class="my-8 border-gray-200 dark:border-gray-800"/>
 
-                <h1 class="text-3xl sm:text-4xl font-extrabold text-gray-900 dark:text-white mb-6 sm:mb-8 text-center">
-                    Terms of Service
-                </h1>
+    <div class="space-y-12 text-gray-700 dark:text-gray-300 leading-relaxed">
 
-                <section class="mb-6 sm:mb-8 text-gray-700 dark:text-gray-300 leading-relaxed sm:leading-loose text-sm sm:text-base">
-                    <p>
-                        Welcome to AutoInSync (“we,” “our,” or “us”). These Terms of Service (“Terms”) govern
-                        your access to and use of our software-as-a-service platform, website, and related
-                        services (collectively, the “Services”). By accessing or using our Services, you agree
-                        to be bound by these Terms and our Privacy Policy.
-                    </p>
-                    <p class="mt-4 font-medium text-gray-900 dark:text-white">
-                        Last Updated: {lastUpdated}
-                    </p>
-                </section>
+        <section>
+            {/* Added ID to match the headings array */}
+            <h2 id="1-use-of-services" class="text-2xl font-bold text-gray-900 dark:text-white mb-4 scroll-mt-32">
+                1. Use of Services
+            </h2>
+            <ul class="list-disc list-outside ml-5 space-y-2">
+                <li>You agree to use the Services only for lawful purposes and in accordance with these Terms.</li>
+                <li>You are responsible for providing accurate account information (including company details and user information) and keeping it up-to-date.</li>
+                <li>You are responsible for maintaining the confidentiality of your account credentials and for all activities that occur under your account. Notify us immediately of any unauthorized use.</li>
+                <li>Prohibited activities include: reverse engineering, distributing malware, attempting unauthorized access, interfering with service operation, using the service for illegal activities, or violating intellectual property rights.</li>
+            </ul>
+        </section>
 
-                <hr class="my-6 sm:my-8 border-gray-200 dark:border-gray-700"/>
+        <section>
+            <h2 id="2-subscription-billing" class="text-2xl font-bold text-gray-900 dark:text-white mb-4 scroll-mt-32">
+                2. Subscription & Billing
+            </h2>
+            <ul class="list-disc list-outside ml-5 space-y-2">
+                <li>Access to certain features requires a paid subscription. Fees, billing cycles, and payment terms are detailed on our Pricing page or in your specific service agreement.</li>
+                <li>By providing payment information, you authorize us (or our third-party payment processor) to charge the applicable fees.</li>
+                <li>Subscriptions automatically renew unless cancelled before the end of the current billing period. You can manage your subscription in your account settings.</li>
+                <li>Fees are non-refundable, except where required by law or explicitly stated otherwise.</li>
+                <li>We reserve the right to change our pricing or features with reasonable prior notice (e.g., 30 days) via email or within the Service.</li>
+            </ul>
+        </section>
 
-                <div class="space-y-6 sm:space-y-8 text-sm sm:text-base text-gray-700 dark:text-gray-300 leading-relaxed sm:leading-loose">
+        <section>
+            <h2 id="3-user-content-data" class="text-2xl font-bold text-gray-900 dark:text-white mb-4 scroll-mt-32">
+                3. User Content & Data
+            </h2>
+            <ul class="list-disc list-outside ml-5 space-y-2">
+                <li>You retain all ownership rights to the data, information, certifications, and other content you upload or submit to the Services (“User Content”).</li>
+                <li>You grant AutoInSync a limited, non-exclusive, worldwide, royalty-free license to use, reproduce, modify (for formatting), display, and distribute your User Content solely for the purpose of providing, maintaining, and improving the Services.</li>
+                <li>You represent and warrant that you have all necessary rights and permissions to submit User Content and that it does not violate any third-party rights or applicable laws.</li>
+                <li>We are not responsible for the accuracy, legality, or appropriateness of User Content.</li>
+            </ul>
+        </section>
 
-                    <section>
-                        <h2 class="text-xl sm:text-2xl font-bold text-gray-900 dark:text-white mb-3">
-                            1. Use of Services
-                        </h2>
-                        <ul class="list-disc list-outside ml-5 space-y-2">
-                            <li>You agree to use the Services only for lawful purposes and in accordance with
-                                these Terms.
-                            </li>
-                            <li>You are responsible for providing accurate account information (including
-                                company details and user information) and keeping it up-to-date.
-                            </li>
-                            <li>You are responsible for maintaining the confidentiality of your account
-                                credentials and for all activities that occur under your account. Notify us
-                                immediately of any unauthorized use.
-                            </li>
-                            <li>Prohibited activities include: reverse engineering, distributing malware,
-                                attempting unauthorized access, interfering with service operation, using the
-                                service for illegal activities, or violating intellectual property rights.
-                            </li>
-                        </ul>
-                    </section>
+        <section>
+            <h2 id="4-confidentiality-security" class="text-2xl font-bold text-gray-900 dark:text-white mb-4 scroll-mt-32">
+                4. Confidentiality & Security
+            </h2>
+            <ul class="list-disc list-outside ml-5 space-y-2">
+                <li>We treat your User Content as confidential information, subject to our Privacy Policy and applicable laws.</li>
+                <li>We implement industry-standard technical and organizational security measures to protect your data. However, you acknowledge that no system is 100% secure, and we cannot guarantee absolute security.</li>
+            </ul>
+        </section>
 
-                    <section>
-                        <h2 class="text-xl sm:text-2xl font-bold text-gray-900 dark:text-white mb-3">
-                            2. Subscription & Billing
-                        </h2>
-                        <ul class="list-disc list-outside ml-5 space-y-2">
-                            <li>Access to certain features requires a paid subscription. Fees, billing cycles,
-                                and payment terms are detailed on our Pricing page or in your specific service
-                                agreement.
-                            </li>
-                            <li>By providing payment information, you authorize us (or our third-party payment
-                                processor) to charge the applicable fees.
-                            </li>
-                            <li>Subscriptions automatically renew unless cancelled before the end of the current
-                                billing period. You can manage your subscription in your account settings.
-                            </li>
-                            <li>Fees are non-refundable, except where required by law or explicitly stated
-                                otherwise.
-                            </li>
-                            <li>We reserve the right to change our pricing or features with reasonable prior
-                                notice (e.g., 30 days) via email or within the Service.
-                            </li>
-                        </ul>
-                    </section>
+        <section>
+            <h2 id="5-intellectual-property" class="text-2xl font-bold text-gray-900 dark:text-white mb-4 scroll-mt-32">
+                5. Intellectual Property
+            </h2>
+            <p>
+                The Services, including the software, design, text, graphics, and underlying code, are the property of AutoInSync or its licensors and are protected by intellectual property laws. We grant you a limited, non-transferable, revocable license to use the Services according to these Terms.
+            </p>
+        </section>
 
-                    <section>
-                        <h2 class="text-xl sm:text-2xl font-bold text-gray-900 dark:text-white mb-3">
-                            3. User Content & Data
-                        </h2>
-                        <ul class="list-disc list-outside ml-5 space-y-2">
-                            <li>You retain all ownership rights to the data, information, certifications, and
-                                other content you upload or submit to the Services (“User Content”).
-                            </li>
-                            <li>You grant AutoInSync a limited, non-exclusive, worldwide, royalty-free license
-                                to use, reproduce, modify (for formatting), display, and distribute your User
-                                Content solely for the purpose of providing, maintaining, and improving the
-                                Services.
-                            </li>
-                            <li>You represent and warrant that you have all necessary rights and permissions to
-                                submit User Content and that it does not violate any third-party rights or
-                                applicable laws.
-                            </li>
-                            <li>We are not responsible for the accuracy, legality, or appropriateness of User
-                                Content.
-                            </li>
-                        </ul>
-                    </section>
-
-                    <section>
-                        <h2 class="text-xl sm:text-2xl font-bold text-gray-900 dark:text-white mb-3">
-                            4. Confidentiality & Security
-                        </h2>
-                        <ul class="list-disc list-outside ml-5 space-y-2">
-                            <li>We treat your User Content as confidential information, subject to our Privacy
-                                Policy and applicable laws.
-                            </li>
-                            <li>We implement industry-standard technical and organizational security measures to
-                                protect your data. However, you acknowledge that no system is 100% secure, and
-                                we cannot guarantee absolute security.
-                            </li>
-                        </ul>
-                    </section>
-
-                    <section>
-                        <h2 class="text-xl sm:text-2xl font-bold text-gray-900 dark:text-white mb-3">
-                            5. Intellectual Property
-                        </h2>
-                        <p>
-                            The Services, including the software, design, text, graphics, and underlying code,
-                            are the property of AutoInSync or its licensors and are protected by intellectual
-                            property laws. We grant you a limited, non-transferable, revocable license to use
-                            the Services according to these Terms.
-                        </p>
-                    </section>
-
-                    <section>
-                        <h2 class="text-xl sm:text-2xl font-bold text-gray-900 dark:text-white mb-3">
-                            6. Limitations of Liability
-                        </h2>
-                        <p class="uppercase text-sm leading-relaxed">
-                            TO THE FULLEST EXTENT PERMITTED BY LAW, AUTOINSYNC AND ITS AFFILIATES, OFFICERS,
-                            EMPLOYEES, AGENTS, SUPPLIERS, OR LICENSORS SHALL NOT BE LIABLE FOR ANY INDIRECT,
-                            INCIDENTAL, SPECIAL, CONSEQUENTIAL, OR PUNITIVE DAMAGES, OR ANY LOSS OF PROFITS OR
-                            REVENUES, WHETHER INCURRED DIRECTLY OR INDIRECTLY, OR ANY LOSS OF DATA, USE,
-                            GOODWILL, OR OTHER INTANGIBLE LOSSES, RESULTING FROM (A) YOUR ACCESS TO OR USE OF OR
-                            INABILITY TO ACCESS OR USE THE SERVICES; (B) ANY CONDUCT OR CONTENT OF ANY THIRD
-                            PARTY ON THE SERVICES; OR (C) UNAUTHORIZED ACCESS, USE, OR ALTERATION OF YOUR
-                            TRANSMISSIONS OR CONTENT. IN NO EVENT SHALL AUTOINSYNC'S AGGREGATE LIABILITY EXCEED
-                            THE GREATER OF ONE HUNDRED U.S. DOLLARS (USD $100.00) OR THE AMOUNT YOU PAID
-                            AUTOINSYNC, IF ANY, IN THE PAST SIX MONTHS FOR THE SERVICES GIVING RISE TO THE
-                            CLAIM.
-                        </p>
-                    </section>
-
-                    <section>
-                        <h2 class="text-xl sm:text-2xl font-bold text-gray-900 dark:text-white mb-3">
-                            7. Indemnification
-                        </h2>
-                        <p>
-                            You agree to defend, indemnify, and hold harmless AutoInSync and its affiliates,
-                            officers, directors, employees, and agents from and against any claims, liabilities,
-                            damages, losses, and expenses, including reasonable attorney's fees, arising out of
-                            or in any way connected with your access to or use of the Services, your User
-                            Content, or your violation of these Terms.
-                        </p>
-                    </section>
-
-                    <section>
-                        <h2 class="text-xl sm:text-2xl font-bold text-gray-900 dark:text-white mb-3">
-                            8. Termination
-                        </h2>
-                        <ul class="list-disc list-outside ml-5 space-y-2">
-                            <li>You may stop using the Services and terminate your account at any time through
-                                your account settings or by contacting us.
-                            </li>
-                            <li>We may suspend or terminate your access to the Services, with or without notice,
-                                for any reason, including violation of these Terms or inactivity.
-                            </li>
-                            <li>Upon termination, your right to use the Services ceases immediately. We may
-                                delete your account and User Content according to our data retention policies,
-                                subject to legal requirements. Provisions intended to survive termination (like
-                                Limitations of Liability, Indemnification, Governing Law) shall remain in
-                                effect.
-                            </li>
-                        </ul>
-                    </section>
-
-                    <section>
-                        <h2 class="text-xl sm:text-2xl font-bold text-gray-900 dark:text-white mb-3">
-                            9. Governing Law
-                        </h2>
-                        <p>
-                            These Terms shall be governed by and construed in accordance with the laws of the
-                            State of [Your State], USA, without regard to its conflict of law
-                            principles. Any legal action or proceeding arising under these Terms will be brought
-                            exclusively in the federal or state courts located in [Your County/City], and the parties irrevocably consent to the personal
-                            jurisdiction and venue therein.
-                        </p>
-                    </section>
-
-                    <section>
-                        <h2 class="text-xl sm:text-2xl font-bold text-gray-900 dark:text-white mb-3">
-                            10. Changes to Terms
-                        </h2>
-                        <p>
-                            We reserve the right to modify these Terms at any time. We will provide notice of
-                            material changes (e.g., via email or a notification within the Service). By
-                            continuing to use the Services after changes become effective, you agree to be bound
-                            by the revised Terms. If you do not agree to the new terms, you must stop using the
-                            Services.
-                        </p>
-                    </section>
-
-                    <section>
-                        <h2 class="text-xl sm:text-2xl font-bold text-gray-900 dark:text-white mb-3">
-                            11. Contact Us
-                        </h2>
-                        <p>
-                            If you have any questions about these Terms of Service, please contact us at:
-                            <a href="mailto:support@autoinsync.com" class="text-blue-600 dark:text-blue-400 hover:underline ml-1 font-semibold">
-                                support@autoinsync.com
-                            </a>.
-                        </p>
-                    </section>
-
-                </div>
+        <section>
+            <h2 id="6-limitations-of-liability" class="text-2xl font-bold text-gray-900 dark:text-white mb-4 scroll-mt-32">
+                6. Limitations of Liability
+            </h2>
+            <div class="bg-gray-100 dark:bg-gray-800 p-6 rounded-lg border border-gray-200 dark:border-gray-700">
+                <p class="uppercase text-sm leading-relaxed font-medium text-gray-600 dark:text-gray-400">
+                    TO THE FULLEST EXTENT PERMITTED BY LAW, AUTOINSYNC AND ITS AFFILIATES, OFFICERS, EMPLOYEES, AGENTS, SUPPLIERS, OR LICENSORS SHALL NOT BE LIABLE FOR ANY INDIRECT, INCIDENTAL, SPECIAL, CONSEQUENTIAL, OR PUNITIVE DAMAGES, OR ANY LOSS OF PROFITS OR REVENUES, WHETHER INCURRED DIRECTLY OR INDIRECTLY, OR ANY LOSS OF DATA, USE, GOODWILL, OR OTHER INTANGIBLE LOSSES, RESULTING FROM (A) YOUR ACCESS TO OR USE OF OR INABILITY TO ACCESS OR USE THE SERVICES; (B) ANY CONDUCT OR CONTENT OF ANY THIRD PARTY ON THE SERVICES; OR (C) UNAUTHORIZED ACCESS, USE, OR ALTERATION OF YOUR TRANSMISSIONS OR CONTENT. IN NO EVENT SHALL AUTOINSYNC'S AGGREGATE LIABILITY EXCEED THE GREATER OF ONE HUNDRED U.S. DOLLARS (USD $100.00) OR THE AMOUNT YOU PAID AUTOINSYNC, IF ANY, IN THE PAST SIX MONTHS FOR THE SERVICES GIVING RISE TO THE CLAIM.
+                </p>
             </div>
-        </div>
-    </div>
+        </section>
 
-</Layout>
+        <section>
+            <h2 id="7-indemnification" class="text-2xl font-bold text-gray-900 dark:text-white mb-4 scroll-mt-32">
+                7. Indemnification
+            </h2>
+            <p>
+                You agree to defend, indemnify, and hold harmless AutoInSync and its affiliates, officers, directors, employees, and agents from and against any claims, liabilities, damages, losses, and expenses, including reasonable attorney's fees, arising out of or in any way connected with your access to or use of the Services, your User Content, or your violation of these Terms.
+            </p>
+        </section>
+
+        <section>
+            <h2 id="8-termination" class="text-2xl font-bold text-gray-900 dark:text-white mb-4 scroll-mt-32">
+                8. Termination
+            </h2>
+            <ul class="list-disc list-outside ml-5 space-y-2">
+                <li>You may stop using the Services and terminate your account at any time through your account settings or by contacting us.</li>
+                <li>We may suspend or terminate your access to the Services, with or without notice, for any reason, including violation of these Terms or inactivity.</li>
+                <li>Upon termination, your right to use the Services ceases immediately. We may delete your account and User Content according to our data retention policies, subject to legal requirements. Provisions intended to survive termination (like Limitations of Liability, Indemnification, Governing Law) shall remain in effect.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2 id="9-governing-law" class="text-2xl font-bold text-gray-900 dark:text-white mb-4 scroll-mt-32">
+                9. Governing Law
+            </h2>
+            <p>
+                These Terms shall be governed by and construed in accordance with the laws of the State of [Your State], USA, without regard to its conflict of law principles. Any legal action or proceeding arising under these Terms will be brought exclusively in the federal or state courts located in [Your County/City], and the parties irrevocably consent to the personal jurisdiction and venue therein.
+            </p>
+        </section>
+
+        <section>
+            <h2 id="10-changes-to-terms" class="text-2xl font-bold text-gray-900 dark:text-white mb-4 scroll-mt-32">
+                10. Changes to Terms
+            </h2>
+            <p>
+                We reserve the right to modify these Terms at any time. We will provide notice of material changes (e.g., via email or a notification within the Service). By continuing to use the Services after changes become effective, you agree to be bound by the revised Terms. If you do not agree to the new terms, you must stop using the Services.
+            </p>
+        </section>
+
+        <section>
+            <h2 id="11-contact-us" class="text-2xl font-bold text-gray-900 dark:text-white mb-4 scroll-mt-32">
+                11. Contact Us
+            </h2>
+            <p>
+                If you have any questions about these Terms of Service, please contact us at:
+                <a href="mailto:support@autoinsync.com" class="text-blue-600 dark:text-blue-400 hover:underline ml-1 font-semibold">
+                    support@autoinsync.com
+                </a>.
+            </p>
+        </section>
+
+    </div>
+</LegalLayout>

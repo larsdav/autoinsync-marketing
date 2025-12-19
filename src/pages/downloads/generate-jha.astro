@@ -1,0 +1,160 @@
+---
+// src/pages/downloads/generate-jha.astro
+// This page is designed to be "Printed to PDF" to create your downloadable asset.
+---
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Job Hazard Analysis Form</title>
+    <style>
+        @page {
+            size: letter;
+            margin: 0.5in;
+        }
+        body {
+            font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            color: #111827;
+            -webkit-print-color-adjust: exact;
+            print-color-adjust: exact;
+        }
+        .print-container {
+            max-width: 8.5in;
+            margin: 0 auto;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        th, td {
+            border: 1px solid #000;
+            padding: 8px;
+            text-align: left;
+            vertical-align: top;
+        }
+        .no-print {
+            @media print {
+                display: none;
+            }
+        }
+    </style>
+    <script>
+        // Automatically prompt to print when page loads
+        window.onload = () => {
+            setTimeout(() => {
+                window.print();
+            }, 500);
+        }
+    </script>
+</head>
+<body class="bg-gray-100 print:bg-white p-10 print:p-0">
+
+<div class="no-print fixed top-5 right-5 z-50">
+    <button onclick="window.print()" class="bg-blue-600 text-white font-bold py-2 px-4 rounded shadow hover:bg-blue-700">
+        Download / Print to PDF
+    </button>
+</div>
+
+<div class="print-container bg-white shadow-lg print:shadow-none p-8 print:p-0">
+
+    <div class="flex justify-between items-end border-b-2 border-black pb-4 mb-6">
+        <div>
+            <h1 class="text-3xl font-black uppercase tracking-tight">Job Hazard Analysis</h1>
+            <p class="text-sm text-gray-600 mt-1">Review hazards daily before work begins.</p>
+        </div>
+        <div class="text-right">
+            <div class="text-xs text-gray-400 mb-1">Provided by AutoInSync.com</div>
+            <div class="border border-black px-4 py-2 font-bold text-lg">
+                DATE: __________________
+            </div>
+        </div>
+    </div>
+
+    <div class="grid grid-cols-2 gap-x-8 gap-y-4 mb-6 text-sm">
+        <div>
+            <label class="font-bold block uppercase text-xs text-gray-500 mb-1">Job Name / Number</label>
+            <div class="border-b border-black h-8"></div>
+        </div>
+        <div>
+            <label class="font-bold block uppercase text-xs text-gray-500 mb-1">Location / Specific Area</label>
+            <div class="border-b border-black h-8"></div>
+        </div>
+        <div>
+            <label class="font-bold block uppercase text-xs text-gray-500 mb-1">Foreman / Supervisor</label>
+            <div class="border-b border-black h-8"></div>
+        </div>
+        <div>
+            <label class="font-bold block uppercase text-xs text-gray-500 mb-1">Analysis Completed By</label>
+            <div class="border-b border-black h-8"></div>
+        </div>
+    </div>
+
+    <div class="border border-black p-4 mb-6">
+        <h3 class="font-bold uppercase text-xs mb-3 border-b border-black inline-block pb-1">Required PPE (Check all that apply)</h3>
+        <div class="grid grid-cols-4 gap-2 text-xs font-medium">
+            <label class="flex items-center gap-2"><div class="w-4 h-4 border border-black"></div> Hard Hat</label>
+            <label class="flex items-center gap-2"><div class="w-4 h-4 border border-black"></div> Safety Glasses</label>
+            <label class="flex items-center gap-2"><div class="w-4 h-4 border border-black"></div> High-Vis Vest</label>
+            <label class="flex items-center gap-2"><div class="w-4 h-4 border border-black"></div> Work Gloves</label>
+
+            <label class="flex items-center gap-2"><div class="w-4 h-4 border border-black"></div> Steel Toe Boots</label>
+            <label class="flex items-center gap-2"><div class="w-4 h-4 border border-black"></div> Hearing Protection</label>
+            <label class="flex items-center gap-2"><div class="w-4 h-4 border border-black"></div> Face Shield</label>
+            <label class="flex items-center gap-2"><div class="w-4 h-4 border border-black"></div> Respirator</label>
+
+            <label class="flex items-center gap-2"><div class="w-4 h-4 border border-black"></div> Fall Protection</label>
+            <label class="flex items-center gap-2"><div class="w-4 h-4 border border-black"></div> Lockout / Tagout</label>
+            <label class="flex items-center gap-2"><div class="w-4 h-4 border border-black"></div> Fire Extinguisher</label>
+            <label class="flex items-center gap-2"><div class="w-4 h-4 border border-black"></div> Other: _______</label>
+        </div>
+    </div>
+
+    <table class="mb-6 text-sm">
+        <thead>
+        <tr class="bg-gray-200">
+            <th class="w-1/4">Sequence of Job Steps</th>
+            <th class="w-1/3">Potential Hazards</th>
+            <th class="w-1/3">Control Measures (Safety Actions)</th>
+        </tr>
+        </thead>
+        <tbody>
+        {[1,2,3,4,5,6,7,8].map(() => (
+                <tr class="h-16">
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                </tr>
+        ))}
+        </tbody>
+    </table>
+
+    <div class="border border-black p-4">
+        <h3 class="font-bold uppercase text-xs mb-3">Crew Sign-Off</h3>
+        <p class="text-xs text-gray-600 mb-4">By signing below, I acknowledge that I have reviewed the hazards and understand the controls required for this task.</p>
+
+        <div class="grid grid-cols-2 gap-x-8 gap-y-6">
+            {[1,2,3,4,5,6].map(() => (
+                    <div class="flex items-end gap-2">
+                        <div class="flex-1">
+                            <div class="border-b border-black h-6"></div>
+                            <label class="text-[10px] text-gray-500 uppercase">Print Name</label>
+                        </div>
+                        <div class="flex-1">
+                            <div class="border-b border-black h-6"></div>
+                            <label class="text-[10px] text-gray-500 uppercase">Signature</label>
+                        </div>
+                    </div>
+            ))}
+        </div>
+    </div>
+
+    <div class="mt-8 text-center">
+        <p class="text-[10px] text-gray-400 uppercase tracking-widest">
+            Save time. Do this on your phone with AutoInSync.com
+        </p>
+    </div>
+
+</div>
+</body>
+</html>

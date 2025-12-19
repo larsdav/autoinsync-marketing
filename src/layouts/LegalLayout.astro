@@ -1,0 +1,92 @@
+---
+import Layout from './Layout.astro'; // Your main site layout
+
+// 1. Get props from the Markdown file
+const { frontmatter, headings } = Astro.props;
+
+// 2. Filter headings (we usually only want H2 and H3 in the TOC)
+const tocHeadings = headings.filter(h => h.depth === 2 || h.depth === 3);
+---
+
+<Layout title={frontmatter.title} description={frontmatter.description}>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-20">
+
+        {/* Page Header */}
+        <div class="mb-12 border-b border-gray-200 dark:border-gray-800 pb-8">
+            <h1 class="text-4xl font-extrabold tracking-tight text-gray-900 dark:text-white sm:text-5xl mb-4">
+                {frontmatter.title}
+            </h1>
+            <p class="text-xl text-gray-500 dark:text-gray-400">
+                Last updated: {frontmatter.updatedDate}
+            </p>
+        </div>
+
+        <div class="lg:grid lg:grid-cols-12 lg:gap-12">
+
+            {/* --- STICKY SIDEBAR (TOC) --- */}
+            <aside class="hidden lg:block lg:col-span-3">
+                <nav class="sticky top-32 overflow-y-auto max-h-[calc(100vh-10rem)] pr-4">
+                    <h2 class="uppercase tracking-wider text-xs font-bold text-gray-400 mb-4">
+                        On this page
+                    </h2>
+                    <ul class="space-y-1">
+                        {tocHeadings.map((heading) => (
+                                <li>
+                                    <a
+                                            href={`#${heading.slug}`}
+                                            class={`
+                    toc-link block py-2 pl-4 text-sm border-l-2 transition-colors duration-200
+                    ${heading.depth === 3 ? 'ml-4' : ''}
+                    border-transparent text-gray-500 hover:text-gray-900 hover:border-gray-300
+                    dark:text-gray-400 dark:hover:text-white dark:hover:border-gray-600
+                  `}
+                                    >
+                                        {heading.text}
+                                    </a>
+                                </li>
+                        ))}
+                    </ul>
+                </nav>
+            </aside>
+
+            {/* --- MAIN CONTENT --- */}
+            <main class="lg:col-span-9 prose prose-lg dark:prose-invert max-w-none">
+                <slot />
+            </main>
+
+        </div>
+    </div>
+</Layout>
+
+<script>
+    // 3. The "Spy" Logic
+    // This watches the headings in the content and updates the sidebar automatically
+
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+                // Remove active class from all links
+                document.querySelectorAll('.toc-link').forEach((link) => {
+                    link.classList.remove('border-blue-600', 'text-blue-600', 'font-medium');
+                    link.classList.add('border-transparent', 'text-gray-500');
+                });
+
+                // Add active class to the current link
+                const id = entry.target.getAttribute('id');
+                const activeLink = document.querySelector(`.toc-link[href="#${id}"]`);
+
+                if (activeLink) {
+                    activeLink.classList.remove('border-transparent', 'text-gray-500');
+                    activeLink.classList.add('border-blue-600', 'text-blue-600', 'font-medium'); // Change 'blue' to your brand color
+                }
+            }
+        });
+    }, {
+        rootMargin: '-100px 0px -66% 0px' // Triggers when the heading is near the top of the screen
+    });
+
+    // Track all H2 and H3s in the main content
+    document.querySelectorAll('main h2, main h3').forEach((heading) => {
+        observer.observe(heading);
+    });
+</script>

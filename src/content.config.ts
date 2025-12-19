@@ -93,4 +93,20 @@ const states = defineCollection({
     }),
 });
 
-export const collections = { blog, solutions, terms, comparisons, states };
+const templates = defineCollection({
+    type: 'content', // We want Markdown support for the SEO text
+    schema: z.object({
+        title: z.string(),
+        description: z.string(),
+        downloadUrl: z.string(), // Path to the file in /public
+        fileType: z.enum(['PDF', 'Excel', 'Word']),
+        category: z.string(), // e.g., "Safety", "HR", "Operations"
+        icon: z.string().optional(), // SVG string or icon name
+        stats: z.object({
+            downloads: z.string(),
+            rating: z.string()
+        }).optional()
+    })
+});
+
+export const collections = { blog, solutions, terms, comparisons, states, templates };

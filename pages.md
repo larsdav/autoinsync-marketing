@@ -3,11 +3,6 @@ In the compliance world, no one wants to be the "first" customer. They want to s
 Path: src/pages/customers.astro
 Feature: Include logos of trade associations or partner companies. Even if you only have three quotes, dedicate a page to them with "Proof of Results" (e.g., "Reduced audit prep time by 80%").
 
-5. Automated "Social Open Graph" Images
-When you share a blog post on LinkedIn, you want a beautiful, branded image to appear automatically.
-Tool: Use Astro OG Canvas or a dynamic helper.
-Why: High-quality OG images increase click-through rates from social media by up to 40%.
-
 7. Global Search (Command Palette)
 For a 3,000-word "Ultimate Guide" and dozens of comparison pages, users need to find things fast.
 Tool: Integrate Pagefind (static search for Astro).
@@ -41,13 +36,3 @@ highly specific landing pages programmatically:
 /solutions/electrical/california
 /solutions/electrical/texas
 /solutions/hvac/florida
-
-5. The "Sticky" TOC (Table of Contents)
-For your Terms of Service, Privacy Policy, and Security pages, the content is long and dense.
-Add a "Sticky" sidebar on the left that highlights which section they are reading. This is a subtle UX touch that makes you look like a serious enterprise company (like Stripe or Twilio).
-
-2. Dynamic Open Graph (Social) Images
-When a user shares yur link on LinkedIn or Slack, it currently shows your generic logo. It should show a card that says: "Wisconsin Electrical Compliance" generated on the fly. This increases click-through rates by ~40%.
-How: You don't need to open Photoshop 50 times. You can use satori (by Vercel) inside an Astro endpoint to generate these images programmatically using the same data you used for the pages.
-The End Result:
-/solutions/electrical/wisconsin.png -> Generates an image with the WI map and "Electrical" text.
