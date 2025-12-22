@@ -163,7 +163,7 @@ const PublicHeader = ({currentPath = '/', logo}) => {
                 className={`md:hidden absolute top-full left-0 w-full bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 shadow-2xl transition-all duration-300 ease-in-out transform origin-top ${
                     isMobileMenuOpen ? 'opacity-100 scale-y-100 visible' : 'opacity-0 scale-y-0 invisible'
                 }`}>
-                <nav className="flex flex-col space-y-1 px-4 py-6 max-h-[70vh] overflow-y-auto">
+                <nav className="flex flex-col space-y-1 px-4 py-6 max-h-[85vh] overflow-y-auto">
                     <div>
                         <button onClick={() => setIsMobileSolutionsOpen(!isMobileSolutionsOpen)}
                                 className="flex items-center justify-between w-full px-4 py-3 text-lg font-bold text-slate-800 dark:text-slate-100">
@@ -184,12 +184,27 @@ const PublicHeader = ({currentPath = '/', logo}) => {
                             ))}
                         </div>
                     </div>
-                    {/* ... Rest of Nav Links ... */}
+
+                    {/* Standard Links */}
                     {navLinks.map(({label, to}) => (
                         <a key={to} href={to}
                            className={`block px-4 py-3 rounded-xl text-lg font-bold transition-colors duration-200 ${isActive(to) ? 'bg-blue-50 text-[#1A73BC] dark:bg-blue-900/30' : 'text-slate-800 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800'}`}
                            onClick={() => setIsMobileMenuOpen(false)}>{label}</a>
                     ))}
+
+                    {/* Mobile Login Actions */}
+                    <div className="mt-4 pt-4 border-t border-slate-100 dark:border-slate-800 flex flex-col gap-3">
+                        <a href={LOGIN_URL}
+                           className="w-full text-center py-2.5 text-base font-bold text-slate-700 dark:text-slate-300 hover:text-[#1A73BC] transition-colors"
+                           onClick={() => setIsMobileMenuOpen(false)}>
+                            Log in
+                        </a>
+                        <a href={REGISTER_URL} onClick={() => setIsMobileMenuOpen(false)}>
+                            <Button variant="primary" size="lg" className="w-full justify-center font-bold shadow-blue-500/20 shadow-lg">
+                                Get Started
+                            </Button>
+                        </a>
+                    </div>
                 </nav>
             </div>
         </header>

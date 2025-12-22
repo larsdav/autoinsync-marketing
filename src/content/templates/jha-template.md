@@ -7,7 +7,7 @@ category: "Safety"
 stats:
   downloads: "5k+"
   rating: "4.9/5"
----
+---n
 
 ## Why you need a JHA Log
 A Job Hazard Analysis (JHA) is critical for identifying potential risks before a specific task begins. It focuses on the relationship between the worker, the task, the tools, and the work environment.
