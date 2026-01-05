@@ -1,182 +1,178 @@
 import { useState } from 'preact/hooks';
+import {icons} from './lib/icons.jsx';
 
-import Button from './ui/Button.jsx';
+const PricingCalculator = () => {
+    const [isAnnual, setIsAnnual] = useState(true);
+    const [teamSize, setTeamSize] = useState(5);
 
-// Inline Icons to avoid dependency issues on the public site
-const CheckIcon = () => (
-    <svg className="w-5 h-5 text-[#1A73BC]" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor">
-        <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
-    </svg>
-);
-
-const tiers = [
-    {
-        name: 'Starter',
-        id: 'free',
-        priceMonthly: 0,
-        unit: 'for 1 user',
-        description: 'Perfect for individual technicians or freelancers.',
-        features: [
-            '1 user included',
-            'Track up to 2 unique cert types',
-            'Automated Expiration Alerts',
-            'Mobile Photo Proof Upload',
-        ],
-        isFeatured: false,
-    },
-    {
-        name: 'Team',
-        id: 'team',
-        priceMonthly: 10,
-        unit: 'per user', // We will dynamically update this text
-        description: 'Core compliance tracking for your entire team.',
-        features: [
-            'Unlimited Certifications',
-            'Unlimited Unique Cert Types',
-            'Centralized Employee Records',
-            'Admin Compliance Dashboard',
-            'Audit-Ready CSV Reports',
-            'Email Notifications',
-        ],
-        isFeatured: true,
-    },
-];
-
-export default function PricingCalculator() {
-    const [isAnnual, setIsAnnual] = useState(false);
-    const [userQuantity, setUserQuantity] = useState(5); // Default to 5 for demo
-
-    // Calculate dynamic costs
-    const calculatePrice = (tier) => {
-        if (tier.priceMonthly === 0) return 0;
-
-        let basePrice = tier.priceMonthly;
-        // Annual discount (e.g. 2 months free = 10x monthly price / 12)
-        // Or simple math: $10/mo vs $100/yr
-        if (isAnnual) {
-            // Show the "Monthly equivalent" price for annual billing?
-            // Or the total annual cost? Let's stick to "Per User / Mo" display
-            // Usually Annual is ~17% cheaper ($10 -> $8.33)
-            return (basePrice * 0.83).toFixed(2);
+    const plans = [
+        {
+            id: 'solo-starter',
+            name: 'Solo Starter',
+            description: 'Essentials for technicians just starting out.',
+            price: 0,
+            certs: 'Up to 2 Certs',
+            users: '1 User',
+            icon: icons.user,
+            features: [
+                'Track 2 unique cert types',
+                'Automatic expiration alerts',
+            ],
+            cta: 'Get Started Free',
+            highlight: false
+        },
+        {
+            id: 'solo-pro',
+            name: 'Solo Pro',
+            description: 'For career pros tracking multiple credentials.',
+            price: isAnnual ? 8 : 10,
+            certs: 'Unlimited Certs',
+            users: '1 User',
+            icon: icons.certificate,
+            features: [
+                'Unlimited certifications',
+                'Unlimited unique cert types',
+                'High-res document storage'
+            ],
+            cta: 'Go Pro',
+            highlight: true
+        },
+        {
+            id: 'organization',
+            name: 'Organization',
+            description: 'Full team compliance at any scale.',
+            price: isAnnual
+                ? 19 + (teamSize * 4)
+                : 25 + (teamSize * 5),
+            certs: 'Unlimited Certs',
+            users: `${teamSize} Users`,
+            icon: icons.users,
+            features: [
+                'Centralized admin dashboard',
+                'Group management & filters',
+                'Bulk employee imports',
+                'Audit-ready CSV reports',
+            ],
+            cta: 'Scale Your Team',
+            highlight: false
         }
-        return basePrice;
-    };
-
-    const calculateTotal = () => {
-        // Simple calculator for the user
-        const pricePerUser = isAnnual ? 100 : 10; // $100/yr or $10/mo
-        return (pricePerUser * userQuantity).toLocaleString();
-    };
+    ];
 
     return (
-        <div className="w-full">
+        <div className="py-12">
+            {/* Billing Cycle Toggle */}
+            <div className="flex justify-center items-center space-x-4 mb-12">
+                <span className={`text-sm font-medium ${!isAnnual ? 'text-gray-900 dark:text-white' : 'text-gray-500'}`}>Monthly</span>
+                <button
+                    onClick={() => setIsAnnual(!isAnnual)}
+                    className="relative inline-flex h-6 w-11 flex-shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none bg-[#1A73BC]"
+                    aria-checked={isAnnual}
+                >
+          <span
+              className={`pointer-events-none inline-block h-5 w-5 transform rounded-full bg-white shadow ring-0 transition duration-200 ease-in-out ${isAnnual ? 'translate-x-5' : 'translate-x-0'}`}
+          />
+                </button>
+                <span className={`text-sm font-medium ${isAnnual ? 'text-gray-900 dark:text-white' : 'text-gray-500'}`}>
+          Yearly <span className="text-green-600 font-bold ml-1">Save ~20%</span>
+        </span>
+            </div>
 
-            {/* 1. CONTROLS AREA */}
-            <div className="text-center max-w-xl mx-auto mb-12 space-y-8">
-
-                {/* Billing Toggle */}
-                <div className="flex justify-center items-center gap-4">
-                    <span className={`text-sm font-semibold ${!isAnnual ? 'text-[#1A73BC]' : 'text-gray-500'}`}>
-                        Monthly
-                    </span>
-                    <button
-                        onClick={() => setIsAnnual(!isAnnual)}
-                        className={`relative inline-flex h-6 w-11 items-center rounded-full transition-colors focus:outline-none focus:ring-2 focus:ring-[#1A73BC] focus:ring-offset-2 ${isAnnual ? 'bg-[#1A73BC]' : 'bg-gray-200'}`}
+            {/* Plan Grid */}
+            <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 items-start">
+                {plans.map((plan) => (
+                    <div
+                        key={plan.id}
+                        className={`relative flex flex-col p-8 bg-white dark:bg-gray-800 rounded-2xl shadow-xl border-2 transition-all duration-300 hover:shadow-2xl ${
+                            plan.highlight ? 'border-[#1A73BC] ring-4 ring-blue-500/10 scale-105 z-10' : 'border-transparent'
+                        }`}
                     >
-                        <span className={`inline-block h-4 w-4 transform rounded-full bg-white transition-transform ${isAnnual ? 'translate-x-6' : 'translate-x-1'}`} />
-                    </button>
-                    <span className={`text-sm font-semibold ${isAnnual ? 'text-[#1A73BC]' : 'text-gray-500'}`}>
-                        Annually <span className="text-green-600 text-xs ml-1">(Save 17%)</span>
-                    </span>
-                </div>
+                        {plan.highlight && (
+                            <span className="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-[#1A73BC] text-white text-xs font-bold px-4 py-1 rounded-full uppercase tracking-wider">
+                Popular
+              </span>
+                        )}
 
-                {/* Team Size Slider (Calculator) */}
-                <div className="bg-blue-50 dark:bg-gray-800 p-6 rounded-xl border border-blue-100 dark:border-gray-700">
-                    <label htmlFor="seats" className="block text-sm font-bold text-gray-700 dark:text-gray-200 mb-2">
-                        Estimate your cost: <span className="text-[#1A73BC] text-lg">{userQuantity} Users</span>
-                    </label>
-                    <input
-                        type="range"
-                        id="seats"
-                        min="1"
-                        max="50"
-                        value={userQuantity}
-                        onChange={(e) => setUserQuantity(parseInt(e.target.value))}
-                        className="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer accent-[#1A73BC]"
-                    />
-                    <div className="mt-4 text-sm text-gray-500 dark:text-gray-400">
-                        Total estimate: <span className="font-bold text-gray-900 dark:text-white">${calculateTotal()}</span> / {isAnnual ? 'year' : 'month'}
-                    </div>
-                </div>
-            </div>
-
-            {/* 2. CARDS GRID */}
-            <div className="grid md:grid-cols-2 gap-8 max-w-5xl mx-auto items-start">
-                {tiers.map((tier) => {
-                    const isFree = tier.id === 'free';
-                    // Generate Deep Link to App Signup
-                    // e.g. https://app.autoinsync.com/signup?plan=team&seats=5&interval=year
-                    const signupUrl = `https://app.autoinsync.com/signup?plan=${tier.id}&seats=${isFree ? 1 : userQuantity}&interval=${isAnnual ? 'year' : 'month'}`;
-
-                    return (
-                        <div
-                            key={tier.id}
-                            className={`
-                                relative rounded-2xl p-8 bg-white dark:bg-gray-800 transition-all duration-300
-                                ${tier.isFeatured
-                                ? 'ring-4 ring-[#1A73BC] shadow-2xl shadow-blue-900/10 scale-100 md:scale-105 z-10'
-                                : 'border border-gray-200 dark:border-gray-700 shadow-lg hover:shadow-xl'
-                            }
-                            `}
-                        >
-                            {tier.isFeatured && (
-                                <div className="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-[#1A73BC] text-white text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">
-                                    Most Popular
-                                </div>
-                            )}
-
-                            <h3 className="text-xl font-bold text-gray-900 dark:text-white">{tier.name}</h3>
-                            <p className="mt-2 text-gray-500 dark:text-gray-400 text-sm h-10">{tier.description}</p>
-
-                            <div className="my-6">
-                                <span className="text-4xl font-extrabold text-gray-900 dark:text-white">
-                                    ${calculatePrice(tier)}
-                                </span>
-                                {tier.priceMonthly > 0 && (
-                                    <span className="text-gray-500 dark:text-gray-400 font-medium">
-                                        /user/mo
-                                    </span>
-                                )}
+                        <div className="flex items-center justify-between mb-4">
+                            <div className="p-3 bg-blue-50 dark:bg-gray-700 rounded-lg text-[#1A73BC]">
+                                {plan.icon}
                             </div>
-
-                            {/* Action Button */}
-                            <a href={signupUrl}>
-                                <Button
-                                    variant={tier.isFeatured ? 'primary' : 'outline'}
-                                    className="w-full"
-                                >
-                                    {isFree ? 'Start for Free' : `Get Started with ${userQuantity} Users`}
-                                </Button>
-                            </a>
-
-                            <ul className="mt-8 space-y-4">
-                                {tier.features.map((feature) => (
-                                    <li key={feature} className="flex items-start">
-                                        <div className="flex-shrink-0">
-                                            <CheckIcon />
-                                        </div>
-                                        <p className="ml-3 text-sm text-gray-700 dark:text-gray-300">{feature}</p>
-                                    </li>
-                                ))}
-                            </ul>
+                            <div className="text-right">
+                                <p className="text-sm text-gray-500 dark:text-gray-400 font-bold">{plan.certs}</p>
+                                <p className="text-xs text-[#1A73BC] font-semibold">{plan.users}</p>
+                            </div>
                         </div>
-                    );
-                })}
+
+                        <h3 className="text-2xl font-bold text-gray-900 dark:text-white mb-2">{plan.name}</h3>
+                        <p className="text-sm text-gray-500 dark:text-gray-400 mb-6 h-10">{plan.description}</p>
+
+                        <div className="mb-8">
+              <span className="text-4xl font-extrabold text-gray-900 dark:text-white">
+                ${plan.price}
+              </span>
+                            <span className="text-gray-500 dark:text-gray-400 text-lg">
+                {plan.id === 'organization' ? '/mo' : '/mo'}
+              </span>
+                            {isAnnual && plan.price > 0 && (
+                                <p className="text-xs text-green-600 font-medium mt-1">Billed annually</p>
+                            )}
+                        </div>
+
+                        {/* Organization Specific Team Slider */}
+                        {plan.id === 'organization' && (
+                            <div className="mb-8 p-4 bg-blue-50 dark:bg-blue-900/20 rounded-xl border border-blue-100 dark:border-blue-800">
+                                <div className="flex justify-between items-center mb-2">
+                                    <label className="text-xs font-bold text-blue-600 dark:text-blue-400 uppercase">
+                                        Team Size
+                                    </label>
+                                    <span className="text-sm font-bold text-blue-700 dark:text-blue-200 bg-white dark:bg-gray-700 px-2 py-0.5 rounded shadow-sm">
+                            {teamSize} seats
+                        </span>
+                                </div>
+                                <input
+                                    type="range"
+                                    min="2"
+                                    max="50"
+                                    value={teamSize}
+                                    onChange={(e) => setTeamSize(parseInt(e.target.value))}
+                                    className="w-full h-1.5 bg-blue-200 dark:bg-gray-600 rounded-lg appearance-none cursor-pointer accent-[#1A73BC]"
+                                />
+                                <p className="text-[10px] text-gray-400 mt-2 text-center">Adjust slider to estimate cost</p>
+                            </div>
+                        )}
+
+                        <ul className="space-y-4 mb-8 flex-grow">
+                            {plan.features.map((feature, idx) => (
+                                <li key={idx} className="flex items-start text-sm text-gray-600 dark:text-gray-300">
+                  <span className="w-5 h-5 text-[#1A73BC] mr-3 shrink-0">
+                    {icons.check}
+                  </span>
+                                    {feature}
+                                </li>
+                            ))}
+                        </ul>
+
+                        <button
+                            className={`w-full py-4 px-6 rounded-xl font-bold transition-all transform active:scale-95 ${
+                                plan.highlight
+                                    ? 'bg-[#1A73BC] text-white hover:bg-blue-700 shadow-lg'
+                                    : 'bg-gray-100 dark:bg-gray-700 text-gray-900 dark:text-white hover:bg-gray-200 dark:hover:bg-gray-600'
+                            }`}
+                        >
+                            {plan.cta}
+                        </button>
+                    </div>
+                ))}
             </div>
 
-            <p className="text-center text-gray-500 text-sm mt-12">
-                Need more than 50 users? <a href="/contact" className="text-[#1A73BC] font-medium hover:underline">Contact Sales</a> for volume pricing.
-            </p>
+            <div className="mt-16 text-center">
+                <p className="text-gray-500 dark:text-gray-400 flex items-center justify-center gap-2">
+          <span className="w-4 h-4 text-[#1A73BC]">
+          </span>
+                    Need more than 50 users? <a href="/contact" className="text-[#1A73BC] font-bold hover:underline">Request a custom quote</a> for high-volume pricing.
+                </p>
+            </div>
         </div>
     );
-}
+};
+
+export default PricingCalculator;
