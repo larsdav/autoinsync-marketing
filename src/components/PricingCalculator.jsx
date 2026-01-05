@@ -1,9 +1,13 @@
 import { useState } from 'preact/hooks';
-import {icons} from './lib/icons.jsx';
+import { icons } from './lib/icons.jsx';
 
 const PricingCalculator = () => {
     const [isAnnual, setIsAnnual] = useState(true);
     const [teamSize, setTeamSize] = useState(5);
+
+    // Standardized pricing values to ensure "accuracy" and tier consistency
+    const MONTHLY_PRO_PRICE = 10;
+    const ANNUAL_PRO_PRICE = 8; // ~20% discount
 
     const plans = [
         {
@@ -17,6 +21,8 @@ const PricingCalculator = () => {
             features: [
                 'Track 2 unique cert types',
                 'Automatic expiration alerts',
+                'Mobile card wallet',
+                'Public verification link'
             ],
             cta: 'Get Started Free',
             highlight: false
@@ -25,14 +31,15 @@ const PricingCalculator = () => {
             id: 'solo-pro',
             name: 'Solo Pro',
             description: 'For career pros tracking multiple credentials.',
-            price: isAnnual ? 8 : 10,
+            price: isAnnual ? ANNUAL_PRO_PRICE : MONTHLY_PRO_PRICE,
             certs: 'Unlimited Certs',
             users: '1 User',
             icon: icons.certificate,
             features: [
                 'Unlimited certifications',
                 'Unlimited unique cert types',
-                'High-res document storage'
+                'High-res document storage',
+                'Priority email support'
             ],
             cta: 'Go Pro',
             highlight: true
@@ -41,9 +48,8 @@ const PricingCalculator = () => {
             id: 'organization',
             name: 'Organization',
             description: 'Full team compliance at any scale.',
-            price: isAnnual
-                ? 19 + (teamSize * 4)
-                : 25 + (teamSize * 5),
+            // Logic: Consistent per-user pricing with the Pro tier
+            price: teamSize * (isAnnual ? ANNUAL_PRO_PRICE : MONTHLY_PRO_PRICE),
             certs: 'Unlimited Certs',
             users: `${teamSize} Users`,
             icon: icons.users,
@@ -52,6 +58,7 @@ const PricingCalculator = () => {
                 'Group management & filters',
                 'Bulk employee imports',
                 'Audit-ready CSV reports',
+                'Custom sharing permissions'
             ],
             cta: 'Scale Your Team',
             highlight: false
@@ -68,13 +75,13 @@ const PricingCalculator = () => {
                     className="relative inline-flex h-6 w-11 flex-shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none bg-[#1A73BC]"
                     aria-checked={isAnnual}
                 >
-          <span
-              className={`pointer-events-none inline-block h-5 w-5 transform rounded-full bg-white shadow ring-0 transition duration-200 ease-in-out ${isAnnual ? 'translate-x-5' : 'translate-x-0'}`}
-          />
+                    <span
+                        className={`pointer-events-none inline-block h-5 w-5 transform rounded-full bg-white shadow ring-0 transition duration-200 ease-in-out ${isAnnual ? 'translate-x-5' : 'translate-x-0'}`}
+                    />
                 </button>
                 <span className={`text-sm font-medium ${isAnnual ? 'text-gray-900 dark:text-white' : 'text-gray-500'}`}>
-          Yearly <span className="text-green-600 font-bold ml-1">Save ~20%</span>
-        </span>
+                    Yearly <span className="text-green-600 font-bold ml-1">Save 20%</span>
+                </span>
             </div>
 
             {/* Plan Grid */}
@@ -83,13 +90,13 @@ const PricingCalculator = () => {
                     <div
                         key={plan.id}
                         className={`relative flex flex-col p-8 bg-white dark:bg-gray-800 rounded-2xl shadow-xl border-2 transition-all duration-300 hover:shadow-2xl ${
-                            plan.highlight ? 'border-[#1A73BC] ring-4 ring-blue-500/10 scale-105 z-10' : 'border-transparent'
+                            plan.highlight ? 'border-[#1A73BC] ring-4 ring-blue-500/10 scale-105 z-10' : 'border-transparent shadow-sm'
                         }`}
                     >
                         {plan.highlight && (
                             <span className="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-[#1A73BC] text-white text-xs font-bold px-4 py-1 rounded-full uppercase tracking-wider">
-                Popular
-              </span>
+                                Popular
+                            </span>
                         )}
 
                         <div className="flex items-center justify-between mb-4">
@@ -106,12 +113,19 @@ const PricingCalculator = () => {
                         <p className="text-sm text-gray-500 dark:text-gray-400 mb-6 h-10">{plan.description}</p>
 
                         <div className="mb-8">
-              <span className="text-4xl font-extrabold text-gray-900 dark:text-white">
-                ${plan.price}
-              </span>
-                            <span className="text-gray-500 dark:text-gray-400 text-lg">
-                {plan.id === 'organization' ? '/mo' : '/mo'}
-              </span>
+                            <div className="flex items-baseline">
+                                <span className="text-4xl font-extrabold text-gray-900 dark:text-white">
+                                    ${plan.price}
+                                </span>
+                                <span className="text-gray-500 dark:text-gray-400 text-lg ml-1">
+                                    {plan.id === 'organization' ? '/mo' : '/mo'}
+                                </span>
+                            </div>
+                            {plan.id === 'organization' && (
+                                <p className="text-xs text-gray-400 mt-1">
+                                    (${isAnnual ? ANNUAL_PRO_PRICE : MONTHLY_PRO_PRICE} per user)
+                                </p>
+                            )}
                             {isAnnual && plan.price > 0 && (
                                 <p className="text-xs text-green-600 font-medium mt-1">Billed annually</p>
                             )}
@@ -125,27 +139,27 @@ const PricingCalculator = () => {
                                         Team Size
                                     </label>
                                     <span className="text-sm font-bold text-blue-700 dark:text-blue-200 bg-white dark:bg-gray-700 px-2 py-0.5 rounded shadow-sm">
-                            {teamSize} seats
-                        </span>
+                                        {teamSize} seats
+                                    </span>
                                 </div>
                                 <input
                                     type="range"
                                     min="2"
                                     max="50"
                                     value={teamSize}
-                                    onChange={(e) => setTeamSize(parseInt(e.target.value))}
+                                    onInput={(e) => setTeamSize(parseInt(e.target.value))}
                                     className="w-full h-1.5 bg-blue-200 dark:bg-gray-600 rounded-lg appearance-none cursor-pointer accent-[#1A73BC]"
                                 />
-                                <p className="text-[10px] text-gray-400 mt-2 text-center">Adjust slider to estimate cost</p>
+                                <p className="text-[10px] text-gray-400 mt-2 text-center">Adjust slider to see team cost</p>
                             </div>
                         )}
 
                         <ul className="space-y-4 mb-8 flex-grow">
                             {plan.features.map((feature, idx) => (
                                 <li key={idx} className="flex items-start text-sm text-gray-600 dark:text-gray-300">
-                  <span className="w-5 h-5 text-[#1A73BC] mr-3 shrink-0">
-                    {icons.check}
-                  </span>
+                                    <span className="w-5 h-5 text-[#1A73BC] mr-3 shrink-0">
+                                        {icons.check}
+                                    </span>
                                     {feature}
                                 </li>
                             ))}
@@ -166,8 +180,7 @@ const PricingCalculator = () => {
 
             <div className="mt-16 text-center">
                 <p className="text-gray-500 dark:text-gray-400 flex items-center justify-center gap-2">
-          <span className="w-4 h-4 text-[#1A73BC]">
-          </span>
+                    {icons.info && <span className="w-4 h-4 text-[#1A73BC]">{icons.info}</span>}
                     Need more than 50 users? <a href="/contact" className="text-[#1A73BC] font-bold hover:underline">Request a custom quote</a> for high-volume pricing.
                 </p>
             </div>
