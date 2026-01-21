@@ -140,14 +140,14 @@ const PublicHeader = ({currentPath = '/', logo}) => {
                         </svg>
                         <span className="sr-only">Search</span>
                     </button>
-                    <div className="hidden md:flex items-center gap-3">
+          {/*          <div className="hidden md:flex items-center gap-3">
                         <a href={LOGIN_URL}
                            className="text-sm font-bold text-slate-700 dark:text-slate-200 hover:text-[#1A73BC] transition-colors px-3">Log
                             in</a>
                         <a href={REGISTER_URL}><Button variant="primary" size="sm"
                                                        className="font-bold shadow-blue-500/20 shadow-lg">Get
                             Started</Button></a>
-                    </div>
+                    </div>*/}
                     <div className="md:hidden">
                         <Button variant="ghost" size="icon" onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
                                 aria-label={isMobileMenuOpen ? "Close main menu" : "Open main menu"}
@@ -200,9 +200,9 @@ const PublicHeader = ({currentPath = '/', logo}) => {
                             Log in
                         </a>
                         <a href={REGISTER_URL} onClick={() => setIsMobileMenuOpen(false)}>
-                            <Button variant="primary" size="lg" className="w-full justify-center font-bold shadow-blue-500/20 shadow-lg">
+                   {/*         <Button variant="primary" size="lg" className="w-full justify-center font-bold shadow-blue-500/20 shadow-lg">
                                 Get Started
-                            </Button>
+                            </Button>*/}
                         </a>
                     </div>
                 </nav>
