@@ -1,111 +1,141 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import PublicHeader from '../components/layout/PublicHeader.jsx';
 
-const lastUpdated = "December 17, 2025";
+const lastUpdated = 'December 17, 2025';
 
 const subProcessors = [
     {
-        name: "Auth0 (by Okta)",
-        purpose: "Identity Management & Authentication Services",
-        location: "United States",
-        privacyLink: "https://auth0.com/privacy"
+        name: 'Auth0 (by Okta)',
+        purpose: 'Identity Management & Authentication Services',
+        location: 'United States',
+        privacyLink: 'https://auth0.com/privacy',
     },
     {
-        name: "Cloudflare",
-        purpose: "Content Delivery Network (CDN), DNS, and Web Security",
-        location: "United States / Global",
-        privacyLink: "https://www.cloudflare.com/privacypolicy/"
+        name: 'Cloudflare',
+        purpose: 'Content Delivery Network (CDN), DNS, and Web Security',
+        location: 'United States / Global',
+        privacyLink: 'https://www.cloudflare.com/privacypolicy/',
     },
     {
-        name: "Stripe",
-        purpose: "Payment Processing, Billing, and Fraud Prevention",
-        location: "United States",
-        privacyLink: "https://stripe.com/privacy"
+        name: 'Stripe',
+        purpose: 'Payment Processing, Billing, and Fraud Prevention',
+        location: 'United States',
+        privacyLink: 'https://stripe.com/privacy',
     },
     {
-        name: "SendGrid (Twilio)",
-        purpose: "Transactional and Marketing Email Delivery",
-        location: "United States",
-        privacyLink: "https://www.twilio.com/en-us/trust-center/privacy"
+        name: 'SendGrid (Twilio)',
+        purpose: 'Transactional and Marketing Email Delivery',
+        location: 'United States',
+        privacyLink: 'https://www.twilio.com/en-us/trust-center/privacy',
     },
     {
-        name: "Google Analytics",
-        purpose: "Website Traffic Analytics and User Behavior Tracking",
-        location: "United States",
-        privacyLink: "https://policies.google.com/privacy"
+        name: 'Google Analytics',
+        purpose: 'Website Traffic Analytics and User Behavior Tracking',
+        location: 'United States',
+        privacyLink: 'https://policies.google.com/privacy',
     },
     {
-        name: "Sentry",
-        purpose: "Real-time Error Monitoring and Performance Tracking",
-        location: "United States",
-        privacyLink: "https://sentry.io/privacy/"
+        name: 'Sentry',
+        purpose: 'Real-time Error Monitoring and Performance Tracking',
+        location: 'United States',
+        privacyLink: 'https://sentry.io/privacy/',
     },
     {
-        name: "Instatus",
-        purpose: "System Status Page & Uptime Reporting",
-        location: "United States",
-        privacyLink: "https://instatus.com/privacy"
+        name: 'Instatus',
+        purpose: 'System Status Page & Uptime Reporting',
+        location: 'United States',
+        privacyLink: 'https://instatus.com/privacy',
     },
 ];
 ---
 
 <Layout
-        title="Sub-processor List | AutoInSync Compliance"
-        description="Transparency is key to compliance. View the third-party sub-processors used by AutoInSync to provide our services."
+    title="Sub-processor List | AutoInSync Compliance"
+    description="Transparency is key to compliance. View the third-party sub-processors used by AutoInSync to provide our services."
 >
-
-    <main class="bg-gray-50 dark:bg-gray-900 min-h-screen pt-24 pb-20 lg:pt-40 lg:pb-32">
-        <div class="max-w-5xl mx-auto px-4 sm:px-6">
-
-            <div class="text-center mb-12 lg:mb-16">
-                <h1 class="text-3xl sm:text-5xl font-extrabold text-gray-900 dark:text-white mb-6">
+    <main class="min-h-screen bg-gray-50 pb-20 pt-24 dark:bg-gray-900 lg:pb-32 lg:pt-40">
+        <div class="mx-auto max-w-5xl px-4 sm:px-6">
+            <div class="mb-12 text-center lg:mb-16">
+                <h1 class="mb-6 text-3xl font-extrabold text-gray-900 dark:text-white sm:text-5xl">
                     Sub-processor <span class="text-[#1A73BC]">List</span>
                 </h1>
-                <p class="text-lg text-gray-600 dark:text-gray-400 max-w-2xl mx-auto">
-                    To support the delivery of our Services, AutoInSync uses certain third-party sub-processors to assist in our data processing activities.
+                <p class="mx-auto max-w-2xl text-lg text-gray-600 dark:text-gray-400">
+                    To support the delivery of our Services, AutoInSync uses certain third-party
+                    sub-processors to assist in our data processing activities.
                 </p>
-                <p class="mt-4 text-sm font-bold text-[#1A73BC] uppercase tracking-widest">
+                <p class="mt-4 text-sm font-bold uppercase tracking-widest text-[#1A73BC]">
                     Last Updated: {lastUpdated}
                 </p>
             </div>
 
-            <div class="bg-white dark:bg-gray-800 rounded-[2rem] shadow-sm border border-gray-100 dark:border-gray-700 overflow-hidden">
+            <div
+                class="overflow-hidden rounded-[2rem] border border-gray-100 bg-white shadow-sm dark:border-gray-700 dark:bg-gray-800"
+            >
                 <div class="overflow-x-auto">
-                    <table class="w-full text-left border-collapse">
+                    <table class="w-full border-collapse text-left">
                         <thead>
-                        <tr class="bg-gray-50 dark:bg-gray-700/50">
-                            <th class="px-8 py-5 text-xs font-bold uppercase tracking-widest text-gray-500 dark:text-gray-400">Entity Name</th>
-                            <th class="px-8 py-5 text-xs font-bold uppercase tracking-widest text-gray-500 dark:text-gray-400">Purpose</th>
-                            <th class="px-8 py-5 text-xs font-bold uppercase tracking-widest text-gray-500 dark:text-gray-400">Location</th>
-                            <th class="px-8 py-5 text-xs font-bold uppercase tracking-widest text-gray-500 dark:text-gray-400 text-right">Privacy</th>
-                        </tr>
+                            <tr class="bg-gray-50 dark:bg-gray-700/50">
+                                <th
+                                    class="px-8 py-5 text-xs font-bold uppercase tracking-widest text-gray-500 dark:text-gray-400"
+                                    >Entity Name</th
+                                >
+                                <th
+                                    class="px-8 py-5 text-xs font-bold uppercase tracking-widest text-gray-500 dark:text-gray-400"
+                                    >Purpose</th
+                                >
+                                <th
+                                    class="px-8 py-5 text-xs font-bold uppercase tracking-widest text-gray-500 dark:text-gray-400"
+                                    >Location</th
+                                >
+                                <th
+                                    class="px-8 py-5 text-right text-xs font-bold uppercase tracking-widest text-gray-500 dark:text-gray-400"
+                                    >Privacy</th
+                                >
+                            </tr>
                         </thead>
                         <tbody class="divide-y divide-gray-100 dark:divide-gray-700">
-                        {subProcessors.map((sp) => (
-                                <tr class="hover:bg-gray-50/50 dark:hover:bg-gray-700/30 transition-colors">
-                                    <td class="px-8 py-6 font-bold text-gray-900 dark:text-white">{sp.name}</td>
-                                    <td class="px-8 py-6 text-sm text-gray-600 dark:text-gray-300">{sp.purpose}</td>
-                                    <td class="px-8 py-6 text-sm text-gray-600 dark:text-gray-300">{sp.location}</td>
-                                    <td class="px-8 py-6 text-right">
-                                        <a href={sp.privacyLink} target="_blank" rel="noopener noreferrer" class="text-[#1A73BC] text-sm font-bold hover:underline">
-                                            View Policy →
-                                        </a>
-                                    </td>
-                                </tr>
-                        ))}
+                            {
+                                subProcessors.map((sp) => (
+                                    <tr class="transition-colors hover:bg-gray-50/50 dark:hover:bg-gray-700/30">
+                                        <td class="px-8 py-6 font-bold text-gray-900 dark:text-white">
+                                            {sp.name}
+                                        </td>
+                                        <td class="px-8 py-6 text-sm text-gray-600 dark:text-gray-300">
+                                            {sp.purpose}
+                                        </td>
+                                        <td class="px-8 py-6 text-sm text-gray-600 dark:text-gray-300">
+                                            {sp.location}
+                                        </td>
+                                        <td class="px-8 py-6 text-right">
+                                            <a
+                                                href={sp.privacyLink}
+                                                target="_blank"
+                                                rel="noopener noreferrer"
+                                                class="text-sm font-bold text-[#1A73BC] hover:underline"
+                                            >
+                                                View Policy →
+                                            </a>
+                                        </td>
+                                    </tr>
+                                ))
+                            }
                         </tbody>
                     </table>
                 </div>
             </div>
 
-            <div class="mt-12 p-8 bg-blue-50 dark:bg-blue-900/20 rounded-3xl border border-blue-100 dark:border-blue-800">
-                <h3 class="font-bold text-blue-900 dark:text-blue-300 mb-2">Updates to this list</h3>
-                <p class="text-sm text-blue-800/80 dark:text-blue-200/60 leading-relaxed">
-                    As our business grows, we may update this list of sub-processors. We will notify customers of any material changes to our sub-processor list in accordance with our Data Processing Agreement (DPA).
+            <div
+                class="mt-12 rounded-3xl border border-blue-100 bg-blue-50 p-8 dark:border-blue-800 dark:bg-blue-900/20"
+            >
+                <h3 class="mb-2 font-bold text-blue-900 dark:text-blue-300">
+                    Updates to this list
+                </h3>
+                <p class="text-sm leading-relaxed text-blue-800/80 dark:text-blue-200/60">
+                    As our business grows, we may update this list of sub-processors. We will notify
+                    customers of any material changes to our sub-processor list in accordance with
+                    our Data Processing Agreement (DPA).
                 </p>
             </div>
         </div>
     </main>
-
 </Layout>

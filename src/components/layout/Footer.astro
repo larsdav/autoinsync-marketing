@@ -32,23 +32,27 @@ const compareLinks = [
 ];
 ---
 
-<footer class="bg-white dark:bg-gray-950 border-t border-gray-200 dark:border-gray-800 pt-16 pb-8 mt-auto">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-12 mb-16">
-
+<footer
+    class="mt-auto border-t border-gray-200 bg-white pb-8 pt-16 dark:border-gray-800 dark:bg-gray-950"
+>
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="mb-16 grid grid-cols-2 gap-12 md:grid-cols-4 lg:grid-cols-5">
             <div class="col-span-2 lg:col-span-1">
-                <span class="text-2xl font-black text-gray-900 dark:text-white tracking-tighter">
+                <span class="text-2xl font-black tracking-tighter text-gray-900 dark:text-white">
                     AutoIn<span class="text-[#1A73BC]">Sync</span>
                 </span>
-                <p class="mt-4 text-sm text-gray-500 dark:text-gray-400 max-w-xs leading-relaxed">
-                    Real-time workforce compliance automation. Built for the trades, trusted by safety directors nationwide.
+                <p class="mt-4 max-w-xs text-sm leading-relaxed text-gray-500 dark:text-gray-400">
+                    Real-time workforce compliance automation. Built for the trades, trusted by
+                    safety directors nationwide.
                 </p>
 
-                <div class="mt-6 flex items-center gap-2 px-3 py-1.5 bg-gray-50 dark:bg-gray-900 border border-gray-100 dark:border-gray-800 rounded-full w-fit">
+                <div
+                    class="mt-6 flex w-fit items-center gap-2 rounded-full border border-gray-100 bg-gray-50 px-3 py-1.5 dark:border-gray-800 dark:bg-gray-900"
+                >
                     <a
-                            id="footer-status-link"
-                            href="https://autoinsync.instatus.com/"
-                            class="text-[10px] font-bold uppercase tracking-widest hover:underline flex items-center gap-2"
+                        id="footer-status-link"
+                        href="https://autoinsync.instatus.com/"
+                        class="flex items-center gap-2 text-[10px] font-bold uppercase tracking-widest hover:underline"
                     >
                         <span id="status-dot" class="h-2 w-2 rounded-full bg-gray-400"></span>
                         <span id="status-text" class="text-gray-500">Checking Systems...</span>
@@ -57,44 +61,100 @@ const compareLinks = [
             </div>
 
             <div>
-                <h2 class="text-xs font-bold uppercase tracking-widest text-gray-950 dark:text-white mb-6">Product</h2>
+                <h2
+                    class="mb-6 text-xs font-bold uppercase tracking-widest text-gray-950 dark:text-white"
+                >
+                    Product
+                </h2>
                 <ul class="space-y-4">
-                    {navLinks.map((link) => (
-                            <li><a href={link.href} class="text-sm text-gray-600 dark:text-gray-400 hover:text-[#1A73BC] dark:hover:text-[#1A73BC] transition-colors">{link.label}</a></li>
-                    ))}
+                    {
+                        navLinks.map((link) => (
+                            <li>
+                                <a
+                                    href={link.href}
+                                    class="text-sm text-gray-600 transition-colors hover:text-[#1A73BC] dark:text-gray-400 dark:hover:text-[#1A73BC]"
+                                >
+                                    {link.label}
+                                </a>
+                            </li>
+                        ))
+                    }
                 </ul>
             </div>
 
             <div>
-                <h2 class="text-xs font-bold uppercase tracking-widest text-gray-950 dark:text-white mb-6">Resources</h2>
+                <h2
+                    class="mb-6 text-xs font-bold uppercase tracking-widest text-gray-950 dark:text-white"
+                >
+                    Resources
+                </h2>
                 <ul class="space-y-4">
-                    {resourceLinks.map((link) => (
-                            <li><a href={link.href} class="text-sm text-gray-600 dark:text-gray-400 hover:text-[#1A73BC] dark:hover:text-[#1A73BC] transition-colors">{link.label}</a></li>
-                    ))}
+                    {
+                        resourceLinks.map((link) => (
+                            <li>
+                                <a
+                                    href={link.href}
+                                    class="text-sm text-gray-600 transition-colors hover:text-[#1A73BC] dark:text-gray-400 dark:hover:text-[#1A73BC]"
+                                >
+                                    {link.label}
+                                </a>
+                            </li>
+                        ))
+                    }
                 </ul>
             </div>
 
             <div>
-                <h2 class="text-xs font-bold uppercase tracking-widest text-gray-950 dark:text-white mb-6">Compare</h2>
+                <h2
+                    class="mb-6 text-xs font-bold uppercase tracking-widest text-gray-950 dark:text-white"
+                >
+                    Compare
+                </h2>
                 <ul class="space-y-4">
-                    {compareLinks.map((link) => (
-                            <li><a href={link.href} class="text-sm text-gray-600 dark:text-gray-400 hover:text-[#1A73BC] dark:hover:text-[#1A73BC] transition-colors">{link.label}</a></li>
-                    ))}
+                    {
+                        compareLinks.map((link) => (
+                            <li>
+                                <a
+                                    href={link.href}
+                                    class="text-sm text-gray-600 transition-colors hover:text-[#1A73BC] dark:text-gray-400 dark:hover:text-[#1A73BC]"
+                                >
+                                    {link.label}
+                                </a>
+                            </li>
+                        ))
+                    }
                 </ul>
             </div>
 
             <div>
-                <h2 class="text-xs font-bold uppercase tracking-widest text-gray-950 dark:text-white mb-6">Trust & Legal</h2>
+                <h2
+                    class="mb-6 text-xs font-bold uppercase tracking-widest text-gray-950 dark:text-white"
+                >
+                    Trust & Legal
+                </h2>
                 <ul class="space-y-4">
-                    {legalLinks.map((link) => (
-                            <li><a href={link.href} class="text-sm text-gray-600 dark:text-gray-400 hover:text-[#1A73BC] dark:hover:text-[#1A73BC] transition-colors">{link.label}</a></li>
-                    ))}
+                    {
+                        legalLinks.map((link) => (
+                            <li>
+                                <a
+                                    href={link.href}
+                                    class="text-sm text-gray-600 transition-colors hover:text-[#1A73BC] dark:text-gray-400 dark:hover:text-[#1A73BC]"
+                                >
+                                    {link.label}
+                                </a>
+                            </li>
+                        ))
+                    }
                 </ul>
             </div>
         </div>
 
-        <div class="pt-8 border-t border-gray-100 dark:border-gray-800 flex flex-col md:flex-row justify-between items-center gap-6">
-            <p class="text-xs text-gray-500">&copy; {currentYear} AutoInSync. All rights reserved.</p>
+        <div
+            class="flex flex-col items-center justify-between gap-6 border-t border-gray-100 pt-8 dark:border-gray-800 md:flex-row"
+        >
+            <p class="text-xs text-gray-500">
+                &copy; {currentYear} AutoInSync. All rights reserved.
+            </p>
         </div>
     </div>
 </footer>
@@ -116,31 +176,31 @@ const compareLinks = [
                     text.innerText = 'Systems Operational';
                     text.className = 'text-green-700 dark:text-green-400';
                     dot.className = 'h-2 w-2 rounded-full bg-green-500';
-                    } else if (data.page.status === 'HASISSUES') {
+                } else if (data.page.status === 'HASISSUES') {
                     text.innerText = 'Partial Outage';
                     text.className = 'text-yellow-700 dark:text-yellow-400';
                     dot.className = 'h-2 w-2 rounded-full bg-yellow-500 animate-pulse';
-                    } else if (data.page.status === 'UNDERMAINTENANCE') {
+                } else if (data.page.status === 'UNDERMAINTENANCE') {
                     text.innerText = 'Scheduled Maintenance';
                     text.className = 'text-blue-700 dark:text-blue-400';
                     dot.className = 'h-2 w-2 rounded-full bg-blue-500';
-                    }
-                });
-            } catch (e) {
+                }
+            });
+        } catch {
             const text = document.getElementById('status-text');
             if (text) text.innerText = 'Status Page';
-            }
         }
+    }
 
-        // Delay the execution until the window is fully loaded AND the browser is idle
-        window.addEventListener('load', () => {
-            // A 2-second buffer ensures Lighthouse has finished its primary audit
-            setTimeout(() => {
-                if (window.requestIdleCallback) {
-                    requestIdleCallback(() => updateStatus());
-                    } else {
-                    updateStatus();
-                    }
-                }, 4000);
-            });
+    // Delay the execution until the window is fully loaded AND the browser is idle
+    window.addEventListener('load', () => {
+        // A 2-second buffer ensures Lighthouse has finished its primary audit
+        setTimeout(() => {
+            if (window.requestIdleCallback) {
+                requestIdleCallback(() => updateStatus());
+            } else {
+                updateStatus();
+            }
+        }, 4000);
+    });
 </script>

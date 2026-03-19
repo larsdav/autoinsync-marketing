@@ -7,15 +7,8 @@ const optimizedLogo = await getImage({
     width: 80,
     height: 80,
     format: 'webp',
-    quality: 80
+    quality: 80,
 });
-
-interface Props {
-    title: string;
-    description?: string;
-    image?: string; // URL for the social share image
-    type?: 'website' | 'article';
-}
 
 import '../styles/global.css';
 import PublicHeader from '../components/layout/PublicHeader.jsx';
@@ -27,15 +20,17 @@ import { ClientRouter } from 'astro:transitions';
 interface Props {
     title: string;
     description?: string;
-    ogImage?: string; // <--- CHANGE 'image' TO 'ogImage'
+    ogImage?: string;
     type?: 'website' | 'article';
+    noindex?: boolean;
 }
 
 const {
     title,
-    description = "Streamline your OSHA compliance and safety certifications automatically.",
-    ogImage = "/og-default.jpg",
-    type = "website"
+    description = 'Streamline your OSHA compliance and safety certifications automatically.',
+    ogImage = '/og-default.png',
+    type = 'website',
+    noindex = false,
 } = Astro.props;
 
 // Get the full URL for canonical tags (prevents duplicate content penalties)
@@ -46,45 +41,48 @@ const currentPath = Astro.url.pathname;
 
 <!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width" />
-    <link href="/favicon.ico" rel="icon" type="image/x-icon"/>
-    <meta name="generator" content={Astro.generator} />
-    <ClientRouter />
-    <title>{title} | AutoInSync</title>
-    <meta name="title" content={`${title} | AutoInSync`} />
-    <meta name="description" content={description} />
-    <link rel="canonical" href={canonicalURL} />
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width" />
+        <link href="/favicon.ico" rel="icon" type="image/x-icon" />
+        <meta name="generator" content={Astro.generator} />
+        <ClientRouter />
+        <title>{title} | AutoInSync</title>
+        <meta name="title" content={`${title} | AutoInSync`} />
+        <meta name="description" content={description} />
+        <link rel="canonical" href={canonicalURL} />
+        {noindex && <meta name="robots" content="noindex" />}
 
-    <link rel="preconnect" href="https://autoinsync.instatus.com" crossorigin />
-    <link rel="preconnect" href="https://static.cloudflareinsights.com" crossorigin />
+        <link rel="preconnect" href="https://autoinsync.instatus.com" crossorigin />
+        <link rel="preconnect" href="https://static.cloudflareinsights.com" crossorigin />
 
-    {/* Open Graph / Social */}
-    <meta property="og:type" content={type} />
-    <meta property="og:url" content={canonicalURL} />
-    <meta property="og:title" content={title} />
-    <meta property="og:description" content={description} />
-    <meta property="og:image" content={socialImageURL} />
+        {/* Open Graph / Social */}
+        <meta property="og:type" content={type} />
+        <meta property="og:url" content={canonicalURL} />
+        <meta property="og:title" content={title} />
+        <meta property="og:description" content={description} />
+        <meta property="og:image" content={socialImageURL} />
 
-    <meta property="twitter:card" content="summary_large_image" />
-    <meta property="twitter:url" content={canonicalURL} />
-    <meta property="twitter:title" content={title} />
-    <meta property="twitter:description" content={description} />
-    <meta property="twitter:image" content={socialImageURL} />
-</head>
+        <meta property="twitter:card" content="summary_large_image" />
+        <meta property="twitter:url" content={canonicalURL} />
+        <meta property="twitter:title" content={title} />
+        <meta property="twitter:description" content={description} />
+        <meta property="twitter:image" content={socialImageURL} />
+    </head>
 
-<body class="bg-white text-slate-900 font-sans antialiased">
+    <body class="bg-white font-sans text-slate-900 antialiased">
+        <PublicHeader client:idle currentPath={currentPath} logo={optimizedLogo} />
 
-<PublicHeader client:idle currentPath={currentPath} logo={optimizedLogo}/>
+        <main>
+            <slot />
+        </main>
 
-<main>
-    <slot />
-</main>
-
-<Footer />
-<SearchModal />
-<CookieConsent client:visible />
-<script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "3572b0eb580949daa290c91905cbb0cc"}'></script>
-</body>
+        <Footer />
+        <SearchModal />
+        <CookieConsent client:visible />
+        <script
+            defer
+            src="https://static.cloudflareinsights.com/beacon.min.js"
+            data-cf-beacon='{"token": "3572b0eb580949daa290c91905cbb0cc"}'></script>
+    </body>
 </html>

@@ -2,33 +2,52 @@
 // src/components/SearchModal.astro
 ---
 
-<div id="search-modal" class="fixed inset-0 z-50 hidden bg-gray-900/50 backdrop-blur-sm transition-opacity" role="dialog" aria-modal="true">
-    <div class="fixed inset-0 w-full p-4 md:p-20 overflow-y-auto">
+<div
+    id="search-modal"
+    class="fixed inset-0 z-50 hidden bg-gray-900/50 backdrop-blur-sm transition-opacity"
+    role="dialog"
+    aria-modal="true"
+>
+    <div class="fixed inset-0 w-full overflow-y-auto p-4 md:p-20">
         <div
-                id="search-panel"
-                class="mx-auto max-w-2xl transform divide-y divide-gray-100 dark:divide-gray-800 overflow-hidden rounded-2xl bg-white dark:bg-gray-900 shadow-2xl ring-1 ring-black ring-opacity-5 transition-all"
+            id="search-panel"
+            class="mx-auto max-w-2xl transform divide-y divide-gray-100 overflow-hidden rounded-2xl bg-white shadow-2xl ring-1 ring-black ring-opacity-5 transition-all dark:divide-gray-800 dark:bg-gray-900"
         >
             <div class="relative">
-                <svg class="pointer-events-none absolute top-3.5 left-4 h-5 w-5 text-gray-400" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z" />
+                <svg
+                    class="pointer-events-none absolute left-4 top-3.5 h-5 w-5 text-gray-400"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke-width="1.5"
+                    stroke="currentColor"
+                >
+                    <path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z"
+                    ></path>
                 </svg>
                 <input
-                        id="search-input"
-                        type="text"
-                        class="h-12 w-full border-0 bg-transparent pl-11 pr-4 text-gray-900 dark:text-white placeholder:text-gray-400 focus:ring-0 sm:text-sm"
-                        placeholder="Search documentation, states, or features..."
-                        autocomplete="off"
-                >
+                    id="search-input"
+                    type="text"
+                    class="h-12 w-full border-0 bg-transparent pl-11 pr-4 text-gray-900 placeholder:text-gray-400 focus:ring-0 dark:text-white sm:text-sm"
+                    placeholder="Search documentation, states, or features..."
+                    autocomplete="off"
+                />
             </div>
 
             <div id="search-results" class="max-h-96 scroll-py-3 overflow-y-auto p-3">
-                <div class="text-center py-10 text-sm text-gray-500">
-                    Type to search...
-                </div>
+                <div class="py-10 text-center text-sm text-gray-500">Type to search...</div>
             </div>
 
-            <div class="flex items-center justify-between bg-gray-50 dark:bg-gray-800/50 px-4 py-2.5 text-xs text-gray-500 dark:text-gray-400 border-t border-gray-100 dark:border-gray-800">
-                <span><kbd class="font-sans border border-gray-300 dark:border-gray-600 rounded px-1">ESC</kbd> to close</span>
+            <div
+                class="flex items-center justify-between border-t border-gray-100 bg-gray-50 px-4 py-2.5 text-xs text-gray-500 dark:border-gray-800 dark:bg-gray-800/50 dark:text-gray-400"
+            >
+                <span
+                    ><kbd class="rounded border border-gray-300 px-1 font-sans dark:border-gray-600"
+                        >ESC</kbd
+                    > to close</span
+                >
                 <span>Powered by Pagefind</span>
             </div>
         </div>
@@ -52,7 +71,8 @@
     function closeSearch() {
         modal.classList.add('hidden');
         input.value = '';
-        resultsContainer.innerHTML = '<div class="text-center py-10 text-sm text-gray-500">Type to search...</div>';
+        resultsContainer.innerHTML =
+            '<div class="text-center py-10 text-sm text-gray-500">Type to search...</div>';
         document.body.style.overflow = '';
     }
 
@@ -81,7 +101,8 @@
         clearTimeout(timeout);
         timeout = setTimeout(async () => {
             if (query.length === 0) {
-                resultsContainer.innerHTML = '<div class="text-center py-10 text-sm text-gray-500">Type to search...</div>';
+                resultsContainer.innerHTML =
+                    '<div class="text-center py-10 text-sm text-gray-500">Type to search...</div>';
                 return;
             }
 
@@ -94,27 +115,44 @@
                 const search = await pagefind.search(query);
 
                 if (search.results.length === 0) {
-                    resultsContainer.innerHTML = `<div class="text-center py-10 text-sm text-gray-500">No results for "${query}"</div>`;
+                    const msg = document.createElement('div');
+                    msg.className = 'text-center py-10 text-sm text-gray-500';
+                    msg.textContent = `No results for "${query}"`;
+                    resultsContainer.replaceChildren(msg);
                     return;
                 }
 
                 // Render Results
-                const fiveResults = await Promise.all(search.results.slice(0, 5).map(r => r.data()));
+                const fiveResults = await Promise.all(
+                    search.results.slice(0, 5).map((r) => r.data())
+                );
 
-                resultsContainer.innerHTML = fiveResults.map(item => `
-                    <a href="${item.url}" class="group flex flex-col gap-1 rounded-xl p-3 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors">
-                        <span class="font-bold text-gray-900 dark:text-white text-sm">
-                            ${item.meta.title}
-                        </span>
-                        <span class="text-xs text-gray-500 dark:text-gray-400 line-clamp-2">
-                            ${item.excerpt}
-                        </span>
-                    </a>
-                `).join('');
+                const fragment = document.createDocumentFragment();
+                fiveResults.forEach((item) => {
+                    const a = document.createElement('a');
+                    a.href = item.url;
+                    a.className =
+                        'group flex flex-col gap-1 rounded-xl p-3 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors';
 
+                    const titleSpan = document.createElement('span');
+                    titleSpan.className = 'font-bold text-gray-900 dark:text-white text-sm';
+                    titleSpan.textContent = item.meta.title;
+
+                    const excerptSpan = document.createElement('span');
+                    excerptSpan.className = 'text-xs text-gray-500 dark:text-gray-400 line-clamp-2';
+                    excerptSpan.textContent = item.excerpt;
+
+                    a.appendChild(titleSpan);
+                    a.appendChild(excerptSpan);
+                    fragment.appendChild(a);
+                });
+                resultsContainer.replaceChildren(fragment);
             } catch (e) {
                 console.error(e);
-                resultsContainer.innerHTML = `<div class="text-center py-10 text-xs text-red-500">Search index not found. Run 'npm run build' to generate it.</div>`;
+                const errMsg = document.createElement('div');
+                errMsg.className = 'text-center py-10 text-xs text-red-500';
+                errMsg.textContent = "Search index not found. Run 'npm run build' to generate it.";
+                resultsContainer.replaceChildren(errMsg);
             }
         }, 300);
     });

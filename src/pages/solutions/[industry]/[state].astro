@@ -16,11 +16,11 @@ export async function getStaticPaths() {
             paths.push({
                 params: {
                     industry: solution.id,
-                    state: state.id
+                    state: state.id,
                 },
                 props: {
                     solution,
-                    state
+                    state,
                 },
             });
         });
@@ -31,7 +31,7 @@ export async function getStaticPaths() {
 
 const { solution, state } = Astro.props;
 const { name: stateName, regulator, regulatorUrl } = state.data;
-const { title: industryTitle, icon, accent, certs } = solution.data;
+const { title: industryTitle, accent, certs } = solution.data;
 
 // LOGIC: Select specific requirements for this industry (Matrix Strategy)
 const industryId = solution.id;
@@ -40,50 +40,75 @@ const specificCodes = state.data.requirements?.[industryId] || state.data.codes 
 // SEO Customization
 const seoTitle = `${industryTitle} License Tracking Software for ${stateName}`;
 const seoDesc = `Centralize ${stateName} ${industryTitle} license tracking. Monitor ${regulator} requirements, OSHA cards, and insurance expirations in one dashboard.`;
+const hasSpecificContent = specificCodes.length > 0;
 ---
 
-<Layout title={seoTitle} description={seoDesc} ogImage={ogImagePath}>
-
-    <main class="bg-gray-50 dark:bg-gray-900 min-h-screen pt-24 pb-20 lg:pt-40 lg:pb-32">
-
+<Layout title={seoTitle} description={seoDesc} ogImage={ogImagePath} noindex={!hasSpecificContent}>
+    <main class="min-h-screen bg-gray-50 pb-20 pt-24 dark:bg-gray-900 lg:pb-32 lg:pt-40">
         {/* Breadcrumbs */}
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 mb-8">
-            <Breadcrumbs paths={[
-                { label: "Solutions", href: "/solutions/" },
-                { label: industryTitle, href: `/solutions/${solution.id}/` },
-                { label: stateName, href: null, accentClass: accent }
-            ]} />
+        <div class="mx-auto mb-8 max-w-7xl px-4 sm:px-6">
+            <Breadcrumbs
+                paths={[
+                    { label: 'Solutions', href: '/solutions/' },
+                    { label: industryTitle, href: `/solutions/${solution.id}/` },
+                    { label: stateName, href: null, accentClass: accent },
+                ]}
+            />
         </div>
 
         {/* Localized Hero */}
-        <div class="max-w-7xl mx-auto px-4 sm:px-6">
-            <div class="bg-white dark:bg-gray-800 rounded-[3rem] p-8 md:p-16 border border-gray-100 dark:border-gray-700 shadow-xl shadow-blue-900/5 relative overflow-hidden">
-
+        <div class="mx-auto max-w-7xl px-4 sm:px-6">
+            <div
+                class="relative overflow-hidden rounded-[3rem] border border-gray-100 bg-white p-8 shadow-xl shadow-blue-900/5 dark:border-gray-700 dark:bg-gray-800 md:p-16"
+            >
                 {/* Background State Text Watermark */}
-                <span class="absolute top-0 right-0 text-[10rem] font-black text-gray-100 dark:text-gray-800 opacity-50 -translate-y-1/2 translate-x-1/4 pointer-events-none select-none">
+                <span
+                    class="pointer-events-none absolute right-0 top-0 -translate-y-1/2 translate-x-1/4 select-none text-[10rem] font-black text-gray-100 opacity-50 dark:text-gray-800"
+                >
                     {state.data.abbrev}
                 </span>
 
                 <div class="relative z-10 max-w-3xl">
-                    <div class={`inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gray-100 dark:bg-gray-700 ${accent} text-sm font-bold uppercase tracking-widest mb-6`}>
-                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clip-rule="evenodd"></path></svg>
+                    <div
+                        class={`inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gray-100 dark:bg-gray-700 ${accent} text-sm font-bold uppercase tracking-widest mb-6`}
+                    >
+                        <svg class="h-4 w-4" fill="currentColor" viewBox="0 0 20 20"
+                            ><path
+                                fill-rule="evenodd"
+                                d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z"
+                                clip-rule="evenodd"></path></svg
+                        >
                         {stateName} Compliance
                     </div>
 
-                    <h1 class="text-4xl md:text-6xl font-extrabold text-gray-900 dark:text-white mb-6 leading-tight">
-                        {industryTitle} License Tracking for <span class={`underline decoration-4 decoration-blue-300 ${accent}`}>{stateName}</span> Contractors
+                    <h1
+                        class="mb-6 text-4xl font-extrabold leading-tight text-gray-900 dark:text-white md:text-6xl"
+                    >
+                        {industryTitle} License Tracking for <span
+                            class={`underline decoration-4 decoration-blue-300 ${accent}`}
+                            >{stateName}</span
+                        > Contractors
                     </h1>
 
-                    <p class="text-xl text-gray-600 dark:text-gray-400 leading-relaxed mb-8">
+                    <p class="mb-8 text-xl leading-relaxed text-gray-600 dark:text-gray-400">
                         Stop relying on spreadsheets to track the <strong>{regulator}</strong>.
-                        AutoInSync gives you a single dashboard to organize renewals and set expiration alerts for your entire {stateName} workforce.
+                        AutoInSync gives you a single dashboard to organize renewals and set
+                        expiration alerts for your entire {stateName} workforce.
                     </p>
 
-                    <div class="flex flex-col sm:flex-row gap-4">
-                        <a href="/pricing/" class="px-8 py-4 bg-[#1A73BC] text-white font-bold rounded-xl shadow-lg hover:bg-blue-600 transition-all text-center">
+                    <div class="flex flex-col gap-4 sm:flex-row">
+                        <a
+                            href="/pricing/"
+                            class="rounded-xl bg-[#1A73BC] px-8 py-4 text-center font-bold text-white shadow-lg transition-all hover:bg-blue-600"
+                        >
                             Start Tracking Today
                         </a>
-                        <a href={regulatorUrl} target="_blank" rel="nofollow noreferrer" class="px-8 py-4 bg-white dark:bg-gray-700 text-gray-700 dark:text-gray-200 font-bold border border-gray-200 dark:border-gray-600 rounded-xl hover:bg-gray-50 dark:hover:bg-gray-600 transition-all flex items-center justify-center gap-2">
+                        <a
+                            href={regulatorUrl}
+                            target="_blank"
+                            rel="nofollow noreferrer"
+                            class="flex items-center justify-center gap-2 rounded-xl border border-gray-200 bg-white px-8 py-4 font-bold text-gray-700 transition-all hover:bg-gray-50 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-200 dark:hover:bg-gray-600"
+                        >
                             Check {state.data.abbrev} Regulations <span class="text-lg">↗</span>
                         </a>
                     </div>
@@ -91,29 +116,60 @@ const seoDesc = `Centralize ${stateName} ${industryTitle} license tracking. Moni
             </div>
 
             {/* State Specific Requirements Grid */}
-            <div class="grid md:grid-cols-2 gap-8 mt-12">
-
+            <div class="mt-12 grid gap-8 md:grid-cols-2">
                 {/* Card 1: Regulatory Body */}
-                <div class="bg-[#1A73BC] text-white rounded-[2.5rem] p-10">
-                    <h2 class="text-2xl font-bold mb-4">Centralized Requirements</h2>
-                    <p class="text-blue-100 mb-6 text-lg">
-                        Input your <strong>{regulator}</strong> requirements once and track them alongside your team's other credentials.
+                <div class="rounded-[2.5rem] bg-[#1A73BC] p-10 text-white">
+                    <h2 class="mb-4 text-2xl font-bold">Centralized Requirements</h2>
+                    <p class="mb-6 text-lg text-blue-100">
+                        Input your <strong>{regulator}</strong> requirements once and track them alongside
+                        your team's other credentials.
                     </p>
-                    <div class="bg-white/10 p-6 rounded-2xl border border-white/20">
-                        <h3 class="text-sm font-bold uppercase tracking-widest text-blue-200 mb-2">Track These {state.data.abbrev} Codes</h3>
+                    <div class="rounded-2xl border border-white/20 bg-white/10 p-6">
+                        <h3 class="mb-2 text-sm font-bold uppercase tracking-widest text-blue-200">
+                            Track These {state.data.abbrev} Codes
+                        </h3>
                         <ul class="space-y-2">
-                            {specificCodes.length > 0 ? specificCodes.map(code => (
+                            {
+                                specificCodes.length > 0 ? (
+                                    specificCodes.map((code) => (
+                                        <li class="flex items-center gap-2 font-medium">
+                                            <svg
+                                                class="h-5 w-5 text-green-300"
+                                                fill="none"
+                                                stroke="currentColor"
+                                                viewBox="0 0 24 24"
+                                            >
+                                                <path
+                                                    stroke-linecap="round"
+                                                    stroke-linejoin="round"
+                                                    stroke-width="2"
+                                                    d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"
+                                                />
+                                            </svg>
+                                            {code}
+                                        </li>
+                                    ))
+                                ) : (
                                     <li class="flex items-center gap-2 font-medium">
-                                        <svg class="w-5 h-5 text-green-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
-                                        {code}
+                                        State {industryTitle} License
                                     </li>
-                            )) : (
-                                    <li class="flex items-center gap-2 font-medium">State {industryTitle} License</li>
-                            )}
+                                )
+                            }
 
                             {/* 2. Universal Local Requirement */}
                             <li class="flex items-center gap-2 font-medium opacity-90">
-                                <svg class="w-5 h-5 text-green-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                                <svg
+                                    class="h-5 w-5 text-green-300"
+                                    fill="none"
+                                    stroke="currentColor"
+                                    viewBox="0 0 24 24"
+                                    ><path
+                                        stroke-linecap="round"
+                                        stroke-linejoin="round"
+                                        stroke-width="2"
+                                        d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"
+                                    ></path></svg
+                                >
                                 Local Muni Registrations
                             </li>
                         </ul>
@@ -121,50 +177,64 @@ const seoDesc = `Centralize ${stateName} ${industryTitle} license tracking. Moni
                 </div>
 
                 {/* Card 2: Workforce Certs */}
-                <div class="bg-white dark:bg-gray-800 border border-gray-100 dark:border-gray-700 rounded-[2.5rem] p-10">
-                    <h2 class="text-2xl font-bold text-gray-900 dark:text-white mb-4">Never Miss a Renewal</h2>
-                    <p class="text-gray-500 dark:text-gray-400 mb-6 text-lg">
-                        Get automated 90, 60, and 30-day reminders for every individual technician's certifications in {stateName}.
+                <div
+                    class="rounded-[2.5rem] border border-gray-100 bg-white p-10 dark:border-gray-700 dark:bg-gray-800"
+                >
+                    <h2 class="mb-4 text-2xl font-bold text-gray-900 dark:text-white">
+                        Never Miss a Renewal
+                    </h2>
+                    <p class="mb-6 text-lg text-gray-500 dark:text-gray-400">
+                        Get automated 90, 60, and 30-day reminders for every individual technician's
+                        certifications in {stateName}.
                     </p>
                     <div class="flex flex-wrap gap-3">
-                        {certs.map(cert => (
-                                <span class="px-4 py-2 bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-300 rounded-lg font-bold text-sm">
-                                {cert}
-                            </span>
-                        ))}
-                        <span class="px-4 py-2 bg-blue-50 dark:bg-blue-900/30 text-[#1A73BC] rounded-lg font-bold text-sm border border-blue-100 dark:border-blue-800">
+                        {
+                            certs.map((cert) => (
+                                <span class="rounded-lg bg-gray-100 px-4 py-2 text-sm font-bold text-gray-700 dark:bg-gray-700 dark:text-gray-300">
+                                    {cert}
+                                </span>
+                            ))
+                        }
+                        <span
+                            class="rounded-lg border border-blue-100 bg-blue-50 px-4 py-2 text-sm font-bold text-[#1A73BC] dark:border-blue-800 dark:bg-blue-900/30"
+                        >
                             + State Drivers License
                         </span>
                     </div>
                 </div>
-
             </div>
 
             {/* SEO Text Block */}
-            <div class="mt-16 prose prose-lg dark:prose-invert max-w-none">
-                <h3>Why {stateName} {industryTitle} Companies Choose AutoIn<span class='text-[#1A73BC]'>Sync</span></h3>
+            <div class="prose prose-lg mt-16 max-w-none dark:prose-invert">
+                <h3>
+                    Why {stateName}
+                    {industryTitle} Companies Choose AutoIn<span class="text-[#1A73BC]">Sync</span>
+                </h3>
                 <p>
-                    Managing compliance in {stateName} requires staying organized with the <strong>{regulator}</strong>.
-                    Whether you are working in a major metro or a rural county, a single expired license on your crew can lead to immediate stop-work orders.
+                    Managing compliance in {stateName} requires staying organized with the <strong
+                        >{regulator}</strong
+                    >. Whether you are working in a major metro or a rural county, a single expired
+                    license on your crew can lead to immediate stop-work orders.
                 </p>
                 <p>
-                    AutoIn<span class='text-[#1A73BC]'>Sync</span> is the only platform built specifically for the <strong>{industryTitle}</strong> industry that helps you organize
-                    your employee roster and expiration dates, ensuring you know exactly who is clear to work on any job site.
+                    AutoIn<span class="text-[#1A73BC]">Sync</span> is the only platform built specifically
+                    for the <strong>{industryTitle}</strong> industry that helps you organize your employee
+                    roster and expiration dates, ensuring you know exactly who is clear to work on any
+                    job site.
                 </p>
             </div>
 
-            <div class="mt-16 pt-8 border-t border-gray-200 dark:border-gray-800 text-center">
+            <div class="mt-16 border-t border-gray-200 pt-8 text-center dark:border-gray-800">
                 <p class="text-sm text-gray-500 dark:text-gray-400">
                     See an error in our {stateName} requirements?{' '}
                     <a
-                            href={`mailto:support@autoinsync.com?subject=Correction for ${stateName} ${industryTitle} Requirements`}
-                            class="text-[#1A73BC] font-bold hover:underline transition-colors"
+                        href={`mailto:support@autoinsync.com?subject=Correction for ${stateName} ${industryTitle} Requirements`}
+                        class="font-bold text-[#1A73BC] transition-colors hover:underline"
                     >
                         Report an Update
                     </a>
                 </p>
             </div>
-
         </div>
     </main>
 </Layout>

@@ -2,14 +2,13 @@
 import { getCollection, render } from 'astro:content';
 import Layout from '../../layouts/Layout.astro';
 import { Image } from 'astro:assets';
-import BaseHead from "../../components/layout/BaseHead.astro";
 import TableOfContents from '../../components/TableOfContents.astro';
-import RelatedPosts from "../../components/RelatedPosts.astro";
+import RelatedPosts from '../../components/RelatedPosts.astro';
 
 // 1. Generate a path for every blog post
 export async function getStaticPaths() {
     const blogEntries = await getCollection('blog');
-    return blogEntries.map(entry => ({
+    return blogEntries.map((entry) => ({
         params: { slug: entry.id },
         props: { entry },
     }));
@@ -36,7 +35,7 @@ const formatDate = (date) => {
 };
 
 // --- Helper: Resolve Image ---
-const resolveImage = (imagePayload, altFallback = "Blog post image") => {
+const resolveImage = (imagePayload, altFallback = 'Blog post image') => {
     if (!imagePayload) return { src: null, alt: altFallback };
     if (typeof imagePayload === 'object' && imagePayload.src) {
         return { src: imagePayload.src, alt: altFallback };
@@ -55,30 +54,37 @@ const ogImage = entry.data.image?.src || '/og-default.jpg';
 ---
 
 <Layout
-        title={entry.data.title}
-        description={entry.data.description}
-        image={ogImage}
-        type="article"
+    title={entry.data.title}
+    description={entry.data.description}
+    image={ogImage}
+    type="article"
 >
-    {/* JSON-LD remains inside Layout via slot or move to BaseHead if preferred, but here it is for direct SEO control */}
-    <script type="application/ld+json" is:inline set:html={JSON.stringify({
-        "@context": "https://schema.org",
-        "@type": "BlogPosting",
-        "headline": entry.data.title,
-        "description": entry.data.description,
-        "image": [new URL(ogImage, Astro.site || 'https://autoinsync.com')],
-        "datePublished": entry.data.pubDate.toISOString(),
-        "author": {
-            "@type": "Person",
-            "name": entry.data.author || "AutoInSync Team",
-            "url": "https://autoinsync.com/about"
-        }
-    })} />
+    {
+        /* JSON-LD remains inside Layout via slot or move to BaseHead if preferred, but here it is for direct SEO control */
+    }
+    <script
+        type="application/ld+json"
+        is:inline
+        set:html={JSON.stringify({
+            '@context': 'https://schema.org',
+            '@type': 'BlogPosting',
+            headline: entry.data.title,
+            description: entry.data.description,
+            image: [new URL(ogImage, Astro.site || 'https://autoinsync.com')],
+            datePublished: entry.data.pubDate.toISOString(),
+            author: {
+                '@type': 'Person',
+                name: entry.data.author || 'AutoInSync Team',
+                url: 'https://autoinsync.com/about',
+            },
+        })}
+    />
 
-    <main class="max-w-7xl mx-auto px-4 sm:px-6 pt-24 pb-12 lg:pt-40 lg:pb-20">
-
-        <header class="max-w-4xl mx-auto text-center mb-12">
-            <div class="flex items-center justify-center gap-3 text-sm font-bold uppercase tracking-widest text-gray-500 dark:text-gray-400 mb-6">
+    <main class="mx-auto max-w-7xl px-4 pb-12 pt-24 sm:px-6 lg:pb-20 lg:pt-40">
+        <header class="mx-auto mb-12 max-w-4xl text-center">
+            <div
+                class="mb-6 flex items-center justify-center gap-3 text-sm font-bold uppercase tracking-widest text-gray-500 dark:text-gray-400"
+            >
                 <time datetime={entry.data.pubDate.toISOString()}>
                     {formatDate(entry.data.pubDate)}
                 </time>
@@ -86,71 +92,110 @@ const ogImage = entry.data.image?.src || '/og-default.jpg';
                 <span class="text-gray-300 dark:text-gray-700">•</span>
 
                 <span class="flex items-center gap-1">
-                    <svg class="w-4 h-4 text-[#1A73BC]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                    <svg
+                        class="h-4 w-4 text-[#1A73BC]"
+                        fill="none"
+                        stroke="currentColor"
+                        viewBox="0 0 24 24"
+                    >
+                        <path
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            stroke-width="2.5"
+                            d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
                     </svg>
                     {readingTime} min read
                 </span>
-                {entry.data.featured && (
-                        <span class="bg-blue-100 text-blue-700 text-xs font-bold px-3 py-1 rounded-full dark:bg-blue-900/30 dark:text-blue-300 uppercase tracking-widest">
-                        Featured
-                    </span>
-                )}
+                {
+                    entry.data.featured && (
+                        <span class="rounded-full bg-blue-100 px-3 py-1 text-xs font-bold uppercase tracking-widest text-blue-700 dark:bg-blue-900/30 dark:text-blue-300">
+                            Featured
+                        </span>
+                    )
+                }
             </div>
 
-            <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight mb-8 leading-tight text-gray-900 dark:text-white">
+            <h1
+                class="mb-8 text-3xl font-extrabold leading-tight tracking-tight text-gray-900 dark:text-white sm:text-5xl"
+            >
                 {entry.data.title}
             </h1>
 
-            <div class="flex items-center justify-center gap-4 mb-10">
-                <div class="h-12 w-12 rounded-full bg-[#1A73BC] flex items-center justify-center text-white font-bold text-xl shadow-lg">
+            <div class="mb-10 flex items-center justify-center gap-4">
+                <div
+                    class="flex h-12 w-12 items-center justify-center rounded-full bg-[#1A73BC] text-xl font-bold text-white shadow-lg"
+                >
                     {entry.data.author ? entry.data.author[0] : 'A'}
                 </div>
                 <div class="text-left">
-                    <p class="font-bold text-gray-900 dark:text-white leading-none mb-1">{entry.data.author || "AutoInSync Team"}</p>
-                    <p class="text-xs font-bold text-[#1A73BC] uppercase tracking-widest">Compliance Expert</p>
+                    <p class="mb-1 font-bold leading-none text-gray-900 dark:text-white">
+                        {entry.data.author || 'AutoInSync Team'}
+                    </p>
+                    <p class="text-xs font-bold uppercase tracking-widest text-[#1A73BC]">
+                        Compliance Expert
+                    </p>
                 </div>
             </div>
         </header>
 
-        <div class="max-w-5xl mx-auto rounded-[2.5rem] overflow-hidden shadow-2xl mb-16 border border-gray-100 dark:border-gray-800">
-            {resolvedImage.src ? (
+        <div
+            class="mx-auto mb-16 max-w-5xl overflow-hidden rounded-[2.5rem] border border-gray-100 shadow-2xl dark:border-gray-800"
+        >
+            {
+                resolvedImage.src ? (
                     <Image
-                            src={entry.data.image}
-                            alt={entry.data.imageAlt || entry.data.title}
-                            width={1200}
-                            height={600}
-                            quality="high"
-                            format="webp"
-                            class="w-full object-cover max-h-[600px]"
+                        src={entry.data.image}
+                        alt={entry.data.imageAlt || entry.data.title}
+                        width={1200}
+                        height={600}
+                        quality="high"
+                        format="webp"
+                        class="max-h-[600px] w-full object-cover"
                     />
-            ) : (
-                    <div class="w-full h-96 bg-gradient-to-br from-[#1A73BC] to-blue-900 flex items-center justify-center">
-                        <span class="text-white font-bold text-2xl tracking-widest uppercase opacity-90">AutoInSync Insights</span>
+                ) : (
+                    <div class="flex h-96 w-full items-center justify-center bg-gradient-to-br from-[#1A73BC] to-blue-900">
+                        <span class="text-2xl font-bold uppercase tracking-widest text-white opacity-90">
+                            AutoInSync Insights
+                        </span>
                     </div>
-            )}
+                )
+            }
         </div>
 
-        <div class="flex flex-col lg:flex-row gap-12 items-start relative">
-
-            <article class="flex-1 min-w-0 prose prose-lg lg:prose-xl dark:prose-invert prose-a:text-[#1A73BC] prose-headings:font-bold prose-headings:tracking-tight prose-img:rounded-3xl max-w-none">
+        <div class="relative flex flex-col items-start gap-12 lg:flex-row">
+            <article
+                class="prose prose-lg min-w-0 max-w-none flex-1 dark:prose-invert lg:prose-xl prose-headings:font-bold prose-headings:tracking-tight prose-a:text-[#1A73BC] prose-img:rounded-3xl"
+            >
                 <Content />
 
-                <div class="mt-20 pt-10 border-t border-gray-100 dark:border-gray-800">
-                    <a href="/blog/" class="inline-flex items-center text-gray-500 dark:text-gray-400 hover:text-[#1A73BC] transition-colors font-bold uppercase tracking-widest text-sm">
+                <div class="mt-20 border-t border-gray-100 pt-10 dark:border-gray-800">
+                    <a
+                        href="/blog/"
+                        class="inline-flex items-center text-sm font-bold uppercase tracking-widest text-gray-500 transition-colors hover:text-[#1A73BC] dark:text-gray-400"
+                    >
                         <span class="mr-2">←</span> Back to all insights
                     </a>
                 </div>
             </article>
 
             {/* Sticky sidebar */}
-            <aside class="hidden lg:block w-80 sticky top-32">
+            <aside class="sticky top-32 hidden w-80 lg:block">
                 <TableOfContents headings={headings} />
 
-                <div class="mt-10 p-8 bg-blue-50 dark:bg-gray-800/50 rounded-3xl border border-blue-100 dark:border-gray-700 shadow-sm">
-                    <h4 class="font-extrabold text-gray-900 dark:text-white mb-3">Audit-Proof Your Crew</h4>
-                    <p class="text-sm text-gray-600 dark:text-gray-400 mb-6 leading-relaxed">Stop tracking certs on spreadsheets. Get compliant in minutes with our automated dashboard.</p>
-                    <a href="/pricing/" class="block text-center bg-[#1A73BC] text-white py-3 rounded-xl font-bold hover:bg-blue-600 transition-all shadow-lg shadow-blue-500/20">
+                <div
+                    class="mt-10 rounded-3xl border border-blue-100 bg-blue-50 p-8 shadow-sm dark:border-gray-700 dark:bg-gray-800/50"
+                >
+                    <h4 class="mb-3 font-extrabold text-gray-900 dark:text-white">
+                        Audit-Proof Your Crew
+                    </h4>
+                    <p class="mb-6 text-sm leading-relaxed text-gray-600 dark:text-gray-400">
+                        Stop tracking certs on spreadsheets. Get compliant in minutes with our
+                        automated dashboard.
+                    </p>
+                    <a
+                        href="/pricing/"
+                        class="block rounded-xl bg-[#1A73BC] py-3 text-center font-bold text-white shadow-lg shadow-blue-500/20 transition-all hover:bg-blue-600"
+                    >
                         Get Started Free
                     </a>
                 </div>

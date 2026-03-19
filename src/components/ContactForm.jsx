@@ -2,14 +2,26 @@ import { useState, useEffect, useRef } from 'preact/hooks';
 
 // Icons as inline SVG to avoid dependency issues
 const MailIcon = () => (
-    <svg xmlns="http://www.w3.org/2000/svg" className="w-5 h-5" viewBox="0 0 20 20" fill="currentColor">
+    <svg
+        xmlns="http://www.w3.org/2000/svg"
+        className="h-5 w-5"
+        viewBox="0 0 20 20"
+        fill="currentColor"
+    >
         <path d="M2.003 5.884L10 9.882l7.997-3.998A2 2 0 0016 4H4a2 2 0 00-1.997 1.884z" />
         <path d="M18 8.118l-8 4-8-4V14a2 2 0 002 2h12a2 2 0 002-2V8.118z" />
     </svg>
 );
 
 const CheckIcon = () => (
-    <svg xmlns="http://www.w3.org/2000/svg" className="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+    <svg
+        xmlns="http://www.w3.org/2000/svg"
+        className="h-8 w-8"
+        fill="none"
+        viewBox="0 0 24 24"
+        stroke="currentColor"
+        strokeWidth={2}
+    >
         <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
     </svg>
 );
@@ -26,7 +38,7 @@ export default function ContactForm() {
     // In Astro, use import.meta.env.PROD or specific vars
     const ENABLE_TURNSTILE = import.meta.env.PROD;
     const SITE_KEY = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || '1x00000000000000000000AA';
-    const API_URL = "https://api.autoinsync.com/v1/contact"; // Hardcode or use env var
+    const API_URL = import.meta.env.PUBLIC_API_URL || 'https://api.autoinsync.com/v1/contact';
 
     // --- TURNSTILE STATE ---
     const [turnstileToken, setTurnstileToken] = useState('');
@@ -43,7 +55,7 @@ export default function ContactForm() {
         if (!script) {
             script = document.createElement('script');
             script.id = scriptId;
-            script.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
+            script.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
             script.async = true;
             script.defer = true;
             document.body.appendChild(script);
@@ -63,10 +75,10 @@ export default function ContactForm() {
                             setError('Security check failed. Please refresh.');
                             setTurnstileToken('');
                         },
-                        theme: 'light' // Force light for this white background
+                        theme: 'light', // Force light for this white background
                     });
                 } catch (e) {
-                    console.warn("Turnstile render error:", e);
+                    console.warn('Turnstile render error:', e);
                 }
             }
         };
@@ -109,14 +121,14 @@ export default function ContactForm() {
             const response = await fetch(API_URL, {
                 method: 'POST',
                 headers: {
-                    'Content-Type': 'application/json'
+                    'Content-Type': 'application/json',
                 },
                 body: JSON.stringify({
                     name,
                     email,
                     message,
-                    cfToken: ENABLE_TURNSTILE ? turnstileToken : undefined
-                })
+                    cfToken: ENABLE_TURNSTILE ? turnstileToken : undefined,
+                }),
             });
 
             if (!response.ok) {
@@ -142,22 +154,27 @@ export default function ContactForm() {
     const isButtonDisabled = (ENABLE_TURNSTILE && !turnstileToken) || loading;
 
     return (
-        <div className="w-full max-w-4xl grid grid-cols-1 md:grid-cols-2 shadow-2xl rounded-xl overflow-hidden bg-white mx-auto my-12">
-
+        <div className="mx-auto my-12 grid w-full max-w-4xl grid-cols-1 overflow-hidden rounded-xl bg-white shadow-2xl md:grid-cols-2">
             {/* Left Column: Info/Branding */}
-            <div className="p-8 bg-blue-600 text-white flex flex-col justify-between h-full min-h-[300px]">
+            <div className="flex h-full min-h-[300px] flex-col justify-between bg-blue-600 p-8 text-white">
                 <div>
-                    <div className="h-10 w-10 bg-white/20 rounded-full flex items-center justify-center mb-6">
+                    <div className="mb-6 flex h-10 w-10 items-center justify-center rounded-full bg-white/20">
                         <MailIcon />
                     </div>
-                    <h2 className="text-2xl font-bold mb-4">Get In Touch</h2>
-                    <p className="text-blue-100 text-sm leading-relaxed">
-                        We're here to help you simplify compliance. Fill out the form or reach us directly via email.
+                    <h2 className="mb-4 text-2xl font-bold">Get In Touch</h2>
+                    <p className="text-sm leading-relaxed text-blue-100">
+                        We're here to help you simplify compliance. Fill out the form or reach us
+                        directly via email.
                     </p>
                 </div>
                 <div className="mt-8">
-                    <p className="text-xs font-semibold uppercase tracking-wider text-blue-200 mb-2">Support Email</p>
-                    <a href="mailto:support@autoinsync.com" className="flex items-center font-medium hover:text-blue-100 transition-colors">
+                    <p className="mb-2 text-xs font-semibold uppercase tracking-wider text-blue-200">
+                        Support Email
+                    </p>
+                    <a
+                        href="mailto:support@autoinsync.com"
+                        className="flex items-center font-medium transition-colors hover:text-blue-100"
+                    >
                         support@autoinsync.com
                     </a>
                 </div>
@@ -166,30 +183,41 @@ export default function ContactForm() {
             {/* Right Column: Form */}
             <div className="p-8">
                 {success ? (
-                    <div className="h-full flex flex-col justify-center items-center text-center py-10">
-                        <div className="w-16 h-16 mx-auto text-green-600 bg-green-50 rounded-full flex items-center justify-center mb-6">
+                    <div className="flex h-full flex-col items-center justify-center py-10 text-center">
+                        <div className="mx-auto mb-6 flex h-16 w-16 items-center justify-center rounded-full bg-green-50 text-green-600">
                             <CheckIcon />
                         </div>
                         <h2 className="text-2xl font-bold text-slate-900">Message Sent!</h2>
                         <p className="mt-2 text-slate-600">
-                            We received your request and will follow up shortly at <span className="font-semibold">{email}</span>.
+                            We received your request and will follow up shortly at{' '}
+                            <span className="font-semibold">{email}</span>.
                         </p>
-                        <a href="/" className="mt-8 inline-block bg-blue-600 text-white font-bold py-2 px-6 rounded-lg hover:bg-blue-700 transition-colors">
+                        <a
+                            href="/"
+                            className="mt-8 inline-block rounded-lg bg-blue-600 px-6 py-2 font-bold text-white transition-colors hover:bg-blue-700"
+                        >
                             Back to Home
                         </a>
                     </div>
                 ) : (
                     <form onSubmit={handleSubmit} className="space-y-5">
-                        <h3 className="text-xl font-bold text-slate-900 md:hidden">Send a Message</h3>
+                        <h3 className="text-xl font-bold text-slate-900 md:hidden">
+                            Send a Message
+                        </h3>
 
                         {error && (
-                            <div className="bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded-lg text-sm">
+                            <div className="rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
                                 {error}
                             </div>
                         )}
 
                         <div>
-                            <label htmlFor="name" className="block text-sm font-medium text-slate-700 mb-1">Your Name</label>
+                            <label
+                                htmlFor="name"
+                                className="mb-1 block text-sm font-medium text-slate-700"
+                            >
+                                Your Name
+                            </label>
                             <input
                                 id="name"
                                 type="text"
@@ -197,12 +225,17 @@ export default function ContactForm() {
                                 onChange={(e) => setName(e.target.value)}
                                 required
                                 placeholder="Jane Doe"
-                                className="w-full px-3 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition-all"
+                                className="w-full rounded-lg border border-slate-300 px-3 py-2 outline-none transition-all focus:border-blue-500 focus:ring-2 focus:ring-blue-500"
                             />
                         </div>
 
                         <div>
-                            <label htmlFor="email" className="block text-sm font-medium text-slate-700 mb-1">Your Email</label>
+                            <label
+                                htmlFor="email"
+                                className="mb-1 block text-sm font-medium text-slate-700"
+                            >
+                                Your Email
+                            </label>
                             <input
                                 id="email"
                                 type="email"
@@ -210,12 +243,17 @@ export default function ContactForm() {
                                 onChange={(e) => setEmail(e.target.value)}
                                 required
                                 placeholder="you@example.com"
-                                className="w-full px-3 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition-all"
+                                className="w-full rounded-lg border border-slate-300 px-3 py-2 outline-none transition-all focus:border-blue-500 focus:ring-2 focus:ring-blue-500"
                             />
                         </div>
 
                         <div>
-                            <label htmlFor="message" className="block text-sm font-medium text-slate-700 mb-1">Message</label>
+                            <label
+                                htmlFor="message"
+                                className="mb-1 block text-sm font-medium text-slate-700"
+                            >
+                                Message
+                            </label>
                             <textarea
                                 id="message"
                                 value={message}
@@ -223,7 +261,7 @@ export default function ContactForm() {
                                 required
                                 rows="4"
                                 placeholder="How can we help you?"
-                                className="w-full px-3 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none resize-none transition-all"
+                                className="w-full resize-none rounded-lg border border-slate-300 px-3 py-2 outline-none transition-all focus:border-blue-500 focus:ring-2 focus:ring-blue-500"
                             />
                         </div>
 
@@ -237,14 +275,13 @@ export default function ContactForm() {
                         <button
                             type="submit"
                             disabled={isButtonDisabled}
-                            className={`w-full py-3 px-4 rounded-lg font-bold text-white transition-all shadow-md
-                                ${isButtonDisabled
-                                ? 'bg-slate-300 cursor-not-allowed shadow-none'
-                                : 'bg-blue-600 hover:bg-blue-700 hover:-translate-y-0.5'
-                            }
-                            `}
+                            className={`w-full rounded-lg px-4 py-3 font-bold text-white shadow-md transition-all ${
+                                isButtonDisabled
+                                    ? 'cursor-not-allowed bg-slate-300 shadow-none'
+                                    : 'bg-blue-600 hover:-translate-y-0.5 hover:bg-blue-700'
+                            } `}
                         >
-                            {loading ? "Sending..." : "Send Message"}
+                            {loading ? 'Sending...' : 'Send Message'}
                         </button>
                     </form>
                 )}

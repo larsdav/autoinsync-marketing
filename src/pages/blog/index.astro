@@ -2,8 +2,6 @@
 import { getCollection } from 'astro:content';
 import { Image } from 'astro:assets';
 import Layout from '../../layouts/Layout.astro';
-import PublicHeader from '../../components/layout/PublicHeader.jsx';
-import Footer from "../../components/layout/Footer.astro";
 
 const allPosts = await getCollection('blog');
 const sortedPosts = allPosts.sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
@@ -20,121 +18,164 @@ const formatDate = (date) => {
     });
 };
 
-const seoTitle = "AutoInSync Blog | Workforce Compliance & Safety Insights";
-const seoDescription = "Stay updated with the latest in OSHA compliance, safety certification tracking, and workforce management tips for skilled trades.";
+const seoTitle = 'AutoInSync Blog | Workforce Compliance & Safety Insights';
+const seoDescription =
+    'Stay updated with the latest in OSHA compliance, safety certification tracking, and workforce management tips for skilled trades.';
 ---
 
 <Layout title={seoTitle} description={seoDescription}>
-
-    <main class="max-w-7xl mx-auto px-4 sm:px-6 pt-24 pb-12 sm:pt-32 sm:pb-20 lg:pt-40">
-
-        <div class="text-center mb-16">
-            <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight mb-6 leading-tight">
+    <main class="mx-auto max-w-7xl px-4 pb-12 pt-24 sm:px-6 sm:pb-20 sm:pt-32 lg:pt-40">
+        <div class="mb-16 text-center">
+            <h1
+                class="mb-6 text-4xl font-extrabold leading-tight tracking-tight sm:text-5xl lg:text-6xl"
+            >
                 Latest News & <span class="text-[#1A73BC]">Insights</span>
             </h1>
-            <p class="text-xl text-gray-600 dark:text-gray-400 max-w-2xl mx-auto leading-relaxed">
-                Expert advice on <span class="font-semibold text-gray-900 dark:text-white">compliance management</span>, safety standards, and industry news for skilled trades.
+            <p class="mx-auto max-w-2xl text-xl leading-relaxed text-gray-600 dark:text-gray-400">
+                Expert advice on <span class="font-semibold text-gray-900 dark:text-white"
+                    >compliance management</span
+                >, safety standards, and industry news for skilled trades.
             </p>
         </div>
 
         {/* FEATURED POST SECTION */}
-        {featuredPost && (
+        {
+            featuredPost && (
                 <div class="mb-16">
-                    <article class="relative bg-white dark:bg-gray-800 rounded-[2.5rem] shadow-xl border border-gray-100 dark:border-gray-700 overflow-hidden group">
-                        <a href={`/blog/${featuredPost.id}/`} class="flex flex-col lg:flex-row min-h-[400px]">
-
-                            <div class="lg:w-3/5 relative h-64 lg:h-auto overflow-hidden">
+                    <article class="group relative overflow-hidden rounded-[2.5rem] border border-gray-100 bg-white shadow-xl dark:border-gray-700 dark:bg-gray-800">
+                        <a
+                            href={`/blog/${featuredPost.id}/`}
+                            class="flex min-h-[400px] flex-col lg:flex-row"
+                        >
+                            <div class="relative h-64 overflow-hidden lg:h-auto lg:w-3/5">
                                 {featuredPost.data.image ? (
-                                        <Image
-                                                src={featuredPost.data.image}
-                                                alt={featuredPost.data.imageAlt || featuredPost.data.title}
-                                                width={1200}
-                                                height={800}
-                                                quality="high"
-                                                format="webp"
-                                                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
-                                        />
+                                    <Image
+                                        src={featuredPost.data.image}
+                                        alt={featuredPost.data.imageAlt || featuredPost.data.title}
+                                        width={1200}
+                                        height={800}
+                                        quality="high"
+                                        format="webp"
+                                        class="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+                                    />
                                 ) : (
-                                        <div class="w-full h-full bg-slate-100 dark:bg-slate-700 flex items-center justify-center text-slate-400">
-                                            <svg class="w-20 h-20" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2m-4-3H9M7 16h6M7 8h6v4H7V8z"></path></svg>
-                                        </div>
+                                    <div class="flex h-full w-full items-center justify-center bg-slate-100 text-slate-400 dark:bg-slate-700">
+                                        <svg
+                                            class="h-20 w-20"
+                                            fill="none"
+                                            stroke="currentColor"
+                                            viewBox="0 0 24 24"
+                                        >
+                                            <path
+                                                stroke-linecap="round"
+                                                stroke-linejoin="round"
+                                                stroke-width="1.5"
+                                                d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2m-4-3H9M7 16h6M7 8h6v4H7V8z"
+                                            />
+                                        </svg>
+                                    </div>
                                 )}
-                                <div class="absolute top-6 left-6">
-                                <span class="bg-[#1A73BC] text-white text-xs font-bold uppercase tracking-widest px-4 py-2 rounded-full shadow-lg">
-                                    Featured Post
-                                </span>
+                                <div class="absolute left-6 top-6">
+                                    <span class="rounded-full bg-[#1A73BC] px-4 py-2 text-xs font-bold uppercase tracking-widest text-white shadow-lg">
+                                        Featured Post
+                                    </span>
                                 </div>
                             </div>
 
-                            <div class="lg:w-2/5 p-8 lg:p-12 flex flex-col justify-center">
-                                <div class="flex items-center text-xs font-bold uppercase tracking-widest text-[#1A73BC] mb-4">
+                            <div class="flex flex-col justify-center p-8 lg:w-2/5 lg:p-12">
+                                <div class="mb-4 flex items-center text-xs font-bold uppercase tracking-widest text-[#1A73BC]">
                                     {formatDate(featuredPost.data.pubDate)}
                                 </div>
-                                <h2 class="text-3xl lg:text-4xl font-extrabold text-gray-900 dark:text-white mb-6 group-hover:text-[#1A73BC] transition-colors leading-tight">
+                                <h2 class="mb-6 text-3xl font-extrabold leading-tight text-gray-900 transition-colors group-hover:text-[#1A73BC] dark:text-white lg:text-4xl">
                                     {featuredPost.data.title}
                                 </h2>
-                                <p class="text-lg text-gray-600 dark:text-gray-300 mb-8 leading-relaxed line-clamp-4">
+                                <p class="mb-8 line-clamp-4 text-lg leading-relaxed text-gray-600 dark:text-gray-300">
                                     {featuredPost.data.description}
                                 </p>
-                                <div class="flex items-center text-[#1A73BC] font-bold text-lg mt-auto">
-                                    Read Article <span class="ml-2 transition-transform group-hover:translate-x-2">→</span>
+                                <div class="mt-auto flex items-center text-lg font-bold text-[#1A73BC]">
+                                    Read Article{' '}
+                                    <span class="ml-2 transition-transform group-hover:translate-x-2">
+                                        →
+                                    </span>
                                 </div>
                             </div>
                         </a>
                     </article>
                 </div>
-        )}
+            )
+        }
 
         {/* REMAINING POSTS GRID */}
         <div class="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
-            {remainingPosts.map((post) => (
-                    <article class="flex flex-col bg-white dark:bg-gray-800 rounded-3xl shadow-sm hover:shadow-xl border border-gray-100 dark:border-gray-700 overflow-hidden transition-all duration-300 group">
+            {
+                remainingPosts.map((post) => (
+                    <article class="group flex flex-col overflow-hidden rounded-3xl border border-gray-100 bg-white shadow-sm transition-all duration-300 hover:shadow-xl dark:border-gray-700 dark:bg-gray-800">
                         <a href={`/blog/${post.id}/`} class="block flex-1">
-                            <div class="h-56 w-full bg-gray-100 dark:bg-gray-700 overflow-hidden relative">
+                            <div class="relative h-56 w-full overflow-hidden bg-gray-100 dark:bg-gray-700">
                                 {post.data.image ? (
-                                        <Image
-                                                src={post.data.image}
-                                                alt={post.data.imageAlt || post.data.title}
-                                                width={600}
-                                                height={400}
-                                                quality="mid"
-                                                format="webp"
-                                                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                                        />
+                                    <Image
+                                        src={post.data.image}
+                                        alt={post.data.imageAlt || post.data.title}
+                                        width={600}
+                                        height={400}
+                                        quality="mid"
+                                        format="webp"
+                                        class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                                    />
                                 ) : (
-                                        <div class="w-full h-full flex items-center justify-center text-gray-400">
-                                            <svg class="w-12 h-12" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
-                                        </div>
+                                    <div class="flex h-full w-full items-center justify-center text-gray-400">
+                                        <svg
+                                            class="h-12 w-12"
+                                            fill="none"
+                                            stroke="currentColor"
+                                            viewBox="0 0 24 24"
+                                        >
+                                            <path
+                                                stroke-linecap="round"
+                                                stroke-linejoin="round"
+                                                stroke-width="1.5"
+                                                d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"
+                                            />
+                                        </svg>
+                                    </div>
                                 )}
                             </div>
-                            <div class="p-8 flex flex-col h-full">
-                                <div class="flex items-center justify-between text-xs font-bold uppercase tracking-widest text-gray-500 dark:text-gray-400 mb-4">
+                            <div class="flex h-full flex-col p-8">
+                                <div class="mb-4 flex items-center justify-between text-xs font-bold uppercase tracking-widest text-gray-500 dark:text-gray-400">
                                     <time datetime={post.data.pubDate.toISOString()}>
                                         {formatDate(post.data.pubDate)}
                                     </time>
                                     <span class="text-[#1A73BC]">
-                                    {(post.data.tags && post.data.tags.length > 0) ? post.data.tags[0] : 'Insight'}
-                                </span>
+                                        {post.data.tags && post.data.tags.length > 0
+                                            ? post.data.tags[0]
+                                            : 'Insight'}
+                                    </span>
                                 </div>
-                                <h3 class="text-2xl font-bold text-gray-900 dark:text-white mb-4 group-hover:text-[#1A73BC] transition-colors line-clamp-2 leading-tight">
+                                <h3 class="mb-4 line-clamp-2 text-2xl font-bold leading-tight text-gray-900 transition-colors group-hover:text-[#1A73BC] dark:text-white">
                                     {post.data.title}
                                 </h3>
-                                <p class="text-gray-600 dark:text-gray-300 mb-6 flex-1 leading-relaxed">
+                                <p class="mb-6 flex-1 leading-relaxed text-gray-600 dark:text-gray-300">
                                     {post.data.description}
                                 </p>
-                                <div class="flex items-center text-[#1A73BC] font-bold text-sm mt-auto">
-                                    Read Full Article <span class="ml-2 transition-transform group-hover:translate-x-1">→</span>
+                                <div class="mt-auto flex items-center text-sm font-bold text-[#1A73BC]">
+                                    Read Full Article{' '}
+                                    <span class="ml-2 transition-transform group-hover:translate-x-1">
+                                        →
+                                    </span>
                                 </div>
                             </div>
                         </a>
                     </article>
-            ))}
+                ))
+            }
         </div>
 
-        {allPosts.length === 0 && (
-                <div class="text-center py-32 bg-white dark:bg-gray-800 rounded-3xl border border-dashed border-gray-200 dark:border-gray-700">
+        {
+            allPosts.length === 0 && (
+                <div class="rounded-3xl border border-dashed border-gray-200 bg-white py-32 text-center dark:border-gray-700 dark:bg-gray-800">
                     <p class="text-xl text-gray-500">No insights published yet. Check back soon!</p>
                 </div>
-        )}
+            )
+        }
     </main>
 </Layout>

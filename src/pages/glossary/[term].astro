@@ -1,8 +1,6 @@
 ---
 import { getCollection } from 'astro:content';
 import Layout from '../../layouts/Layout.astro';
-import PublicHeader from '../../components/layout/PublicHeader.jsx';
-import Footer from '../../components/layout/Footer.astro';
 
 // 1. Fetch paths from Content Collection with Prev/Next logic
 export async function getStaticPaths() {
@@ -27,85 +25,119 @@ const { title, definition, details, related, category } = entry.data;
 ---
 
 <Layout
-        title={`${title} Definition | AutoInSync Compliance Glossary`}
-        description={`What is ${title}? Learn the definition, requirements, and best practices for ${title} in our compliance glossary.`}
+    title={`${title} Definition | AutoInSync Compliance Glossary`}
+    description={`What is ${title}? Learn the definition, requirements, and best practices for ${title} in our compliance glossary.`}
 >
-    <main class="bg-gray-50 dark:bg-gray-900 min-h-screen pt-24 pb-20 lg:pt-40 lg:pb-32">
-        <div class="max-w-4xl mx-auto px-4 sm:px-6">
-
+    <main class="min-h-screen bg-gray-50 pb-20 pt-24 dark:bg-gray-900 lg:pb-32 lg:pt-40">
+        <div class="mx-auto max-w-4xl px-4 sm:px-6">
             <nav class="mb-8">
-                <a href="/glossary/" class="text-sm font-bold text-[#1A73BC] hover:underline uppercase tracking-widest">
+                <a
+                    href="/glossary/"
+                    class="text-sm font-bold uppercase tracking-widest text-[#1A73BC] hover:underline"
+                >
                     ← Back to Glossary Index
                 </a>
             </nav>
 
-            <article class="bg-white dark:bg-gray-800 rounded-[2.5rem] shadow-sm border border-gray-100 dark:border-gray-700 p-8 md:p-16">
+            <article
+                class="rounded-[2.5rem] border border-gray-100 bg-white p-8 shadow-sm dark:border-gray-700 dark:bg-gray-800 md:p-16"
+            >
                 <header class="mb-10">
-                    <span class="text-xs font-bold text-[#1A73BC] uppercase tracking-[0.2em] mb-4 block">
+                    <span
+                        class="mb-4 block text-xs font-bold uppercase tracking-[0.2em] text-[#1A73BC]"
+                    >
                         {category} Terminology
                     </span>
-                    <h1 class="text-4xl md:text-6xl font-extrabold text-gray-900 dark:text-white tracking-tight leading-tight">
+                    <h1
+                        class="text-4xl font-extrabold leading-tight tracking-tight text-gray-900 dark:text-white md:text-6xl"
+                    >
                         {title}
                     </h1>
                 </header>
 
-                <div class="prose prose-lg dark:prose-invert max-w-none">
-                    <div class="bg-blue-50 dark:bg-blue-900/20 p-8 rounded-3xl border-l-4 border-[#1A73BC] mb-10">
-                        <p class="text-xl font-medium text-gray-800 dark:text-blue-100 italic leading-relaxed">
+                <div class="prose prose-lg max-w-none dark:prose-invert">
+                    <div
+                        class="mb-10 rounded-3xl border-l-4 border-[#1A73BC] bg-blue-50 p-8 dark:bg-blue-900/20"
+                    >
+                        <p
+                            class="text-xl font-medium italic leading-relaxed text-gray-800 dark:text-blue-100"
+                        >
                             "{definition}"
                         </p>
                     </div>
 
-                    <h2 class="text-2xl font-bold mb-4">Why it matters for your business</h2>
-                    <p class="text-gray-600 dark:text-gray-300 leading-relaxed">
+                    <h2 class="mb-4 text-2xl font-bold">Why it matters for your business</h2>
+                    <p class="leading-relaxed text-gray-600 dark:text-gray-300">
                         {details}
                     </p>
 
-                    <div class="mt-12 pt-10 border-t border-gray-100 dark:border-gray-700">
-                        <h3 class="text-sm font-bold uppercase tracking-widest text-gray-400 mb-6">Related Terms</h3>
+                    <div class="mt-12 border-t border-gray-100 pt-10 dark:border-gray-700">
+                        <h3 class="mb-6 text-sm font-bold uppercase tracking-widest text-gray-400">
+                            Related Terms
+                        </h3>
                         <div class="flex flex-wrap gap-3">
-                            {related.map(item => (
-                                    <span class="px-4 py-2 bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-300 rounded-full text-sm font-medium">
-                                    {item}
-                                </span>
-                            ))}
+                            {
+                                related.map((item) => (
+                                    <span class="rounded-full bg-gray-100 px-4 py-2 text-sm font-medium text-gray-700 dark:bg-gray-700 dark:text-gray-300">
+                                        {item}
+                                    </span>
+                                ))
+                            }
                         </div>
                     </div>
                 </div>
 
                 {/* Prev/Next Navigation */}
-                <div class="grid grid-cols-2 gap-4 mt-16 pt-8 border-t border-gray-100 dark:border-gray-700">
+                <div
+                    class="mt-16 grid grid-cols-2 gap-4 border-t border-gray-100 pt-8 dark:border-gray-700"
+                >
                     <div>
-                        {prev && (
+                        {
+                            prev && (
                                 <a href={`/glossary/${prev.id}/`} class="group block text-left">
-                                    <span class="text-xs font-bold text-gray-400 uppercase tracking-widest mb-1 block group-hover:text-[#1A73BC] transition-colors">Previous Term</span>
-                                    <span class="text-lg font-bold text-gray-900 dark:text-white group-hover:underline decoration-2 underline-offset-4 decoration-[#1A73BC]">
-                                    {prev.data.title}
-                                </span>
+                                    <span class="mb-1 block text-xs font-bold uppercase tracking-widest text-gray-400 transition-colors group-hover:text-[#1A73BC]">
+                                        Previous Term
+                                    </span>
+                                    <span class="text-lg font-bold text-gray-900 decoration-[#1A73BC] decoration-2 underline-offset-4 group-hover:underline dark:text-white">
+                                        {prev.data.title}
+                                    </span>
                                 </a>
-                        )}
+                            )
+                        }
                     </div>
                     <div class="text-right">
-                        {next && (
+                        {
+                            next && (
                                 <a href={`/glossary/${next.id}/`} class="group block">
-                                    <span class="text-xs font-bold text-gray-400 uppercase tracking-widest mb-1 block group-hover:text-[#1A73BC] transition-colors">Next Term</span>
-                                    <span class="text-lg font-bold text-gray-900 dark:text-white group-hover:underline decoration-2 underline-offset-4 decoration-[#1A73BC]">
-                                    {next.data.title}
-                                </span>
+                                    <span class="mb-1 block text-xs font-bold uppercase tracking-widest text-gray-400 transition-colors group-hover:text-[#1A73BC]">
+                                        Next Term
+                                    </span>
+                                    <span class="text-lg font-bold text-gray-900 decoration-[#1A73BC] decoration-2 underline-offset-4 group-hover:underline dark:text-white">
+                                        {next.data.title}
+                                    </span>
                                 </a>
-                        )}
+                            )
+                        }
                     </div>
                 </div>
             </article>
 
-            <div class="mt-12 bg-[#1A73BC] rounded-[2.5rem] p-10 text-white flex flex-col md:flex-row items-center justify-between shadow-xl shadow-blue-500/20">
-                <div class="mb-8 md:mb-0 text-center md:text-left">
-                    <h3 class="text-2xl font-bold mb-2">Tired of manual tracking?</h3>
-                    <p class="text-blue-100">Automate your {title} monitoring and get back to work.</p>
+            <div
+                class="mt-12 flex flex-col items-center justify-between rounded-[2.5rem] bg-[#1A73BC] p-10 text-white shadow-xl shadow-blue-500/20 md:flex-row"
+            >
+                <div class="mb-8 text-center md:mb-0 md:text-left">
+                    <h3 class="mb-2 text-2xl font-bold">Tired of manual tracking?</h3>
+                    <p class="text-blue-100">
+                        Automate your {title} monitoring and get back to work.
+                    </p>
                 </div>
-                <a href="/pricing/" class="px-8 py-4 bg-white text-[#1A73BC] font-bold rounded-2xl hover:bg-blue-50 transition-colors shadow-lg">
+                <a
+                    href="/pricing/"
+                    class="rounded-2xl bg-white px-8 py-4 font-bold text-[#1A73BC] shadow-lg transition-colors hover:bg-blue-50"
+                >
                     Start Free Trial
                 </a>
             </div>
         </div>
-    </main>
+    </main></Layout
+>

@@ -1,53 +1,104 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import PublicHeader from '../components/layout/PublicHeader.jsx';
-import Footer from '../components/layout/Footer.astro';
 
-const seoTitle = "Security Overview | Enterprise-Grade Compliance Tracking";
-const seoDescription = "Learn about AutoInSync's security posture, including data encryption, identity management via Auth0, and our secure cloud infrastructure.";
+const seoTitle = 'Security Overview | Enterprise-Grade Compliance Tracking';
+const seoDescription =
+    "Learn about AutoInSync's security posture, including data encryption, identity management via Auth0, and our secure cloud infrastructure.";
 ---
 
 <Layout title={seoTitle} description={seoDescription}>
-
-    <main class="bg-gray-50 dark:bg-gray-900 min-h-screen pt-24 pb-20 lg:pt-40 lg:pb-32">
-        <div class="max-w-4xl mx-auto px-4 sm:px-6">
-
-            <div class="text-center mb-16">
-                <span class="inline-flex items-center px-4 py-1.5 rounded-full text-xs font-bold bg-blue-100 text-blue-700 dark:bg-blue-900/30 dark:text-blue-300 uppercase tracking-widest mb-4">
+    <main class="min-h-screen bg-gray-50 pb-20 pt-24 dark:bg-gray-900 lg:pb-32 lg:pt-40">
+        <div class="mx-auto max-w-4xl px-4 sm:px-6">
+            <div class="mb-16 text-center">
+                <span
+                    class="mb-4 inline-flex items-center rounded-full bg-blue-100 px-4 py-1.5 text-xs font-bold uppercase tracking-widest text-blue-700 dark:bg-blue-900/30 dark:text-blue-300"
+                >
                     Trust & Reliability
                 </span>
-                <h1 class="text-4xl sm:text-6xl font-extrabold text-gray-900 dark:text-white mb-6 tracking-tight">
+                <h1
+                    class="mb-6 text-4xl font-extrabold tracking-tight text-gray-900 dark:text-white sm:text-6xl"
+                >
                     Security <span class="text-[#1A73BC]">Overview</span>
                 </h1>
-                <p class="text-xl text-gray-600 dark:text-gray-400 max-w-2xl mx-auto leading-relaxed">
-                    At AutoInSync, security isn't a feature—it's the foundation of everything we build. We employ industry-standard safeguards to protect your professional workforce data.
+                <p
+                    class="mx-auto max-w-2xl text-xl leading-relaxed text-gray-600 dark:text-gray-400"
+                >
+                    At AutoInSync, security isn't a feature—it's the foundation of everything we
+                    build. We employ industry-standard safeguards to protect your professional
+                    workforce data.
                 </p>
             </div>
 
             <div class="grid gap-8">
-                <section class="bg-white dark:bg-gray-800 p-8 lg:p-12 rounded-[2.5rem] shadow-sm border border-gray-100 dark:border-gray-700">
-                    <div class="flex items-center gap-4 mb-6">
-                        <div class="w-12 h-12 bg-blue-50 dark:bg-blue-900/30 rounded-2xl flex items-center justify-center text-[#1A73BC]">
-                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path></svg>
+                <section
+                    class="rounded-[2.5rem] border border-gray-100 bg-white p-8 shadow-sm dark:border-gray-700 dark:bg-gray-800 lg:p-12"
+                >
+                    <div class="mb-6 flex items-center gap-4">
+                        <div
+                            class="flex h-12 w-12 items-center justify-center rounded-2xl bg-blue-50 text-[#1A73BC] dark:bg-blue-900/30"
+                        >
+                            <svg
+                                class="h-6 w-6"
+                                fill="none"
+                                stroke="currentColor"
+                                viewBox="0 0 24 24"
+                                ><path
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                    stroke-width="2"
+                                    d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"
+                                ></path></svg
+                            >
                         </div>
-                        <h2 class="text-2xl font-bold text-gray-900 dark:text-white">Data Encryption</h2>
+                        <h2 class="text-2xl font-bold text-gray-900 dark:text-white">
+                            Data Encryption
+                        </h2>
                     </div>
-                    <div class="space-y-4 text-gray-600 dark:text-gray-300 leading-relaxed">
-                        <p><strong>In Transit:</strong> All data sent to or from AutoInSync is encrypted in transit using 256-bit encryption via TLS 1.3. We enforce HTTPS across our entire platform to prevent man-in-the-middle attacks.</p>
-                        <p><strong>At Rest:</strong> Our data is stored using AES-256 encryption at the storage layer. This ensures that even in the event of physical hardware theft, your certification records remain unreadable.</p>
+                    <div class="space-y-4 leading-relaxed text-gray-600 dark:text-gray-300">
+                        <p>
+                            <strong>In Transit:</strong> All data sent to or from AutoInSync is encrypted
+                            in transit using 256-bit encryption via TLS 1.3. We enforce HTTPS across our
+                            entire platform to prevent man-in-the-middle attacks.
+                        </p>
+                        <p>
+                            <strong>At Rest:</strong> Our data is stored using AES-256 encryption at the
+                            storage layer. This ensures that even in the event of physical hardware theft,
+                            your certification records remain unreadable.
+                        </p>
                     </div>
                 </section>
 
-                <section class="bg-white dark:bg-gray-800 p-8 lg:p-12 rounded-[2.5rem] shadow-sm border border-gray-100 dark:border-gray-700">
-                    <div class="flex items-center gap-4 mb-6">
-                        <div class="w-12 h-12 bg-blue-50 dark:bg-blue-900/30 rounded-2xl flex items-center justify-center text-[#1A73BC]">
-                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path></svg>
+                <section
+                    class="rounded-[2.5rem] border border-gray-100 bg-white p-8 shadow-sm dark:border-gray-700 dark:bg-gray-800 lg:p-12"
+                >
+                    <div class="mb-6 flex items-center gap-4">
+                        <div
+                            class="flex h-12 w-12 items-center justify-center rounded-2xl bg-blue-50 text-[#1A73BC] dark:bg-blue-900/30"
+                        >
+                            <svg
+                                class="h-6 w-6"
+                                fill="none"
+                                stroke="currentColor"
+                                viewBox="0 0 24 24"
+                                ><path
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                    stroke-width="2"
+                                    d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"
+                                ></path></svg
+                            >
                         </div>
-                        <h2 class="text-2xl font-bold text-gray-900 dark:text-white">Identity & Access</h2>
+                        <h2 class="text-2xl font-bold text-gray-900 dark:text-white">
+                            Identity & Access
+                        </h2>
                     </div>
-                    <div class="space-y-4 text-gray-600 dark:text-gray-300 leading-relaxed">
-                        <p>We leverage <strong>Auth0 (Okta)</strong> for all identity management. This means your passwords are never stored on our servers. Auth0 provides enterprise-grade features including:</p>
-                        <ul class="list-disc pl-5 space-y-2">
+                    <div class="space-y-4 leading-relaxed text-gray-600 dark:text-gray-300">
+                        <p>
+                            We leverage <strong>Auth0 (Okta)</strong> for all identity management. This
+                            means your passwords are never stored on our servers. Auth0 provides enterprise-grade
+                            features including:
+                        </p>
+                        <ul class="list-disc space-y-2 pl-5">
                             <li>Multi-Factor Authentication (MFA) support.</li>
                             <li>Brute-force protection and anomaly detection.</li>
                             <li>Secure session management and token-based authentication.</li>
@@ -55,73 +106,156 @@ const seoDescription = "Learn about AutoInSync's security posture, including dat
                     </div>
                 </section>
 
-                <section class="bg-white dark:bg-gray-800 p-8 lg:p-12 rounded-[2.5rem] shadow-sm border border-gray-100 dark:border-gray-700">
-                    <div class="flex items-center gap-4 mb-6">
-                        <div class="w-12 h-12 bg-blue-50 dark:bg-blue-900/30 rounded-2xl flex items-center justify-center text-[#1A73BC]">
-                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 002-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path></svg>
+                <section
+                    class="rounded-[2.5rem] border border-gray-100 bg-white p-8 shadow-sm dark:border-gray-700 dark:bg-gray-800 lg:p-12"
+                >
+                    <div class="mb-6 flex items-center gap-4">
+                        <div
+                            class="flex h-12 w-12 items-center justify-center rounded-2xl bg-blue-50 text-[#1A73BC] dark:bg-blue-900/30"
+                        >
+                            <svg
+                                class="h-6 w-6"
+                                fill="none"
+                                stroke="currentColor"
+                                viewBox="0 0 24 24"
+                                ><path
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                    stroke-width="2"
+                                    d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 002-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"
+                                ></path></svg
+                            >
                         </div>
-                        <h2 class="text-2xl font-bold text-gray-900 dark:text-white">Infrastructure</h2>
+                        <h2 class="text-2xl font-bold text-gray-900 dark:text-white">
+                            Infrastructure
+                        </h2>
                     </div>
-                    <div class="space-y-4 text-gray-600 dark:text-gray-300 leading-relaxed">
-                        <p><strong>Cloudflare Protection:</strong> Our application is shielded by Cloudflare’s Web Application Firewall (WAF), mitigating DDoS attacks and SQL injection attempts before they reach our core systems.</p>
-                        <p><strong>Monitoring & Availability:</strong> We use <strong>Sentry</strong> for real-time error tracking and maintain a public <a href="https://status.autoinsync.com" class="text-[#1A73BC] font-bold hover:underline">Status Page</a>. Our infrastructure is designed for high availability to ensure your compliance records are accessible 24/7.</p>
+                    <div class="space-y-4 leading-relaxed text-gray-600 dark:text-gray-300">
+                        <p>
+                            <strong>Cloudflare Protection:</strong> Our application is shielded by Cloudflare’s
+                            Web Application Firewall (WAF), mitigating DDoS attacks and SQL injection
+                            attempts before they reach our core systems.
+                        </p>
+                        <p>
+                            <strong>Monitoring & Availability:</strong> We use <strong
+                                >Sentry</strong
+                            > for real-time error tracking and maintain a public <a
+                                href="https://status.autoinsync.com"
+                                class="font-bold text-[#1A73BC] hover:underline">Status Page</a
+                            >. Our infrastructure is designed for high availability to ensure your
+                            compliance records are accessible 24/7.
+                        </p>
                     </div>
                 </section>
             </div>
 
-            <section class="bg-white dark:bg-gray-800 p-8 lg:p-12 rounded-[2.5rem] shadow-sm border border-gray-100 dark:border-gray-700 overflow-hidden">
-                <div class="flex items-center gap-4 mb-8">
-                    <div class="w-12 h-12 bg-blue-50 dark:bg-blue-900/30 rounded-2xl flex items-center justify-center text-[#1A73BC]">
-                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path></svg>
+            <section
+                class="overflow-hidden rounded-[2.5rem] border border-gray-100 bg-white p-8 shadow-sm dark:border-gray-700 dark:bg-gray-800 lg:p-12"
+            >
+                <div class="mb-8 flex items-center gap-4">
+                    <div
+                        class="flex h-12 w-12 items-center justify-center rounded-2xl bg-blue-50 text-[#1A73BC] dark:bg-blue-900/30"
+                    >
+                        <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"
+                            ><path
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                                stroke-width="2"
+                                d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"
+                            ></path></svg
+                        >
                     </div>
-                    <h2 class="text-2xl font-bold text-gray-900 dark:text-white">Sub-processor Compliance</h2>
+                    <h2 class="text-2xl font-bold text-gray-900 dark:text-white">
+                        Sub-processor Compliance
+                    </h2>
                 </div>
 
                 <div class="overflow-x-auto">
-                    <table class="w-full text-left border-collapse">
+                    <table class="w-full border-collapse text-left">
                         <thead>
-                        <tr class="text-xs font-bold uppercase tracking-widest text-slate-400 border-b border-slate-100 dark:border-slate-700">
-                            <th class="pb-4 pr-4">Partner</th>
-                            <th class="pb-4 pr-4">Encryption Standard</th>
-                            <th class="pb-4 text-right">Certifications</th>
-                        </tr>
+                            <tr
+                                class="border-b border-slate-100 text-xs font-bold uppercase tracking-widest text-slate-400 dark:border-slate-700"
+                            >
+                                <th class="pb-4 pr-4">Partner</th>
+                                <th class="pb-4 pr-4">Encryption Standard</th>
+                                <th class="pb-4 text-right">Certifications</th>
+                            </tr>
                         </thead>
                         <tbody class="divide-y divide-slate-50 dark:divide-slate-700/50">
-                        <tr>
-                            <td class="py-5 pr-4 font-bold text-slate-900 dark:text-white">Auth0 (Identity)</td>
-                            <td class="py-5 pr-4 text-sm text-slate-600 dark:text-slate-400">AES-256 GCM</td>
-                            <td class="py-5 text-right">
-                                <a href="https://auth0.com/docs/secure/compliance" target="_blank" class="text-xs font-bold text-[#1A73BC] hover:underline">SOC2, HIPAA, ISO →</a>
-                            </td>
-                        </tr>
-                        <tr>
-                            <td class="py-5 pr-4 font-bold text-slate-900 dark:text-white">Stripe (Payments)</td>
-                            <td class="py-5 pr-4 text-sm text-slate-600 dark:text-slate-400">AES-256 (At Rest)</td>
-                            <td class="py-5 text-right">
-                                <a href="https://stripe.com/docs/security" target="_blank" class="text-xs font-bold text-[#1A73BC] hover:underline">PCI-DSS Level 1 →</a>
-                            </td>
-                        </tr>
-                        <tr>
-                            <td class="py-5 pr-4 font-bold text-slate-900 dark:text-white">Cloudflare (Security)</td>
-                            <td class="py-5 pr-4 text-sm text-slate-600 dark:text-slate-400">TLS 1.3 / AES-256</td>
-                            <td class="py-5 text-right">
-                                <a href="https://www.cloudflare.com/trust-hub/compliance-resources/" target="_blank" class="text-xs font-bold text-[#1A73BC] hover:underline">SOC3, GDPR, FIPS →</a>
-                            </td>
-                        </tr>
-                        <tr>
-                            <td class="py-5 pr-4 font-bold text-slate-900 dark:text-white">SendGrid (Email)</td>
-                            <td class="py-5 pr-4 text-sm text-slate-600 dark:text-slate-400">Opportunistic TLS</td>
-                            <td class="py-5 text-right">
-                                <a href="https://www.twilio.com/en-us/trust-center" target="_blank" class="text-xs font-bold text-[#1A73BC] hover:underline">ISO 27001 →</a>
-                            </td>
-                        </tr>
+                            <tr>
+                                <td class="py-5 pr-4 font-bold text-slate-900 dark:text-white"
+                                    >Auth0 (Identity)</td
+                                >
+                                <td class="py-5 pr-4 text-sm text-slate-600 dark:text-slate-400"
+                                    >AES-256 GCM</td
+                                >
+                                <td class="py-5 text-right">
+                                    <a
+                                        href="https://auth0.com/docs/secure/compliance"
+                                        target="_blank"
+                                        class="text-xs font-bold text-[#1A73BC] hover:underline"
+                                        >SOC2, HIPAA, ISO →</a
+                                    >
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="py-5 pr-4 font-bold text-slate-900 dark:text-white"
+                                    >Stripe (Payments)</td
+                                >
+                                <td class="py-5 pr-4 text-sm text-slate-600 dark:text-slate-400"
+                                    >AES-256 (At Rest)</td
+                                >
+                                <td class="py-5 text-right">
+                                    <a
+                                        href="https://stripe.com/docs/security"
+                                        target="_blank"
+                                        class="text-xs font-bold text-[#1A73BC] hover:underline"
+                                        >PCI-DSS Level 1 →</a
+                                    >
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="py-5 pr-4 font-bold text-slate-900 dark:text-white"
+                                    >Cloudflare (Security)</td
+                                >
+                                <td class="py-5 pr-4 text-sm text-slate-600 dark:text-slate-400"
+                                    >TLS 1.3 / AES-256</td
+                                >
+                                <td class="py-5 text-right">
+                                    <a
+                                        href="https://www.cloudflare.com/trust-hub/compliance-resources/"
+                                        target="_blank"
+                                        class="text-xs font-bold text-[#1A73BC] hover:underline"
+                                        >SOC3, GDPR, FIPS →</a
+                                    >
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="py-5 pr-4 font-bold text-slate-900 dark:text-white"
+                                    >SendGrid (Email)</td
+                                >
+                                <td class="py-5 pr-4 text-sm text-slate-600 dark:text-slate-400"
+                                    >Opportunistic TLS</td
+                                >
+                                <td class="py-5 text-right">
+                                    <a
+                                        href="https://www.twilio.com/en-us/trust-center"
+                                        target="_blank"
+                                        class="text-xs font-bold text-[#1A73BC] hover:underline"
+                                        >ISO 27001 →</a
+                                    >
+                                </td>
+                            </tr>
                         </tbody>
                     </table>
                 </div>
             </section>
 
             <div class="mt-16 text-center">
-                <a href="/contact/" class="inline-flex items-center justify-center px-8 py-3 bg-[#1A73BC] text-white font-bold rounded-xl hover:bg-blue-600 transition-colors shadow-lg shadow-blue-500/20">
+                <a
+                    href="/contact/"
+                    class="inline-flex items-center justify-center rounded-xl bg-[#1A73BC] px-8 py-3 font-bold text-white shadow-lg shadow-blue-500/20 transition-colors hover:bg-blue-600"
+                >
                     Contact Security Team
                 </a>
             </div>
