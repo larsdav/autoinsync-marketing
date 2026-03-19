@@ -44,6 +44,14 @@ export default tseslint.config(
         },
     },
 
+    // compare/[competitor].astro uses set:html for dynamic heading content
+    {
+        files: ['src/pages/compare/\\[competitor\\].astro'],
+        rules: {
+            'jsx-a11y/heading-has-content': 'off',
+        },
+    },
+
     // tailwind.config.mjs uses require() for CJS plugin interop — unavoidable
     {
         files: ['tailwind.config.mjs'],

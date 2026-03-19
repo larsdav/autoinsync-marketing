@@ -43,9 +43,6 @@ const {
 
         {/* Hero Section */}
         <div class="mb-16 text-center">
-            {
-                /* eslint-disable-next-line jsx-a11y/heading-has-content -- content is set via set:html */
-            }
             <h1
                 class="mb-6 text-4xl font-extrabold tracking-tight md:text-6xl"
                 set:html={heroTitle}
@@ -101,7 +98,7 @@ const {
                     <h2 class="mb-8 text-center text-3xl font-bold">How we compare</h2>
                 )
             }
-            <ComparisonTable compareWith={entry.slug} />
+            <ComparisonTable compareWith={entry.id} />
         </div>
 
         {/* Deep Dive Section - Variations */}
